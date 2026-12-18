@@ -45,6 +45,11 @@ ExportedObj/
 *.csproj
 *.unityproj
 *.sln
+# Unity 6 生成的新式解决方案文件(与 *.sln 同性质,由 Unity 自动重建)
+*.slnx
+# C# Dev Kit / Roslyn 语言服务缓存,文件头自己写明"可安全删除,会自动重建"
+*.csproj.lscache
+*.csproj.user
 *.suo
 *.tmp
 *.user

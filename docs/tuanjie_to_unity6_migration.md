@@ -13,7 +13,7 @@
 | `The .meta file ... does not have a valid GUID`(17 个文件) | 团结引擎(2022.3.62t8)把 `.meta` 里的 `guid` 写成 56 字符 base64(41 字节加密块),Unity 6 只认 32 位小写十六进制 |
 | 场景/预制体上大量 `The referenced script ... is missing`、贴图丢引用 | 上一次转换(`f99ece3`)把这些 `.meta` 的 guid **随手换成了随机 hex**,而 `.unity`/`.prefab`/`.asset` 里的引用仍是原来的真实 guid,两边对不上 |
 | `YAML Parsing error 'Parser Failure at line 1: Expected non empty YAML buffer'` | `Assets/_Recovery/0.unity` 被提交进了仓库。它是 Tuanjie 崩溃时的**二进制**自动存档(文件里能看到 `2022.3.62t8`),Unity 6 按 YAML 解析直接失败 |
-| `Invalid .meta file at .../Assets/Scripts/_Assemblies/AB.meta` + `its asset 'Assets/Scripts/_Assemblies/AB' can't be found` | 目录 meta `AB.Meta.meta` 被 `f99ece3` **误删**了(转换脚本大小写不敏感地把后缀 `.Meta` 当成 `.meta` 剥掉,在大小写不敏感的盘上又和目录 `AB.Meta` 撞名)。macOS 那份工作区里残留的 `AB.meta` 就是这个事故的产物,要手工删掉 |
+| `Invalid .meta file at .../Assets/Scripts/_Assemblies/AB.meta` + `its asset 'Assets/Scripts/_Assemblies/AB' can't be found` | **是目录 `AB.Meta` 的名字本身在作祟**,不是有个叫 `AB.meta` 的文件:meta 扫描判断后缀时不分大小写,于是把这个**目录**当成 meta 文件去读,再把后缀剥掉得到资产名 `AB`,两头都对不上(已核实:git 全部历史里从来没有过名为 `AB.meta` 的文件,只有名为 `AB.Meta` 的 tree)。叠加的另一半事故是 `f99ece3` 把目录 meta `AB.Meta.meta` 误删了(同类的大小写不敏感),这条已经由脚本补回。**唯一有效的修法是把目录改名**,例如 `AB.MetaGame` |
 | `%TAG !u! tag:yousandi.cn,2023:`(Assets 里 431 个 + ProjectSettings 里 9 个) | Tuanjie 的 YAML 命名空间。Unity 6 用 `tag:unity3d.com,2011:` 判定对象头,留着它属于不确定的兼容风险,应当改写 |
 | `ArgumentException: 'Default' is not a valid subtarget for the Standalone build target` | 与元数据无关:脚本编译被以 `BuildTarget.Standalone` + 子目标 `Default(0)` 调用(常见于 `-batchmode -compileScripts` / `-buildTarget Standalone` 这类命令行,或 Tuanjie 留下的 `Library` 里记录了旧子目标)。Unity 6 已删除 32 位 Windows,x86_64 子目标必须是 1 |
 
@@ -66,14 +66,24 @@ rm -rf ../AB-tuanjie   # 或 git worktree remove ../AB-tuanjie
 5. 补齐缺失的目录 meta(含 `Assets/Scripts/_Assemblies/AB.Meta.meta`),并把 `%TAG !u! tag:yousandi.cn,2023:` 改写为 `tag:unity3d.com,2011:`;
 6. 输出复核结果:非法 guid、重复 guid、解析不到的引用数、仍带 yousandi 标签的文件数。
 
-手工收尾(跑 Unity 的那台机器必做):
+手工收尾:**目录改名**(两台工作区都要一致,直接在仓库里改一次、另一端 pull 即可)
 
 ```bash
-# 1) 删掉大小写事故留下的野文件(仓库里没有,只存在于工作区)
-ls Assets/Scripts/_Assemblies/AB.meta && rm Assets/Scripts/_Assemblies/AB.meta
+# 先确认没有真的名为 AB.meta 的文件(macOS/Windows 的盘都不分大小写,查出来通常只有目录)
+find Assets/Scripts/_Assemblies -maxdepth 1 -iname "AB.meta" -type f     # 有输出才删:rm <它>
 ```
 
-2) 强烈建议把目录 `Assets/Scripts/_Assemblies/AB.Meta` 改名,例如 `AB.MetaGame`:凡是名字以 `.meta` 结尾的目录都会被各种工具(包括 Unity 自己的目录扫描)误认成 meta 文件,这次事故就是这么来的。程序集名取自 `AB.Meta.asmdef` 里的 `name` 字段,改目录名不影响 `AB.App` 等对它的引用;改名后该 asmdef 的 meta 会拿到一个新 guid,这也是安全的——asmdef 之间按名字引用,不按 guid。
+这条命令是根治上面那条报错的唯一办法。凡是名字以 `.meta` 结尾的目录,都会被按后缀判断的工具(包括 Unity 自己的 meta 扫描)误认成 meta 文件,这次的两条报错就是这么来的。改名只动**目录名**,`AB.Meta.asmdef` 文件名和它里面的 `"name": "AB.Meta"` 都不动——`AB.App`、`AB.Editor` 以及 `AssemblyMigrationCatalog.cs` 里的 `FolderBinding(..., "AB.Meta", ...)` 引用的都是**程序集名**,不是目录路径,所以一行代码都不用改;配套 meta 一起改名,目录 guid 保持不变。
+
+建议在一次提交里完成:
+
+```bash
+cd Assets/Scripts/_Assemblies
+git mv AB.Meta AB.MetaGame
+git mv AB.Meta.meta AB.MetaGame.meta
+```
+
+> 目录 guid 全工程没有任何 YAML 引用,所以就算改名后 Unity 重新生成一个也无所谓;但按上面这样连 meta 一起改,连这一步都省了。
 
 顺带处理仓库垃圾文件(**已随本次修复一并完成**):
 
