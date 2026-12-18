@@ -32,8 +32,10 @@ public class ShopPanelUI : UiPanelBase
     [SerializeField] private ShopItemBinding[] itemBindings;
 
     /// <summary>绑定免费钻石、关闭与各商品购买按钮。</summary>
-    private void Awake()
+    protected override void Awake()
     {
+        base.Awake();
+
         if (freeDiamondButton != null)
         {
             freeDiamondButton.onClick.AddListener(OnFreeDiamondClicked);

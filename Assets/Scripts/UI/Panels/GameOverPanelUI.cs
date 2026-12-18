@@ -23,8 +23,10 @@ public class GameOverPanelUI : UiPanelBase
     private RunRewardSettledEventArgs lastSettlement;
 
     /// <summary>绑定再次部署与返回基地按钮。</summary>
-    private void Awake()
+    protected override void Awake()
     {
+        base.Awake();
+
         if (redeployButton != null)
         {
             redeployButton.onClick.AddListener(OnRedeploy);

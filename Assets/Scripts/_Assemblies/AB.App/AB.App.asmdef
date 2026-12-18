@@ -7,7 +7,7 @@
         "AB.Combat",
         "AB.Skills",
         "AB.Gameplay",
-        "AB.Meta",
+        "AB.MetaGame",
         "AB.Presentation"
     ],
     "includePlatforms": [],

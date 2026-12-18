@@ -121,7 +121,7 @@ public static class AssemblyMigrationUtility
         log.AppendLine("程序集定义:");
         foreach (string assemblyName in new[]
                  {
-                     "AB.Core", "AB.Config", "AB.Combat", "AB.Skills", "AB.Gameplay", "AB.Meta", "AB.Presentation",
+                     "AB.Core", "AB.Config", "AB.Combat", "AB.Skills", "AB.Gameplay", "AB.MetaGame", "AB.Presentation",
                      "AB.App", "AB.Editor"
                  })
         {

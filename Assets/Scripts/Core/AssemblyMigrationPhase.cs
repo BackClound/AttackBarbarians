@@ -28,7 +28,7 @@ public enum AssemblyMigrationPhase
     /// <summary>AB.Gameplay：Wave、Boss、SpecialEnemy、Map、Upgrade、Elite、Content 等。</summary>
     Gameplay = 6,
 
-    /// <summary>AB.Meta：Save、Talent、Equipment、Shop、Economy、Achievement、DailyReward。</summary>
+    /// <summary>AB.MetaGame（原 AB.Meta）：Save、Talent、Equipment、Shop、Economy、Achievement、DailyReward。</summary>
     Meta = 7,
 
     /// <summary>AB.Presentation：UI、Audio、Performance、ObjectVFX。</summary>

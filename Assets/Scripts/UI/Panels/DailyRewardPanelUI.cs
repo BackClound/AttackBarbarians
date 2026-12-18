@@ -18,8 +18,10 @@ public class DailyRewardPanelUI : UiPanelBase
     [SerializeField] private Button closeButton;
 
     /// <summary>绑定签到与关闭按钮。</summary>
-    private void Awake()
+    protected override void Awake()
     {
+        base.Awake();
+
         if (claimButton != null)
         {
             claimButton.onClick.AddListener(OnClaimClicked);

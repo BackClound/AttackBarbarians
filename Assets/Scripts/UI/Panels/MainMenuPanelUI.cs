@@ -29,8 +29,10 @@ public class MainMenuPanelUI : UiPanelBase
     [SerializeField] private TMP_Text diamondText;
 
     /// <summary>绑定主菜单各功能按钮回调。</summary>
-    private void Awake()
+    protected override void Awake()
     {
+        base.Awake();
+
         if (deployButton != null)
         {
             deployButton.onClick.AddListener(OnDeployClicked);

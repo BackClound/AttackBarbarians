@@ -26,8 +26,10 @@ public class AchievementPanelUI : UiPanelBase
     [SerializeField] private AchievementBinding[] bindings;
 
     /// <summary>绑定关闭与各成就领取按钮。</summary>
-    private void Awake()
+    protected override void Awake()
     {
+        base.Awake();
+
         if (closeButton != null)
         {
             closeButton.onClick.AddListener(OnCloseClicked);

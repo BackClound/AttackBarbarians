@@ -1,5 +1,5 @@
 {
-    "name": "AB.Meta",
+    "name": "AB.MetaGame",
     "rootNamespace": "AttackBarbarians.Meta",
     "references": [
         "AB.Core",

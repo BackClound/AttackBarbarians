@@ -16,8 +16,10 @@ public class PausePanelUI : UiPanelBase
     [SerializeField] private string mainSceneName = "MainScene";
 
     /// <summary>绑定继续、重启与返回基地按钮。</summary>
-    private void Awake()
+    protected override void Awake()
     {
+        base.Awake();
+
         if (resumeButton != null)
         {
             resumeButton.onClick.AddListener(OnResume);
