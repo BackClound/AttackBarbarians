@@ -1,7 +1,1476 @@
 fileFormatVersion: 2
 guid: 6ea8b5f3fa5da494cbcd9c98d9022aed
-DefaultImporter:
+ScriptedImporter:
+  internalIDToNameTable: []
   externalObjects: {}
+  serializedVersion: 2
   userData: 
   assetBundleName: 
   assetBundleVariant: 
+  script: {fileID: 11500000, guid: b2a9591990af98743ba3ff7cf1000886, type: 3}
+  textureImporterSettings:
+    alphaSource: 1
+    mipMapMode: 0
+    enableMipMap: 1
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+    convertToNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+    swizzle: 50462976
+    isReadable: 0
+    streamingMipmaps: 0
+    streamingMipmapsPriority: 0
+    vTOnly: 0
+    ignoreMipmapLimit: 0
+    nPOTScale: 1
+    sRGBTexture: 1
+    spriteMode: 2
+    spriteExtrude: 1
+    spriteMeshType: 1
+    alignment: 0
+    spritePivot: {x: 0.5, y: 0.5}
+    spritePixelsToUnits: 100
+    spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+    spriteGenerateFallbackPhysicsShape: 0
+    generateCubemap: 6
+    cubemapConvolution: 0
+    seamlessCubemap: 0
+    alphaIsTransparency: 1
+    spriteTessellationDetail: -1
+    textureType: 8
+    textureShape: 1
+    singleChannelComponent: 0
+    flipbookRows: 0
+    flipbookColumns: 0
+    ignorePngGamma: 0
+    cookieMode: 0
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 0
+    wrapV: 0
+    wrapW: 0
+    normalMap: 0
+    textureFormat: 0
+    maxTextureSize: 0
+    lightmap: 0
+    compressionQuality: 0
+    linearTexture: 0
+    grayScaleToAlpha: 0
+    rGBM: 0
+    cubemapConvolutionSteps: 0
+    cubemapConvolutionExponent: 0
+    maxTextureSizeSet: 0
+    compressionQualitySet: 0
+    textureFormatSet: 0
+    applyGammaDecoding: 0
+  singleSpriteImportData:
+  - name: 
+    originalName: 
+    pivot: {x: 0, y: 0}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    spriteID: 138e5da9c84d4491a851827fdfc21513
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 0, y: 0}
+    spritePosition: {x: 0, y: 0}
+  multiSpriteImportData: []
+  layeredSpriteImportData:
+  - name: Boar04_RightTooth
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 568
+      y: 411
+      width: 100
+      height: 137
+    spriteID: cead9244bc6db447fa418e883ca761e6
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 568, y: 411}
+    spritePosition: {x: 404, y: 38}
+  - name: Boar04_Eye01
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 1418
+      width: 143
+      height: 133
+    spriteID: d9ed7ef5c3b3f4efbbbcecd3f51f4e2b
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 1418}
+    spritePosition: {x: 392, y: 77}
+  - name: Boar04_Eye02
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 1559
+      width: 143
+      height: 133
+    spriteID: 3504a980e40fd40e3ba5807f796cf707
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 1559}
+    spritePosition: {x: 392, y: 77}
+  - name: Boar04_LeftTooth
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 568
+      y: 556
+      width: 98
+      height: 133
+    spriteID: 1ca391b7dcba240d8bfa55d80529fce4
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 568, y: 556}
+    spritePosition: {x: 463, y: 43}
+  - name: Boar04_BackRightLeg
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 155
+      y: 1414
+      width: 100
+      height: 176
+    spriteID: dafb277a0c99c498587db1c4d30c552b
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 155, y: 1414}
+    spritePosition: {x: 108, y: 0}
+  - name: Boar04_FrontRightLeg
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 384
+      y: 994
+      width: 68
+      height: 96
+    spriteID: b0999f079429b4c1fb9cd7c1b8b0089d
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 384, y: 994}
+    spritePosition: {x: 287, y: 0}
+  - name: Boar04_Body
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 355
+      width: 440
+      height: 328
+    spriteID: 11785c27405004a8a96a4643a68a654f
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 355}
+    spritePosition: {x: 102, y: 23}
+  - name: Boar04_Tail
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 568
+      y: 697
+      width: 75
+      height: 98
+    spriteID: 710fc343634b642b68c5f22f82c5250a
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 568, y: 697}
+    spritePosition: {x: 43, y: 182}
+  - name: Boar04_FrontLeftLeg
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 384
+      y: 1098
+      width: 68
+      height: 96
+    spriteID: cce61a2cab26b4e6b901a8f2c280cc0b
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 384, y: 1098}
+    spritePosition: {x: 333, y: 0}
+  - name: Boar04_BackLeftLeg
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 155
+      y: 1598
+      width: 100
+      height: 176
+    spriteID: b5f8515f61ee74bd3b13872dfe28ac80
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 155, y: 1598}
+    spritePosition: {x: 157, y: 0}
+  - name: Boar03_RightTooth
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 568
+      y: 909
+      width: 90
+      height: 79
+    spriteID: de4751206df504e41b881582fd526411
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 568, y: 909}
+    spritePosition: {x: 406, y: 49}
+  - name: Boar03_Eye01
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 1273
+      width: 143
+      height: 137
+    spriteID: 64d4c2ef7195c4e99a01741e08c51d4a
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 1273}
+    spritePosition: {x: 392, y: 77}
+  - name: Boar02_Face02
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 1700
+      width: 143
+      height: 133
+    spriteID: 9360d25b3f0d9485db2db8e90efbf750
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 1700}
+    spritePosition: {x: 392, y: 77}
+  - name: Boar03_LeftTooth
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 155
+      y: 1966
+      width: 85
+      height: 76
+    spriteID: 82a7c5d38d1ba40c7ab5ce7be51f0040
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 155, y: 1966}
+    spritePosition: {x: 472, y: 54}
+  - name: Boar03_BackRightLeg
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 155
+      y: 1782
+      width: 100
+      height: 176
+    spriteID: b5e99b8cce5284518a06614576ae87e6
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 155, y: 1782}
+    spritePosition: {x: 108, y: 0}
+  - name: Boar03_FrontRightLeg
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 568
+      y: 996
+      width: 68
+      height: 96
+    spriteID: 860c1011d8e904babbd0d1c05f4b26fa
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 568, y: 996}
+    spritePosition: {x: 287, y: 0}
+  - name: Boar03_Body
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 4
+      width: 448
+      height: 343
+    spriteID: 562e283a0acdb435ab2e9eff8921b7a0
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 4}
+    spritePosition: {x: 102, y: 23}
+  - name: Boar03_Tail
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 568
+      y: 803
+      width: 75
+      height: 98
+    spriteID: 1ef3099ef1fe84541a085ae8cd338162
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 568, y: 803}
+    spritePosition: {x: 43, y: 182}
+  - name: Boar03_FrontLeftLeg
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 568
+      y: 1100
+      width: 68
+      height: 96
+    spriteID: b7c89adc26eeb45db835dbad5aa603b8
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 568, y: 1100}
+    spritePosition: {x: 333, y: 0}
+  - name: Boar03_BackLeftLeg
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 300
+      y: 1273
+      width: 100
+      height: 176
+    spriteID: 11133f9cb48354302ab41283f25926f0
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 300, y: 1273}
+    spritePosition: {x: 157, y: 0}
+  - name: Boar02_BackRightLeg
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 300
+      y: 1457
+      width: 100
+      height: 176
+    spriteID: 6a618bc7d24934c779bd353cf13553ec
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 300, y: 1457}
+    spritePosition: {x: 108, y: 0}
+  - name: Boar02_FrontRightLeg
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 568
+      y: 1204
+      width: 68
+      height: 96
+    spriteID: 4bb0b03b6e723481bb91790a3fde05f4
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 568, y: 1204}
+    spritePosition: {x: 287, y: 0}
+  - name: Boar02_RightTooth
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 248
+      y: 1966
+      width: 35
+      height: 49
+    spriteID: 1c9e419f89ba54ec9952d6a094f935c7
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 248, y: 1966}
+    spritePosition: {x: 409, y: 65}
+  - name: Boar02_Face03
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 1841
+      width: 137
+      height: 133
+    spriteID: f2723476574ab4161aba80d0f3c5b48c
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 1841}
+    spritePosition: {x: 398, y: 77}
+  - name: Boar02_Face02
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 706
+      y: 4
+      width: 137
+      height: 119
+    spriteID: 167ed2c9862d144e2a6220014a9525e0
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 706, y: 4}
+    spritePosition: {x: 398, y: 77}
+  - name: Boar02_Face01
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 155
+      y: 1273
+      width: 137
+      height: 133
+    spriteID: 1f28886d2358f453880812e3d815c65b
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 155, y: 1273}
+    spritePosition: {x: 398, y: 77}
+  - name: Boar02_LeftTooth
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 644
+      y: 1100
+      width: 38
+      height: 44
+    spriteID: 299b526a67907401eb2a23cbffef92da
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 644, y: 1100}
+    spritePosition: {x: 485, y: 65}
+  - name: Boar02_Body
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 691
+      width: 440
+      height: 295
+    spriteID: 3f7ba861f23fe435788b84647580b9ee
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 691}
+    spritePosition: {x: 102, y: 23}
+  - name: Boar02_Tail
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 644
+      y: 996
+      width: 51
+      height: 87
+    spriteID: 3e685d902d78046fe8f899fcc4fdffc5
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 644, y: 996}
+    spritePosition: {x: 70, y: 182}
+  - name: Boar02_FrontLeftLeg
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 568
+      y: 1308
+      width: 68
+      height: 96
+    spriteID: e3ae92e9111aa47fbbf9f584010f45c9
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 568, y: 1308}
+    spritePosition: {x: 333, y: 0}
+  - name: Boar02_BackLeftLeg
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 300
+      y: 1641
+      width: 100
+      height: 176
+    spriteID: f97c9188670cc458eaa9bff37f99acb9
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 300, y: 1641}
+    spritePosition: {x: 157, y: 0}
+  - name: Boar01_BackRightLeg
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 300
+      y: 1825
+      width: 100
+      height: 176
+    spriteID: bf38908dba29c45f19c00eda10bd4e7f
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 300, y: 1825}
+    spritePosition: {x: 108, y: 0}
+  - name: Boar01_FrontRightLeg
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 568
+      y: 1412
+      width: 68
+      height: 96
+    spriteID: 252ae07b9944c48378e6381f68fb8ff2
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 568, y: 1412}
+    spritePosition: {x: 287, y: 0}
+  - name: Boar01_Face01
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 568
+      y: 4
+      width: 130
+      height: 132
+    spriteID: 25b1697cb70b5462782773e438d01637
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 568, y: 4}
+    spritePosition: {x: 330, y: 75}
+  - name: Boar01_Face02
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 568
+      y: 284
+      width: 130
+      height: 119
+    spriteID: 2a7e244ff903442f6b0a9e07c22d0806
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 568, y: 284}
+    spritePosition: {x: 330, y: 75}
+  - name: Boar01_Face03
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 568
+      y: 144
+      width: 130
+      height: 132
+    spriteID: 65cbda26c2a194db5878a53ece3e3ea0
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 568, y: 144}
+    spritePosition: {x: 330, y: 75}
+  - name: Boar01_Body
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 994
+      width: 372
+      height: 271
+    spriteID: a68bafca4a7974697969f22152358307
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 994}
+    spritePosition: {x: 102, y: 23}
+  - name: Boar01_Tail
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 384
+      y: 1202
+      width: 46
+      height: 52
+    spriteID: a2c2fb59fe9db426ca66c28fb28b41fa
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 384, y: 1202}
+    spritePosition: {x: 73, y: 182}
+  - name: Boar01_FrontLeftLeg
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 568
+      y: 1516
+      width: 68
+      height: 96
+    spriteID: e8abb318f7bdd488d870f6c68c8207c7
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 568, y: 1516}
+    spritePosition: {x: 333, y: 0}
+  - name: Boar01_BackLeftLeg
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 460
+      y: 4
+      width: 100
+      height: 176
+    spriteID: 39a2129470ca642baa3caa5c69c8843d
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 460, y: 4}
+    spritePosition: {x: 157, y: 0}
+  spriteImportData: []
+  rigSpriteImportData: []
+  sharedRigSpriteImportData: []
+  mosaicSpriteImportData: []
+  sharedRigCharacterData:
+    bones: []
+    parts: []
+    dimension: {x: 0, y: 0}
+    characterGroups: []
+    pivot: {x: 0, y: 0}
+    boneReadOnly: 0
+  characterData:
+    bones: []
+    parts: []
+    dimension: {x: 0, y: 0}
+    characterGroups: []
+    pivot: {x: 0, y: 0}
+    boneReadOnly: 0
+  platformSettings: []
+  mosaicLayers: 1
+  characterMode: 1
+  documentPivot: {x: 0, y: 0}
+  documentAlignment: 7
+  importHiddenLayers: 0
+  layerMappingOption: 2
+  generatePhysicsShape: 0
+  paperDollMode: 0
+  keepDupilcateSpriteName: 1
+  generateTileAssets: 0
+  tilePaletteCellLayout: 0
+  tilePaletteHexagonLayout: 0
+  tilePaletteCellSize: {x: 1, y: 1, z: 0}
+  tilePaletteCellSizing: 0
+  transparencySortMode: 0
+  transparencySortAxis: {x: 0, y: 0, z: 1}
+  tileTemplate: {instanceID: 0}
+  padding: 4
+  spriteSizeExpand: 0
+  skeletonAssetReferenceID: 
+  pipeline: {instanceID: 0}
+  pipelineVersion: 
+  spriteCategoryList:
+    categories: []
+  spritePackingTag: 
+  resliceFromLayer: 0
+  pSDLayerImportSetting: []
+  psdLayers:
+  - name: Boar04
+    spriteName: 
+    isGroup: 1
+    parentIndex: -1
+    spriteID: 8cb270165fc0f4afcb7b3ea0b722d3a7
+    layerID: 967
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 1
+  - name: Boar04_RightTooth
+    spriteName: Boar04_RightTooth
+    isGroup: 0
+    parentIndex: 0
+    spriteID: cead9244bc6db447fa418e883ca761e6
+    layerID: 1007
+    mosaicPosition: {x: 568, y: 411}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Boar04_Eye01
+    spriteName: Boar04_Eye01
+    isGroup: 0
+    parentIndex: 0
+    spriteID: d9ed7ef5c3b3f4efbbbcecd3f51f4e2b
+    layerID: 1519
+    mosaicPosition: {x: 4, y: 1418}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Boar04_Eye02
+    spriteName: Boar04_Eye02
+    isGroup: 0
+    parentIndex: 0
+    spriteID: 3504a980e40fd40e3ba5807f796cf707
+    layerID: 1590
+    mosaicPosition: {x: 4, y: 1559}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Boar04_LeftTooth
+    spriteName: Boar04_LeftTooth
+    isGroup: 0
+    parentIndex: 0
+    spriteID: 1ca391b7dcba240d8bfa55d80529fce4
+    layerID: 1009
+    mosaicPosition: {x: 568, y: 556}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Boar04_BackRightLeg
+    spriteName: Boar04_BackRightLeg
+    isGroup: 0
+    parentIndex: 0
+    spriteID: dafb277a0c99c498587db1c4d30c552b
+    layerID: 938
+    mosaicPosition: {x: 155, y: 1414}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Boar04_FrontRightLeg
+    spriteName: Boar04_FrontRightLeg
+    isGroup: 0
+    parentIndex: 0
+    spriteID: b0999f079429b4c1fb9cd7c1b8b0089d
+    layerID: 932
+    mosaicPosition: {x: 384, y: 994}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Boar04_Body
+    spriteName: Boar04_Body
+    isGroup: 0
+    parentIndex: 0
+    spriteID: 11785c27405004a8a96a4643a68a654f
+    layerID: 917
+    mosaicPosition: {x: 4, y: 355}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Boar04_Tail
+    spriteName: Boar04_Tail
+    isGroup: 0
+    parentIndex: 0
+    spriteID: 710fc343634b642b68c5f22f82c5250a
+    layerID: 905
+    mosaicPosition: {x: 568, y: 697}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Boar04_FrontLeftLeg
+    spriteName: Boar04_FrontLeftLeg
+    isGroup: 0
+    parentIndex: 0
+    spriteID: cce61a2cab26b4e6b901a8f2c280cc0b
+    layerID: 899
+    mosaicPosition: {x: 384, y: 1098}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Boar04_BackLeftLeg
+    spriteName: Boar04_BackLeftLeg
+    isGroup: 0
+    parentIndex: 0
+    spriteID: b5f8515f61ee74bd3b13872dfe28ac80
+    layerID: 894
+    mosaicPosition: {x: 155, y: 1598}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Boar03
+    spriteName: 
+    isGroup: 1
+    parentIndex: -1
+    spriteID: f697f5e12199d4937b122d33a2720d38
+    layerID: 760
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 1
+  - name: Boar03_RightTooth
+    spriteName: Boar03_RightTooth
+    isGroup: 0
+    parentIndex: 11
+    spriteID: de4751206df504e41b881582fd526411
+    layerID: 763
+    mosaicPosition: {x: 568, y: 909}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Boar03_Eye01
+    spriteName: Boar03_Eye01
+    isGroup: 0
+    parentIndex: 11
+    spriteID: 64d4c2ef7195c4e99a01741e08c51d4a
+    layerID: 1418
+    mosaicPosition: {x: 4, y: 1273}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Boar02_Face02
+    spriteName: Boar02_Face02
+    isGroup: 0
+    parentIndex: 11
+    spriteID: 9360d25b3f0d9485db2db8e90efbf750
+    layerID: 1625
+    mosaicPosition: {x: 4, y: 1700}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Boar03_LeftTooth
+    spriteName: Boar03_LeftTooth
+    isGroup: 0
+    parentIndex: 11
+    spriteID: 82a7c5d38d1ba40c7ab5ce7be51f0040
+    layerID: 764
+    mosaicPosition: {x: 155, y: 1966}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Boar03_BackRightLeg
+    spriteName: Boar03_BackRightLeg
+    isGroup: 0
+    parentIndex: 11
+    spriteID: b5e99b8cce5284518a06614576ae87e6
+    layerID: 740
+    mosaicPosition: {x: 155, y: 1782}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Boar03_FrontRightLeg
+    spriteName: Boar03_FrontRightLeg
+    isGroup: 0
+    parentIndex: 11
+    spriteID: 860c1011d8e904babbd0d1c05f4b26fa
+    layerID: 734
+    mosaicPosition: {x: 568, y: 996}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Boar03_Body
+    spriteName: Boar03_Body
+    isGroup: 0
+    parentIndex: 11
+    spriteID: 562e283a0acdb435ab2e9eff8921b7a0
+    layerID: 723
+    mosaicPosition: {x: 4, y: 4}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Boar03_Tail
+    spriteName: Boar03_Tail
+    isGroup: 0
+    parentIndex: 11
+    spriteID: 1ef3099ef1fe84541a085ae8cd338162
+    layerID: 713
+    mosaicPosition: {x: 568, y: 803}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Boar03_FrontLeftLeg
+    spriteName: Boar03_FrontLeftLeg
+    isGroup: 0
+    parentIndex: 11
+    spriteID: b7c89adc26eeb45db835dbad5aa603b8
+    layerID: 709
+    mosaicPosition: {x: 568, y: 1100}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Boar03_BackLeftLeg
+    spriteName: Boar03_BackLeftLeg
+    isGroup: 0
+    parentIndex: 11
+    spriteID: 11133f9cb48354302ab41283f25926f0
+    layerID: 704
+    mosaicPosition: {x: 300, y: 1273}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Boar02
+    spriteName: 
+    isGroup: 1
+    parentIndex: -1
+    spriteID: 4d3579b1dc5ee40299e66e8a6a5f204a
+    layerID: 686
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 1
+  - name: Boar02_BackRightLeg
+    spriteName: Boar02_BackRightLeg
+    isGroup: 0
+    parentIndex: 22
+    spriteID: 6a618bc7d24934c779bd353cf13553ec
+    layerID: 662
+    mosaicPosition: {x: 300, y: 1457}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Boar02_FrontRightLeg
+    spriteName: Boar02_FrontRightLeg
+    isGroup: 0
+    parentIndex: 22
+    spriteID: 4bb0b03b6e723481bb91790a3fde05f4
+    layerID: 656
+    mosaicPosition: {x: 568, y: 1204}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Boar02_RightTooth
+    spriteName: Boar02_RightTooth
+    isGroup: 0
+    parentIndex: 22
+    spriteID: 1c9e419f89ba54ec9952d6a094f935c7
+    layerID: 1022
+    mosaicPosition: {x: 248, y: 1966}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Boar02_Face03
+    spriteName: Boar02_Face03
+    isGroup: 0
+    parentIndex: 22
+    spriteID: f2723476574ab4161aba80d0f3c5b48c
+    layerID: 1214
+    mosaicPosition: {x: 4, y: 1841}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Boar02_Face02
+    spriteName: Boar02_Face02
+    isGroup: 0
+    parentIndex: 22
+    spriteID: 167ed2c9862d144e2a6220014a9525e0
+    layerID: 1157
+    mosaicPosition: {x: 706, y: 4}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Boar02_Face01
+    spriteName: Boar02_Face01
+    isGroup: 0
+    parentIndex: 22
+    spriteID: 1f28886d2358f453880812e3d815c65b
+    layerID: 1186
+    mosaicPosition: {x: 155, y: 1273}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Boar02_LeftTooth
+    spriteName: Boar02_LeftTooth
+    isGroup: 0
+    parentIndex: 22
+    spriteID: 299b526a67907401eb2a23cbffef92da
+    layerID: 1025
+    mosaicPosition: {x: 644, y: 1100}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Boar02_Body
+    spriteName: Boar02_Body
+    isGroup: 0
+    parentIndex: 22
+    spriteID: 3f7ba861f23fe435788b84647580b9ee
+    layerID: 1020
+    mosaicPosition: {x: 4, y: 691}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Boar02_Tail
+    spriteName: Boar02_Tail
+    isGroup: 0
+    parentIndex: 22
+    spriteID: 3e685d902d78046fe8f899fcc4fdffc5
+    layerID: 1100
+    mosaicPosition: {x: 644, y: 996}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Boar02_FrontLeftLeg
+    spriteName: Boar02_FrontLeftLeg
+    isGroup: 0
+    parentIndex: 22
+    spriteID: e3ae92e9111aa47fbbf9f584010f45c9
+    layerID: 637
+    mosaicPosition: {x: 568, y: 1308}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Boar02_BackLeftLeg
+    spriteName: Boar02_BackLeftLeg
+    isGroup: 0
+    parentIndex: 22
+    spriteID: f97c9188670cc458eaa9bff37f99acb9
+    layerID: 632
+    mosaicPosition: {x: 300, y: 1641}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Boar01
+    spriteName: 
+    isGroup: 1
+    parentIndex: -1
+    spriteID: ab55d941f883e42aaa305d17dd463a92
+    layerID: 1096
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 1
+  - name: Boar01_BackRightLeg
+    spriteName: Boar01_BackRightLeg
+    isGroup: 0
+    parentIndex: 34
+    spriteID: bf38908dba29c45f19c00eda10bd4e7f
+    layerID: 1091
+    mosaicPosition: {x: 300, y: 1825}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Boar01_FrontRightLeg
+    spriteName: Boar01_FrontRightLeg
+    isGroup: 0
+    parentIndex: 34
+    spriteID: 252ae07b9944c48378e6381f68fb8ff2
+    layerID: 1085
+    mosaicPosition: {x: 568, y: 1412}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Boar01_Face01
+    spriteName: Boar01_Face01
+    isGroup: 0
+    parentIndex: 34
+    spriteID: 25b1697cb70b5462782773e438d01637
+    layerID: 1264
+    mosaicPosition: {x: 568, y: 4}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Boar01_Face02
+    spriteName: Boar01_Face02
+    isGroup: 0
+    parentIndex: 34
+    spriteID: 2a7e244ff903442f6b0a9e07c22d0806
+    layerID: 1239
+    mosaicPosition: {x: 568, y: 284}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Boar01_Face03
+    spriteName: Boar01_Face03
+    isGroup: 0
+    parentIndex: 34
+    spriteID: 65cbda26c2a194db5878a53ece3e3ea0
+    layerID: 1287
+    mosaicPosition: {x: 568, y: 144}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Boar01_Body
+    spriteName: Boar01_Body
+    isGroup: 0
+    parentIndex: 34
+    spriteID: a68bafca4a7974697969f22152358307
+    layerID: 1079
+    mosaicPosition: {x: 4, y: 994}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Boar01_Tail
+    spriteName: Boar01_Tail
+    isGroup: 0
+    parentIndex: 34
+    spriteID: a2c2fb59fe9db426ca66c28fb28b41fa
+    layerID: 1040
+    mosaicPosition: {x: 384, y: 1202}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Boar01_FrontLeftLeg
+    spriteName: Boar01_FrontLeftLeg
+    isGroup: 0
+    parentIndex: 34
+    spriteID: e8abb318f7bdd488d870f6c68c8207c7
+    layerID: 1036
+    mosaicPosition: {x: 568, y: 1516}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Boar01_BackLeftLeg
+    spriteName: Boar01_BackLeftLeg
+    isGroup: 0
+    parentIndex: 34
+    spriteID: 39a2129470ca642baa3caa5c69c8843d
+    layerID: 1031
+    mosaicPosition: {x: 460, y: 4}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  mosaicPSDLayers: []
+  rigPSDLayers: []
+  sharedRigPSDLayers: []
+  importFileNodeState: 1
+  platformSettingsDirtyTick: 0
+  spriteSizeExpandChanged: 0
+  generateGOHierarchy: 0
+  textureAssetName: 
+  prefabAssetName: 
+  spriteLibAssetName: 
+  skeletonAssetName: 
+  secondarySpriteTextures: []

@@ -1,7 +1,1850 @@
 fileFormatVersion: 2
 guid: 705a292461c40b4498c222ed42c194ae
-DefaultImporter:
+ScriptedImporter:
+  internalIDToNameTable: []
   externalObjects: {}
+  serializedVersion: 2
   userData: 
   assetBundleName: 
   assetBundleVariant: 
+  script: {fileID: 11500000, guid: b2a9591990af98743ba3ff7cf1000886, type: 3}
+  textureImporterSettings:
+    alphaSource: 1
+    mipMapMode: 0
+    enableMipMap: 1
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+    convertToNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+    swizzle: 50462976
+    isReadable: 0
+    streamingMipmaps: 0
+    streamingMipmapsPriority: 0
+    vTOnly: 0
+    ignoreMipmapLimit: 0
+    nPOTScale: 1
+    sRGBTexture: 1
+    spriteMode: 2
+    spriteExtrude: 1
+    spriteMeshType: 1
+    alignment: 0
+    spritePivot: {x: 0.5, y: 0.5}
+    spritePixelsToUnits: 100
+    spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+    spriteGenerateFallbackPhysicsShape: 0
+    generateCubemap: 6
+    cubemapConvolution: 0
+    seamlessCubemap: 0
+    alphaIsTransparency: 1
+    spriteTessellationDetail: -1
+    textureType: 8
+    textureShape: 1
+    singleChannelComponent: 0
+    flipbookRows: 0
+    flipbookColumns: 0
+    ignorePngGamma: 0
+    cookieMode: 0
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 0
+    wrapV: 0
+    wrapW: 0
+    normalMap: 0
+    textureFormat: 0
+    maxTextureSize: 0
+    lightmap: 0
+    compressionQuality: 0
+    linearTexture: 0
+    grayScaleToAlpha: 0
+    rGBM: 0
+    cubemapConvolutionSteps: 0
+    cubemapConvolutionExponent: 0
+    maxTextureSizeSet: 0
+    compressionQualitySet: 0
+    textureFormatSet: 0
+    applyGammaDecoding: 0
+  singleSpriteImportData:
+  - name: 
+    originalName: 
+    pivot: {x: 0, y: 0}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    spriteID: 30e874517b87c415fb866119ff5bf7b3
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 0, y: 0}
+    spritePosition: {x: 0, y: 0}
+  multiSpriteImportData: []
+  layeredSpriteImportData:
+  - name: Wolf03_UpperMouth
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 380
+      y: 1923
+      width: 136
+      height: 95
+    spriteID: 75f40549340fe47e78b8df7e7d8bbc36
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 380, y: 1923}
+    spritePosition: {x: 452, y: 71}
+  - name: Wolf03_Eyes03
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 256
+      y: 1985
+      width: 116
+      height: 57
+    spriteID: 3126ca1538b814a298cd89123ca46b18
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 256, y: 1985}
+    spritePosition: {x: 438, y: 152}
+  - name: Wolf03_Eyes02
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 551
+      y: 470
+      width: 116
+      height: 57
+    spriteID: b48a429941081421996db9cf34ef8c50
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 551, y: 470}
+    spritePosition: {x: 438, y: 152}
+  - name: Wolf03_Eyes01
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 551
+      y: 535
+      width: 116
+      height: 57
+    spriteID: 7022faeb4e7894a9889915ff94d3beb1
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 551, y: 535}
+    spritePosition: {x: 438, y: 152}
+  - name: Wolf03_Tongue
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 288
+      y: 864
+      width: 59
+      height: 72
+    spriteID: e41179ec0333d408f999fec91bfdb9b0
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 288, y: 864}
+    spritePosition: {x: 467, y: 60}
+  - name: Wolf03_LowerMouth
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 380
+      y: 1534
+      width: 129
+      height: 127
+    spriteID: 674cf411708024635b61a8530c9dac53
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 380, y: 1534}
+    spritePosition: {x: 454, y: 27}
+  - name: Wolf03_Head
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 1175
+      width: 246
+      height: 262
+    spriteID: 21a97ac40a0ae4218bb097e40a04524e
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 1175}
+    spritePosition: {x: 349, y: 53}
+  - name: Wolf03_FrontRightFeet
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 551
+      y: 688
+      width: 58
+      height: 27
+    spriteID: c2c94d7f1fa7e4ce0ab3cf35d904441b
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 551, y: 688}
+    spritePosition: {x: 342, y: 0}
+  - name: Wolf03_FrontRightLeg
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 258
+      y: 1175
+      width: 59
+      height: 100
+    spriteID: 90c032814b70e45cd941857d44528eb7
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 258, y: 1175}
+    spritePosition: {x: 331, y: 10}
+  - name: Wolf03_BackRightFeet
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 288
+      y: 1104
+      width: 71
+      height: 36
+    spriteID: 229e23c64f1db41f1a6d735c6dffd522
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 288, y: 1104}
+    spritePosition: {x: 168, y: 0}
+  - name: Wolf03_BackRightLeg
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 380
+      y: 448
+      width: 116
+      height: 173
+    spriteID: 1220925f9e8f64d7294706a579bca829
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 380, y: 448}
+    spritePosition: {x: 120, y: 12}
+  - name: Wolf03_Body
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 322
+      width: 368
+      height: 266
+    spriteID: 1ed0cad41425a45dbad63efc77fa79ff
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 322}
+    spritePosition: {x: 119, y: 23}
+  - name: Wolf03_BackLeftFeet
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 258
+      y: 1391
+      width: 71
+      height: 36
+    spriteID: 59ce730e14f804af5b58bdc8a09b0681
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 258, y: 1391}
+    spritePosition: {x: 247, y: 0}
+  - name: Wolf03_BackLeftLeg
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 380
+      y: 629
+      width: 116
+      height: 173
+    spriteID: cd78cf8c76e3140b7a047131d3a6e084
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 380, y: 629}
+    spritePosition: {x: 199, y: 12}
+  - name: Wolf03_FrontRightFeet
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 551
+      y: 723
+      width: 58
+      height: 27
+    spriteID: cc0f36f63a3e348c49e2139541e634f9
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 551, y: 723}
+    spritePosition: {x: 385, y: 0}
+  - name: Wolf03_FrontRightLeg
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 258
+      y: 1283
+      width: 59
+      height: 100
+    spriteID: 968252c7db9be46d79bd1e869b5d275c
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 258, y: 1283}
+    spritePosition: {x: 374, y: 11}
+  - name: Wolf03_Tail
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 380
+      y: 4
+      width: 163
+      height: 140
+    spriteID: 15d6614db41b746c3b7686bb51ed9298
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 380, y: 4}
+    spritePosition: {x: 0, y: 162}
+  - name: Wolf02_UpperMouth
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 551
+      y: 4
+      width: 136
+      height: 95
+    spriteID: a5438ffb9ba994ead8e7544c781cb7a3
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 551, y: 4}
+    spritePosition: {x: 452, y: 71}
+  - name: Wolf02_Eyes03
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 1985
+      width: 118
+      height: 57
+    spriteID: f53e86cb65d8a4899a449ca8404cd667
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 1985}
+    spritePosition: {x: 438, y: 152}
+  - name: Wolf02_Eyes02
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 130
+      y: 1985
+      width: 118
+      height: 57
+    spriteID: 2d1870f4257a1404a8b15d571e7e6e62
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 130, y: 1985}
+    spritePosition: {x: 438, y: 152}
+  - name: Wolf02_Eyes01
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 551
+      y: 210
+      width: 118
+      height: 57
+    spriteID: 2d66f4db1aa384f70902f6aeac61571d
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 551, y: 210}
+    spritePosition: {x: 438, y: 152}
+  - name: Wolf02_Tongue
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 288
+      y: 944
+      width: 59
+      height: 72
+    spriteID: ca69ddabb237c4abe82929447d1b39a8
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 288, y: 944}
+    spritePosition: {x: 467, y: 60}
+  - name: Wolf02_LowerMouth
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 380
+      y: 1669
+      width: 129
+      height: 119
+    spriteID: ca266c1eb709e41b5aa2eb5b0a623182
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 380, y: 1669}
+    spritePosition: {x: 454, y: 35}
+  - name: Wolf02_Head
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 1445
+      width: 246
+      height: 262
+    spriteID: c047046bdacb44eaf8201b925eb0eee4
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 1445}
+    spritePosition: {x: 349, y: 53}
+  - name: Wolf02_Body_Fur
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 864
+      width: 276
+      height: 303
+    spriteID: bc3d0963f69ff4e56b2d1412a64e9f23
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 864}
+    spritePosition: {x: 248, y: 28}
+  - name: Wolf02_FrontRightFeet
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 551
+      y: 758
+      width: 58
+      height: 27
+    spriteID: 8ab00ae6faed44671a914c5ef30588e6
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 551, y: 758}
+    spritePosition: {x: 342, y: 0}
+  - name: Wolf02_FrontRightLeg
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 258
+      y: 1445
+      width: 59
+      height: 100
+    spriteID: 6c3283d36f289494a8158949ca105174
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 258, y: 1445}
+    spritePosition: {x: 331, y: 10}
+  - name: Wolf02_BackRightFeet
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 258
+      y: 1661
+      width: 71
+      height: 36
+    spriteID: 9ad78d0e84ff140abb9742213cebc80a
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 258, y: 1661}
+    spritePosition: {x: 168, y: 0}
+  - name: Wolf02_BackRightLeg
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 380
+      y: 810
+      width: 116
+      height: 173
+    spriteID: 09be402805afc4760bf4bc6724272f18
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 380, y: 810}
+    spritePosition: {x: 120, y: 12}
+  - name: Wolf02_Body
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 596
+      width: 368
+      height: 260
+    spriteID: 8c694c885d0664dd0ac141cfd5d52c75
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 596}
+    spritePosition: {x: 119, y: 23}
+  - name: Wolf02_BackLeftFeet
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 258
+      y: 1931
+      width: 71
+      height: 36
+    spriteID: 980ade86cd3aa45a7b0c11aa7aacb751
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 258, y: 1931}
+    spritePosition: {x: 247, y: 0}
+  - name: Wolf02_BackLeftLeg
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 380
+      y: 991
+      width: 116
+      height: 173
+    spriteID: 38a54da0ee3c145a7ab09c8ac8ba90de
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 380, y: 991}
+    spritePosition: {x: 199, y: 12}
+  - name: Wolf02_FrontLeftFeet
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 551
+      y: 793
+      width: 58
+      height: 27
+    spriteID: 8b4f4776717d646839d7ffd96aadc68f
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 551, y: 793}
+    spritePosition: {x: 385, y: 0}
+  - name: Wolf02_FrontLeftLeg
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 258
+      y: 1553
+      width: 59
+      height: 100
+    spriteID: 68eba8e5dded341f880c476a4b9b41a4
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 258, y: 1553}
+    spritePosition: {x: 374, y: 11}
+  - name: Wolf02_Tail
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 380
+      y: 152
+      width: 163
+      height: 140
+    spriteID: 387692dae070c47e294eaeb61314f939
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 380, y: 152}
+    spritePosition: {x: 0, y: 162}
+  - name: Wolf01_UpperMouth
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 551
+      y: 107
+      width: 136
+      height: 95
+    spriteID: 808baf66a80cf45778112c27fd3b1c7e
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 551, y: 107}
+    spritePosition: {x: 452, y: 71}
+  - name: Wolf01_Eyes03
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 551
+      y: 275
+      width: 118
+      height: 57
+    spriteID: e9e7625e862644016967789e2b4eccd4
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 551, y: 275}
+    spritePosition: {x: 438, y: 152}
+  - name: Wolf01_Eyes02
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 551
+      y: 340
+      width: 118
+      height: 57
+    spriteID: 53b7bb00904b44da0a705c660208c9d2
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 551, y: 340}
+    spritePosition: {x: 438, y: 152}
+  - name: Wolf01_Eyes01
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 551
+      y: 405
+      width: 118
+      height: 57
+    spriteID: 8524bea3b1e12408383ca2791249aedc
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 551, y: 405}
+    spritePosition: {x: 438, y: 152}
+  - name: Wolf01_Tongue
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 288
+      y: 1024
+      width: 59
+      height: 72
+    spriteID: 02d4233416dce40dab4e68e33495ca07
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 288, y: 1024}
+    spritePosition: {x: 467, y: 60}
+  - name: Wolf01_LowerMouth
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 380
+      y: 1796
+      width: 129
+      height: 119
+    spriteID: 9a8bdd4b0e6784db4846e1ed4bcaeb98
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 380, y: 1796}
+    spritePosition: {x: 454, y: 35}
+  - name: Wolf01_Head
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 1715
+      width: 246
+      height: 262
+    spriteID: 0ecebcaac59254cbb84cdd8eb2582197
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 1715}
+    spritePosition: {x: 349, y: 53}
+  - name: Wolf01_FrontRightFeet
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 551
+      y: 828
+      width: 58
+      height: 27
+    spriteID: 9d249aa2a8cee4b29befffcca9d8d2e9
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 551, y: 828}
+    spritePosition: {x: 342, y: 0}
+  - name: Wolf01_FrontRightLeg
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 258
+      y: 1715
+      width: 59
+      height: 100
+    spriteID: bd7342c14588347b7996a7a745f38048
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 258, y: 1715}
+    spritePosition: {x: 331, y: 10}
+  - name: Wolf01_BackRightFeet
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 551
+      y: 600
+      width: 71
+      height: 36
+    spriteID: 92251f46dfed541449b8525546a78072
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 551, y: 600}
+    spritePosition: {x: 168, y: 0}
+  - name: Wolf01_BackRightLeg
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 380
+      y: 1172
+      width: 116
+      height: 173
+    spriteID: 797bb2e7ec54e4c13a8149fb06dcc1d4
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 380, y: 1172}
+    spritePosition: {x: 120, y: 12}
+  - name: Wolf01_Body
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 4
+      width: 368
+      height: 310
+    spriteID: a3dd71ca32cdb4a87a1ad7db9351924f
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 4}
+    spritePosition: {x: 119, y: 23}
+  - name: Wolf01_BackLeftFeet
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 551
+      y: 644
+      width: 71
+      height: 36
+    spriteID: 668dbead32e9f4bac90d36d8d1fcfd3d
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 551, y: 644}
+    spritePosition: {x: 247, y: 0}
+  - name: Wolf01_BackLeftLeg
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 380
+      y: 1353
+      width: 116
+      height: 173
+    spriteID: e77391f48d4d6473fb3c6d2b38a064d0
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 380, y: 1353}
+    spritePosition: {x: 199, y: 12}
+  - name: Wolf01_FrontLeftFeet
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 551
+      y: 863
+      width: 58
+      height: 27
+    spriteID: a6520c4b6b3414ae4b00c6a2e1f8de28
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 551, y: 863}
+    spritePosition: {x: 385, y: 0}
+  - name: Wolf01_FrontLeftLeg
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 258
+      y: 1823
+      width: 59
+      height: 100
+    spriteID: 9db3e6eaa72f442f68cbf8c5894e8343
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 258, y: 1823}
+    spritePosition: {x: 374, y: 11}
+  - name: Wolf01_Tail
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 380
+      y: 300
+      width: 163
+      height: 140
+    spriteID: 0b74e340a50bb401db57a2b0e752d46c
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 380, y: 300}
+    spritePosition: {x: 0, y: 162}
+  spriteImportData: []
+  rigSpriteImportData: []
+  sharedRigSpriteImportData: []
+  mosaicSpriteImportData: []
+  sharedRigCharacterData:
+    bones: []
+    parts: []
+    dimension: {x: 0, y: 0}
+    characterGroups: []
+    pivot: {x: 0, y: 0}
+    boneReadOnly: 0
+  characterData:
+    bones: []
+    parts: []
+    dimension: {x: 0, y: 0}
+    characterGroups: []
+    pivot: {x: 0, y: 0}
+    boneReadOnly: 0
+  platformSettings: []
+  mosaicLayers: 1
+  characterMode: 1
+  documentPivot: {x: 0, y: 0}
+  documentAlignment: 7
+  importHiddenLayers: 0
+  layerMappingOption: 2
+  generatePhysicsShape: 0
+  paperDollMode: 0
+  keepDupilcateSpriteName: 1
+  generateTileAssets: 0
+  tilePaletteCellLayout: 0
+  tilePaletteHexagonLayout: 0
+  tilePaletteCellSize: {x: 1, y: 1, z: 0}
+  tilePaletteCellSizing: 0
+  transparencySortMode: 0
+  transparencySortAxis: {x: 0, y: 0, z: 1}
+  tileTemplate: {instanceID: 0}
+  padding: 4
+  spriteSizeExpand: 0
+  skeletonAssetReferenceID: 
+  pipeline: {instanceID: 0}
+  pipelineVersion: 
+  spriteCategoryList:
+    categories: []
+  spritePackingTag: 
+  resliceFromLayer: 0
+  pSDLayerImportSetting: []
+  psdLayers:
+  - name: Wolf03
+    spriteName: 
+    isGroup: 1
+    parentIndex: -1
+    spriteID: 49183a5d7e4424259a045cfaadd800ff
+    layerID: 491
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 1
+  - name: Wolf03_UpperMouth
+    spriteName: Wolf03_UpperMouth
+    isGroup: 0
+    parentIndex: 0
+    spriteID: 75f40549340fe47e78b8df7e7d8bbc36
+    layerID: 490
+    mosaicPosition: {x: 380, y: 1923}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Wolf03_Eyes03
+    spriteName: Wolf03_Eyes03
+    isGroup: 0
+    parentIndex: 0
+    spriteID: 3126ca1538b814a298cd89123ca46b18
+    layerID: 763
+    mosaicPosition: {x: 256, y: 1985}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Wolf03_Eyes02
+    spriteName: Wolf03_Eyes02
+    isGroup: 0
+    parentIndex: 0
+    spriteID: b48a429941081421996db9cf34ef8c50
+    layerID: 750
+    mosaicPosition: {x: 551, y: 470}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Wolf03_Eyes01
+    spriteName: Wolf03_Eyes01
+    isGroup: 0
+    parentIndex: 0
+    spriteID: 7022faeb4e7894a9889915ff94d3beb1
+    layerID: 457
+    mosaicPosition: {x: 551, y: 535}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Wolf03_Tongue
+    spriteName: Wolf03_Tongue
+    isGroup: 0
+    parentIndex: 0
+    spriteID: e41179ec0333d408f999fec91bfdb9b0
+    layerID: 812
+    mosaicPosition: {x: 288, y: 864}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Wolf03_LowerMouth
+    spriteName: Wolf03_LowerMouth
+    isGroup: 0
+    parentIndex: 0
+    spriteID: 674cf411708024635b61a8530c9dac53
+    layerID: 446
+    mosaicPosition: {x: 380, y: 1534}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Wolf03_Head
+    spriteName: Wolf03_Head
+    isGroup: 0
+    parentIndex: 0
+    spriteID: 21a97ac40a0ae4218bb097e40a04524e
+    layerID: 428
+    mosaicPosition: {x: 4, y: 1175}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Wolf03_FrontRightFeet
+    spriteName: Wolf03_FrontRightFeet
+    isGroup: 0
+    parentIndex: 0
+    spriteID: c2c94d7f1fa7e4ce0ab3cf35d904441b
+    layerID: 2089
+    mosaicPosition: {x: 551, y: 688}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Wolf03_FrontRightLeg
+    spriteName: Wolf03_FrontRightLeg
+    isGroup: 0
+    parentIndex: 0
+    spriteID: 90c032814b70e45cd941857d44528eb7
+    layerID: 2082
+    mosaicPosition: {x: 258, y: 1175}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Wolf03_BackRightFeet
+    spriteName: Wolf03_BackRightFeet
+    isGroup: 0
+    parentIndex: 0
+    spriteID: 229e23c64f1db41f1a6d735c6dffd522
+    layerID: 3004
+    mosaicPosition: {x: 288, y: 1104}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Wolf03_BackRightLeg
+    spriteName: Wolf03_BackRightLeg
+    isGroup: 0
+    parentIndex: 0
+    spriteID: 1220925f9e8f64d7294706a579bca829
+    layerID: 2995
+    mosaicPosition: {x: 380, y: 448}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Wolf03_Body
+    spriteName: Wolf03_Body
+    isGroup: 0
+    parentIndex: 0
+    spriteID: 1ed0cad41425a45dbad63efc77fa79ff
+    layerID: 2784
+    mosaicPosition: {x: 4, y: 322}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Wolf03_BackLeftFeet
+    spriteName: Wolf03_BackLeftFeet
+    isGroup: 0
+    parentIndex: 0
+    spriteID: 59ce730e14f804af5b58bdc8a09b0681
+    layerID: 2983
+    mosaicPosition: {x: 258, y: 1391}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Wolf03_BackLeftLeg
+    spriteName: Wolf03_BackLeftLeg
+    isGroup: 0
+    parentIndex: 0
+    spriteID: cd78cf8c76e3140b7a047131d3a6e084
+    layerID: 2974
+    mosaicPosition: {x: 380, y: 629}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Wolf03_FrontRightFeet
+    spriteName: Wolf03_FrontRightFeet
+    isGroup: 0
+    parentIndex: 0
+    spriteID: cc0f36f63a3e348c49e2139541e634f9
+    layerID: 2209
+    mosaicPosition: {x: 551, y: 723}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Wolf03_FrontRightLeg
+    spriteName: Wolf03_FrontRightLeg
+    isGroup: 0
+    parentIndex: 0
+    spriteID: 968252c7db9be46d79bd1e869b5d275c
+    layerID: 2202
+    mosaicPosition: {x: 258, y: 1283}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Wolf03_Tail
+    spriteName: Wolf03_Tail
+    isGroup: 0
+    parentIndex: 0
+    spriteID: 15d6614db41b746c3b7686bb51ed9298
+    layerID: 341
+    mosaicPosition: {x: 380, y: 4}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Wolf02
+    spriteName: 
+    isGroup: 1
+    parentIndex: -1
+    spriteID: 135aca8ccd9284b4aa9f301dc9985fd9
+    layerID: 309
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 1
+  - name: Wolf02_UpperMouth
+    spriteName: Wolf02_UpperMouth
+    isGroup: 0
+    parentIndex: 18
+    spriteID: a5438ffb9ba994ead8e7544c781cb7a3
+    layerID: 308
+    mosaicPosition: {x: 551, y: 4}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Wolf02_Eyes03
+    spriteName: Wolf02_Eyes03
+    isGroup: 0
+    parentIndex: 18
+    spriteID: f53e86cb65d8a4899a449ca8404cd667
+    layerID: 299
+    mosaicPosition: {x: 4, y: 1985}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Wolf02_Eyes02
+    spriteName: Wolf02_Eyes02
+    isGroup: 0
+    parentIndex: 18
+    spriteID: 2d1870f4257a1404a8b15d571e7e6e62
+    layerID: 286
+    mosaicPosition: {x: 130, y: 1985}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Wolf02_Eyes01
+    spriteName: Wolf02_Eyes01
+    isGroup: 0
+    parentIndex: 18
+    spriteID: 2d66f4db1aa384f70902f6aeac61571d
+    layerID: 275
+    mosaicPosition: {x: 551, y: 210}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Wolf02_Tongue
+    spriteName: Wolf02_Tongue
+    isGroup: 0
+    parentIndex: 18
+    spriteID: ca69ddabb237c4abe82929447d1b39a8
+    layerID: 504
+    mosaicPosition: {x: 288, y: 944}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Wolf02_LowerMouth
+    spriteName: Wolf02_LowerMouth
+    isGroup: 0
+    parentIndex: 18
+    spriteID: ca266c1eb709e41b5aa2eb5b0a623182
+    layerID: 264
+    mosaicPosition: {x: 380, y: 1669}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Wolf02_Head
+    spriteName: Wolf02_Head
+    isGroup: 0
+    parentIndex: 18
+    spriteID: c047046bdacb44eaf8201b925eb0eee4
+    layerID: 247
+    mosaicPosition: {x: 4, y: 1445}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Wolf02_Body_Fur
+    spriteName: Wolf02_Body_Fur
+    isGroup: 0
+    parentIndex: 18
+    spriteID: bc3d0963f69ff4e56b2d1412a64e9f23
+    layerID: 511
+    mosaicPosition: {x: 4, y: 864}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Wolf02_FrontRightFeet
+    spriteName: Wolf02_FrontRightFeet
+    isGroup: 0
+    parentIndex: 18
+    spriteID: 8ab00ae6faed44671a914c5ef30588e6
+    layerID: 1846
+    mosaicPosition: {x: 551, y: 758}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Wolf02_FrontRightLeg
+    spriteName: Wolf02_FrontRightLeg
+    isGroup: 0
+    parentIndex: 18
+    spriteID: 6c3283d36f289494a8158949ca105174
+    layerID: 1839
+    mosaicPosition: {x: 258, y: 1445}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Wolf02_BackRightFeet
+    spriteName: Wolf02_BackRightFeet
+    isGroup: 0
+    parentIndex: 18
+    spriteID: 9ad78d0e84ff140abb9742213cebc80a
+    layerID: 3046
+    mosaicPosition: {x: 258, y: 1661}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Wolf02_BackRightLeg
+    spriteName: Wolf02_BackRightLeg
+    isGroup: 0
+    parentIndex: 18
+    spriteID: 09be402805afc4760bf4bc6724272f18
+    layerID: 3037
+    mosaicPosition: {x: 380, y: 810}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Wolf02_Body
+    spriteName: Wolf02_Body
+    isGroup: 0
+    parentIndex: 18
+    spriteID: 8c694c885d0664dd0ac141cfd5d52c75
+    layerID: 2514
+    mosaicPosition: {x: 4, y: 596}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Wolf02_BackLeftFeet
+    spriteName: Wolf02_BackLeftFeet
+    isGroup: 0
+    parentIndex: 18
+    spriteID: 980ade86cd3aa45a7b0c11aa7aacb751
+    layerID: 3025
+    mosaicPosition: {x: 258, y: 1931}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Wolf02_BackLeftLeg
+    spriteName: Wolf02_BackLeftLeg
+    isGroup: 0
+    parentIndex: 18
+    spriteID: 38a54da0ee3c145a7ab09c8ac8ba90de
+    layerID: 3016
+    mosaicPosition: {x: 380, y: 991}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Wolf02_FrontLeftFeet
+    spriteName: Wolf02_FrontLeftFeet
+    isGroup: 0
+    parentIndex: 18
+    spriteID: 8b4f4776717d646839d7ffd96aadc68f
+    layerID: 1775
+    mosaicPosition: {x: 551, y: 793}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Wolf02_FrontLeftLeg
+    spriteName: Wolf02_FrontLeftLeg
+    isGroup: 0
+    parentIndex: 18
+    spriteID: 68eba8e5dded341f880c476a4b9b41a4
+    layerID: 1768
+    mosaicPosition: {x: 258, y: 1553}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Wolf02_Tail
+    spriteName: Wolf02_Tail
+    isGroup: 0
+    parentIndex: 18
+    spriteID: 387692dae070c47e294eaeb61314f939
+    layerID: 171
+    mosaicPosition: {x: 380, y: 152}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Wolf01
+    spriteName: 
+    isGroup: 1
+    parentIndex: -1
+    spriteID: 5ca2a40d00f934a99a5ca7532a856fa4
+    layerID: 120
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 1
+  - name: Wolf01_UpperMouth
+    spriteName: Wolf01_UpperMouth
+    isGroup: 0
+    parentIndex: 37
+    spriteID: 808baf66a80cf45778112c27fd3b1c7e
+    layerID: 119
+    mosaicPosition: {x: 551, y: 107}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Wolf01_Eyes03
+    spriteName: Wolf01_Eyes03
+    isGroup: 0
+    parentIndex: 37
+    spriteID: e9e7625e862644016967789e2b4eccd4
+    layerID: 143
+    mosaicPosition: {x: 551, y: 275}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Wolf01_Eyes02
+    spriteName: Wolf01_Eyes02
+    isGroup: 0
+    parentIndex: 37
+    spriteID: 53b7bb00904b44da0a705c660208c9d2
+    layerID: 155
+    mosaicPosition: {x: 551, y: 340}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Wolf01_Eyes01
+    spriteName: Wolf01_Eyes01
+    isGroup: 0
+    parentIndex: 37
+    spriteID: 8524bea3b1e12408383ca2791249aedc
+    layerID: 95
+    mosaicPosition: {x: 551, y: 405}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Wolf01_Tongue
+    spriteName: Wolf01_Tongue
+    isGroup: 0
+    parentIndex: 37
+    spriteID: 02d4233416dce40dab4e68e33495ca07
+    layerID: 499
+    mosaicPosition: {x: 288, y: 1024}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Wolf01_LowerMouth
+    spriteName: Wolf01_LowerMouth
+    isGroup: 0
+    parentIndex: 37
+    spriteID: 9a8bdd4b0e6784db4846e1ed4bcaeb98
+    layerID: 110
+    mosaicPosition: {x: 380, y: 1796}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Wolf01_Head
+    spriteName: Wolf01_Head
+    isGroup: 0
+    parentIndex: 37
+    spriteID: 0ecebcaac59254cbb84cdd8eb2582197
+    layerID: 85
+    mosaicPosition: {x: 4, y: 1715}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Wolf01_FrontRightFeet
+    spriteName: Wolf01_FrontRightFeet
+    isGroup: 0
+    parentIndex: 37
+    spriteID: 9d249aa2a8cee4b29befffcca9d8d2e9
+    layerID: 1636
+    mosaicPosition: {x: 551, y: 828}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Wolf01_FrontRightLeg
+    spriteName: Wolf01_FrontRightLeg
+    isGroup: 0
+    parentIndex: 37
+    spriteID: bd7342c14588347b7996a7a745f38048
+    layerID: 1629
+    mosaicPosition: {x: 258, y: 1715}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Wolf01_BackRightFeet
+    spriteName: Wolf01_BackRightFeet
+    isGroup: 0
+    parentIndex: 37
+    spriteID: 92251f46dfed541449b8525546a78072
+    layerID: 3088
+    mosaicPosition: {x: 551, y: 600}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Wolf01_BackRightLeg
+    spriteName: Wolf01_BackRightLeg
+    isGroup: 0
+    parentIndex: 37
+    spriteID: 797bb2e7ec54e4c13a8149fb06dcc1d4
+    layerID: 3079
+    mosaicPosition: {x: 380, y: 1172}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Wolf01_Body
+    spriteName: Wolf01_Body
+    isGroup: 0
+    parentIndex: 37
+    spriteID: a3dd71ca32cdb4a87a1ad7db9351924f
+    layerID: 2280
+    mosaicPosition: {x: 4, y: 4}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Wolf01_BackLeftFeet
+    spriteName: Wolf01_BackLeftFeet
+    isGroup: 0
+    parentIndex: 37
+    spriteID: 668dbead32e9f4bac90d36d8d1fcfd3d
+    layerID: 3067
+    mosaicPosition: {x: 551, y: 644}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Wolf01_BackLeftLeg
+    spriteName: Wolf01_BackLeftLeg
+    isGroup: 0
+    parentIndex: 37
+    spriteID: e77391f48d4d6473fb3c6d2b38a064d0
+    layerID: 3058
+    mosaicPosition: {x: 380, y: 1353}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Wolf01_FrontLeftFeet
+    spriteName: Wolf01_FrontLeftFeet
+    isGroup: 0
+    parentIndex: 37
+    spriteID: a6520c4b6b3414ae4b00c6a2e1f8de28
+    layerID: 1559
+    mosaicPosition: {x: 551, y: 863}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Wolf01_FrontLeftLeg
+    spriteName: Wolf01_FrontLeftLeg
+    isGroup: 0
+    parentIndex: 37
+    spriteID: 9db3e6eaa72f442f68cbf8c5894e8343
+    layerID: 1552
+    mosaicPosition: {x: 258, y: 1823}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Wolf01_Tail
+    spriteName: Wolf01_Tail
+    isGroup: 0
+    parentIndex: 37
+    spriteID: 0b74e340a50bb401db57a2b0e752d46c
+    layerID: 16
+    mosaicPosition: {x: 380, y: 300}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  mosaicPSDLayers: []
+  rigPSDLayers: []
+  sharedRigPSDLayers: []
+  importFileNodeState: 1
+  platformSettingsDirtyTick: 0
+  spriteSizeExpandChanged: 0
+  generateGOHierarchy: 0
+  textureAssetName: 
+  prefabAssetName: 
+  spriteLibAssetName: 
+  skeletonAssetName: 
+  secondarySpriteTextures: []

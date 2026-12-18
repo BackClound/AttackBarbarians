@@ -1,7 +1,1476 @@
 fileFormatVersion: 2
 guid: f84623aa521264447b52225d1fb35de2
-DefaultImporter:
+ScriptedImporter:
+  internalIDToNameTable: []
   externalObjects: {}
+  serializedVersion: 2
   userData: 
   assetBundleName: 
   assetBundleVariant: 
+  script: {fileID: 11500000, guid: b2a9591990af98743ba3ff7cf1000886, type: 3}
+  textureImporterSettings:
+    alphaSource: 1
+    mipMapMode: 0
+    enableMipMap: 1
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+    convertToNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+    swizzle: 50462976
+    isReadable: 0
+    streamingMipmaps: 0
+    streamingMipmapsPriority: 0
+    vTOnly: 0
+    ignoreMipmapLimit: 0
+    nPOTScale: 1
+    sRGBTexture: 1
+    spriteMode: 2
+    spriteExtrude: 1
+    spriteMeshType: 1
+    alignment: 0
+    spritePivot: {x: 0.5, y: 0.5}
+    spritePixelsToUnits: 100
+    spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+    spriteGenerateFallbackPhysicsShape: 0
+    generateCubemap: 6
+    cubemapConvolution: 0
+    seamlessCubemap: 0
+    alphaIsTransparency: 1
+    spriteTessellationDetail: -1
+    textureType: 8
+    textureShape: 1
+    singleChannelComponent: 0
+    flipbookRows: 0
+    flipbookColumns: 0
+    ignorePngGamma: 0
+    cookieMode: 0
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 0
+    wrapV: 0
+    wrapW: 0
+    normalMap: 0
+    textureFormat: 0
+    maxTextureSize: 0
+    lightmap: 0
+    compressionQuality: 0
+    linearTexture: 0
+    grayScaleToAlpha: 0
+    rGBM: 0
+    cubemapConvolutionSteps: 0
+    cubemapConvolutionExponent: 0
+    maxTextureSizeSet: 0
+    compressionQualitySet: 0
+    textureFormatSet: 0
+    applyGammaDecoding: 0
+  singleSpriteImportData:
+  - name: 
+    originalName: 
+    pivot: {x: 0, y: 0}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    spriteID: 864a2f4686d7c48a98596e90c8e01690
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 0, y: 0}
+    spritePosition: {x: 0, y: 0}
+  multiSpriteImportData: []
+  layeredSpriteImportData:
+  - name: Troll04_Eyes02
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 536
+      y: 672
+      width: 167
+      height: 133
+    spriteID: 8854a35e61f724ffebdee9fdde4d6dcf
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 536, y: 672}
+    spritePosition: {x: 261, y: 224}
+  - name: Troll04_Eyes01
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 536
+      y: 530
+      width: 173
+      height: 134
+    spriteID: 28feadb2819484578b6301d866793cc4
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 536, y: 530}
+    spritePosition: {x: 256, y: 224}
+  - name: Troll04_Head
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 4
+      width: 360
+      height: 315
+    spriteID: 588dd1f1474ab4bedaf456e7a4b39d73
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 4}
+    spritePosition: {x: 130, y: 166}
+  - name: Troll04_RightArm
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 536
+      y: 1116
+      width: 90
+      height: 141
+    spriteID: faf9053a56a6b41dc8c2e6bbe1fa0583
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 536, y: 1116}
+    spritePosition: {x: 196, y: 76}
+  - name: Troll04_Body
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 709
+      y: 4
+      width: 150
+      height: 176
+    spriteID: 581e988fabd024e948b18c1fbc42c00d
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 709, y: 4}
+    spritePosition: {x: 238, y: 48}
+  - name: Troll04_LeftHand
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 709
+      y: 188
+      width: 70
+      height: 84
+    spriteID: 6dc045654433f4519b8ba8f45e0471c6
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 709, y: 188}
+    spritePosition: {x: 365, y: 82}
+  - name: Troll04_RightLeg
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 536
+      y: 1838
+      width: 51
+      height: 98
+    spriteID: ca35fd15bbc494e33bde42419a478645
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 536, y: 1838}
+    spritePosition: {x: 260, y: 0}
+  - name: Troll04_LeftLeg
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 536
+      y: 1414
+      width: 56
+      height: 98
+    spriteID: 98ed679a91f194e6d8eae980e1625d48
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 536, y: 1414}
+    spritePosition: {x: 314, y: 0}
+  - name: Troll04_Weapon
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 967
+      width: 318
+      height: 317
+    spriteID: fbc4adc7a8f774f4daee9d2ed71076eb
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 967}
+    spritePosition: {x: 284, y: 16}
+  - name: Troll04_LeftArm
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 372
+      y: 1404
+      width: 103
+      height: 139
+    spriteID: 623f6ae7271ed4254845cb24b92e9b1c
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 372, y: 1404}
+    spritePosition: {x: 332, y: 82}
+  - name: Troll03_Eyes02
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 1875
+      width: 156
+      height: 151
+    spriteID: 3b932ef04fc8e41f28286a1077cc1ca4
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 1875}
+    spritePosition: {x: 271, y: 180}
+  - name: Troll03_Eyes01
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 168
+      y: 1875
+      width: 156
+      height: 151
+    spriteID: 522c28c42714342709a429530b7bdec0
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 168, y: 1875}
+    spritePosition: {x: 271, y: 180}
+  - name: Troll03_Head
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 651
+      width: 358
+      height: 308
+    spriteID: 22c71c05e27b64805b5987c508acb39d
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 651}
+    spritePosition: {x: 132, y: 166}
+  - name: Troll03_RightArm
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 536
+      y: 813
+      width: 91
+      height: 145
+    spriteID: 00e6a35399b384412af24e611b2aa079
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 536, y: 813}
+    spritePosition: {x: 196, y: 76}
+  - name: Troll03_Body
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 867
+      y: 4
+      width: 132
+      height: 177
+    spriteID: bae94fc012d9742babfb53386e2878f8
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 867, y: 4}
+    spritePosition: {x: 248, y: 47}
+  - name: Troll03_RightLeg
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 536
+      y: 1944
+      width: 51
+      height: 98
+    spriteID: 7715bbde6672a4c12ae7895741c86b77
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 536, y: 1944}
+    spritePosition: {x: 260, y: 0}
+  - name: Troll03_LeftLeg
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 536
+      y: 1520
+      width: 56
+      height: 98
+    spriteID: 78f2395d18b3b40b49e024b33d6aae8b
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 536, y: 1520}
+    spritePosition: {x: 314, y: 0}
+  - name: Troll03_LeftHand
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 787
+      y: 188
+      width: 70
+      height: 84
+    spriteID: 2144a60ef6f8e449eac49dc0304f8819
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 787, y: 188}
+    spritePosition: {x: 365, y: 82}
+  - name: Troll03_Weapon
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 372
+      y: 4
+      width: 329
+      height: 281
+    spriteID: a007413dffada4c05b0140afcf915782
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 372, y: 4}
+    spritePosition: {x: 284, y: 16}
+  - name: Troll03_LeftArm
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 372
+      y: 1551
+      width: 103
+      height: 139
+    spriteID: 2cc566e5b47e04dc8952a5dcccae818b
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 372, y: 1551}
+    spritePosition: {x: 332, y: 82}
+  - name: Troll02_Eyes02
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 372
+      y: 530
+      width: 156
+      height: 151
+    spriteID: a19a6002538bd44aba3cd5aa7b78c96d
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 372, y: 530}
+    spritePosition: {x: 271, y: 180}
+  - name: Troll02_Eyes01
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 372
+      y: 689
+      width: 156
+      height: 151
+    spriteID: 970dd9294b85b433693295e892587e27
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 372, y: 689}
+    spritePosition: {x: 271, y: 180}
+  - name: Troll02_Head
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 327
+      width: 358
+      height: 316
+    spriteID: f544239de547e4828b48a1ac27c7e1df
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 327}
+    spritePosition: {x: 132, y: 166}
+  - name: Troll02_RightArm
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 536
+      y: 966
+      width: 90
+      height: 142
+    spriteID: fb5d072c1b60142f9a8d80e70cb8052e
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 536, y: 966}
+    spritePosition: {x: 196, y: 76}
+  - name: Troll02_Body
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 372
+      y: 848
+      width: 132
+      height: 164
+    spriteID: efeec8c107ed240d2b5fd24766e666bf
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 372, y: 848}
+    spritePosition: {x: 248, y: 60}
+  - name: Troll02_RightLEg
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 635
+      y: 813
+      width: 51
+      height: 98
+    spriteID: 21977fd7ed6364771a2969fd81339d9c
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 635, y: 813}
+    spritePosition: {x: 260, y: 0}
+  - name: Troll02_LeftLeg
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 536
+      y: 1626
+      width: 54
+      height: 98
+    spriteID: 9d5d3148483104ece85b32a2390b4bd3
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 536, y: 1626}
+    spritePosition: {x: 316, y: 0}
+  - name: Troll02_LeftHand
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 867
+      y: 189
+      width: 70
+      height: 84
+    spriteID: bce4473e9878e4a0cb8b25f08d3bda97
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 867, y: 189}
+    spritePosition: {x: 365, y: 82}
+  - name: Troll02_Weapon
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 1585
+      width: 329
+      height: 282
+    spriteID: 3f9ec2b62a727459cbb9a77e5b227247
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 1585}
+    spritePosition: {x: 284, y: 16}
+  - name: Troll02_LeftArm
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 372
+      y: 1698
+      width: 103
+      height: 139
+    spriteID: dbf2644166ef540feb3bed8f19ac47e5
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 372, y: 1698}
+    spritePosition: {x: 332, y: 82}
+  - name: Troll01_Eyes02
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 372
+      y: 1192
+      width: 155
+      height: 98
+    spriteID: 84bcc5b9565784dffa31c9b8d5470347
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 372, y: 1192}
+    spritePosition: {x: 271, y: 233}
+  - name: Troll01_Eyes01
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 372
+      y: 1298
+      width: 155
+      height: 98
+    spriteID: 757f24768e7974cd49a977cc70ba0c9f
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 372, y: 1298}
+    spritePosition: {x: 271, y: 233}
+  - name: Troll01_Head
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 372
+      y: 293
+      width: 358
+      height: 229
+    spriteID: 90f08edc7ddc44bf39c579f879a86584
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 372, y: 293}
+    spritePosition: {x: 132, y: 166}
+  - name: Troll01_RightArm
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 536
+      y: 1265
+      width: 90
+      height: 141
+    spriteID: 0fba919ae206844c0bee3c7623b183a0
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 536, y: 1265}
+    spritePosition: {x: 197, y: 75}
+  - name: Troll01_Body
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 372
+      y: 1020
+      width: 132
+      height: 164
+    spriteID: 562a00f150e9c4ce4a473b6a46e1b1f9
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 372, y: 1020}
+    spritePosition: {x: 248, y: 60}
+  - name: Troll01_RightLeg
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 635
+      y: 919
+      width: 51
+      height: 98
+    spriteID: e63894e94d2544f518b98eab49f3d523
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 635, y: 919}
+    spritePosition: {x: 260, y: 0}
+  - name: Troll01_LeftLeg
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 536
+      y: 1732
+      width: 54
+      height: 98
+    spriteID: 507323465dff54237afad06be384f3d7
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 536, y: 1732}
+    spritePosition: {x: 316, y: 0}
+  - name: Troll01_LeftHand
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 945
+      y: 189
+      width: 70
+      height: 84
+    spriteID: fffe617ba308049ffaf161b620b9d6de
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 945, y: 189}
+    spritePosition: {x: 365, y: 82}
+  - name: Troll01_Weapon
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 1292
+      width: 329
+      height: 285
+    spriteID: 430c9b4168ace4c8096dae97061c8730
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 1292}
+    spritePosition: {x: 284, y: 16}
+  - name: Troll01_LeftArm
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 372
+      y: 1845
+      width: 103
+      height: 139
+    spriteID: 7c14f9da0ec274b7c85e8de16b157700
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 372, y: 1845}
+    spritePosition: {x: 332, y: 82}
+  spriteImportData: []
+  rigSpriteImportData: []
+  sharedRigSpriteImportData: []
+  mosaicSpriteImportData: []
+  sharedRigCharacterData:
+    bones: []
+    parts: []
+    dimension: {x: 0, y: 0}
+    characterGroups: []
+    pivot: {x: 0, y: 0}
+    boneReadOnly: 0
+  characterData:
+    bones: []
+    parts: []
+    dimension: {x: 0, y: 0}
+    characterGroups: []
+    pivot: {x: 0, y: 0}
+    boneReadOnly: 0
+  platformSettings: []
+  mosaicLayers: 1
+  characterMode: 1
+  documentPivot: {x: 0, y: 0}
+  documentAlignment: 7
+  importHiddenLayers: 0
+  layerMappingOption: 2
+  generatePhysicsShape: 0
+  paperDollMode: 0
+  keepDupilcateSpriteName: 1
+  generateTileAssets: 0
+  tilePaletteCellLayout: 0
+  tilePaletteHexagonLayout: 0
+  tilePaletteCellSize: {x: 1, y: 1, z: 0}
+  tilePaletteCellSizing: 0
+  transparencySortMode: 0
+  transparencySortAxis: {x: 0, y: 0, z: 1}
+  tileTemplate: {instanceID: 0}
+  padding: 4
+  spriteSizeExpand: 0
+  skeletonAssetReferenceID: 
+  pipeline: {instanceID: 0}
+  pipelineVersion: 
+  spriteCategoryList:
+    categories: []
+  spritePackingTag: 
+  resliceFromLayer: 0
+  pSDLayerImportSetting: []
+  psdLayers:
+  - name: Troll04
+    spriteName: 
+    isGroup: 1
+    parentIndex: -1
+    spriteID: a74e42f13fa4e48cb8f5a34de839e975
+    layerID: 850
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 1
+  - name: Troll04_Eyes02
+    spriteName: Troll04_Eyes02
+    isGroup: 0
+    parentIndex: 0
+    spriteID: 8854a35e61f724ffebdee9fdde4d6dcf
+    layerID: 985
+    mosaicPosition: {x: 536, y: 672}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Troll04_Eyes01
+    spriteName: Troll04_Eyes01
+    isGroup: 0
+    parentIndex: 0
+    spriteID: 28feadb2819484578b6301d866793cc4
+    layerID: 773
+    mosaicPosition: {x: 536, y: 530}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Troll04_Head
+    spriteName: Troll04_Head
+    isGroup: 0
+    parentIndex: 0
+    spriteID: 588dd1f1474ab4bedaf456e7a4b39d73
+    layerID: 970
+    mosaicPosition: {x: 4, y: 4}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Troll04_RightArm
+    spriteName: Troll04_RightArm
+    isGroup: 0
+    parentIndex: 0
+    spriteID: faf9053a56a6b41dc8c2e6bbe1fa0583
+    layerID: 707
+    mosaicPosition: {x: 536, y: 1116}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Troll04_Body
+    spriteName: Troll04_Body
+    isGroup: 0
+    parentIndex: 0
+    spriteID: 581e988fabd024e948b18c1fbc42c00d
+    layerID: 698
+    mosaicPosition: {x: 709, y: 4}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Troll04_LeftHand
+    spriteName: Troll04_LeftHand
+    isGroup: 0
+    parentIndex: 0
+    spriteID: 6dc045654433f4519b8ba8f45e0471c6
+    layerID: 996
+    mosaicPosition: {x: 709, y: 188}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Troll04_RightLeg
+    spriteName: Troll04_RightLeg
+    isGroup: 0
+    parentIndex: 0
+    spriteID: ca35fd15bbc494e33bde42419a478645
+    layerID: 667
+    mosaicPosition: {x: 536, y: 1838}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Troll04_LeftLeg
+    spriteName: Troll04_LeftLeg
+    isGroup: 0
+    parentIndex: 0
+    spriteID: 98ed679a91f194e6d8eae980e1625d48
+    layerID: 663
+    mosaicPosition: {x: 536, y: 1414}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Troll04_Weapon
+    spriteName: Troll04_Weapon
+    isGroup: 0
+    parentIndex: 0
+    spriteID: fbc4adc7a8f774f4daee9d2ed71076eb
+    layerID: 654
+    mosaicPosition: {x: 4, y: 967}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Troll04_LeftArm
+    spriteName: Troll04_LeftArm
+    isGroup: 0
+    parentIndex: 0
+    spriteID: 623f6ae7271ed4254845cb24b92e9b1c
+    layerID: 577
+    mosaicPosition: {x: 372, y: 1404}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Troll03
+    spriteName: 
+    isGroup: 1
+    parentIndex: -1
+    spriteID: 42ca66a0925bd4c54a20b81f603c52d1
+    layerID: 571
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 1
+  - name: Troll03_Eyes02
+    spriteName: Troll03_Eyes02
+    isGroup: 0
+    parentIndex: 11
+    spriteID: 3b932ef04fc8e41f28286a1077cc1ca4
+    layerID: 966
+    mosaicPosition: {x: 4, y: 1875}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Troll03_Eyes01
+    spriteName: Troll03_Eyes01
+    isGroup: 0
+    parentIndex: 11
+    spriteID: 522c28c42714342709a429530b7bdec0
+    layerID: 515
+    mosaicPosition: {x: 168, y: 1875}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Troll03_Head
+    spriteName: Troll03_Head
+    isGroup: 0
+    parentIndex: 11
+    spriteID: 22c71c05e27b64805b5987c508acb39d
+    layerID: 564
+    mosaicPosition: {x: 4, y: 651}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Troll03_RightArm
+    spriteName: Troll03_RightArm
+    isGroup: 0
+    parentIndex: 11
+    spriteID: 00e6a35399b384412af24e611b2aa079
+    layerID: 470
+    mosaicPosition: {x: 536, y: 813}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Troll03_Body
+    spriteName: Troll03_Body
+    isGroup: 0
+    parentIndex: 11
+    spriteID: bae94fc012d9742babfb53386e2878f8
+    layerID: 462
+    mosaicPosition: {x: 867, y: 4}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Troll03_RightLeg
+    spriteName: Troll03_RightLeg
+    isGroup: 0
+    parentIndex: 11
+    spriteID: 7715bbde6672a4c12ae7895741c86b77
+    layerID: 442
+    mosaicPosition: {x: 536, y: 1944}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Troll03_LeftLeg
+    spriteName: Troll03_LeftLeg
+    isGroup: 0
+    parentIndex: 11
+    spriteID: 78f2395d18b3b40b49e024b33d6aae8b
+    layerID: 438
+    mosaicPosition: {x: 536, y: 1520}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Troll03_LeftHand
+    spriteName: Troll03_LeftHand
+    isGroup: 0
+    parentIndex: 11
+    spriteID: 2144a60ef6f8e449eac49dc0304f8819
+    layerID: 968
+    mosaicPosition: {x: 787, y: 188}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Troll03_Weapon
+    spriteName: Troll03_Weapon
+    isGroup: 0
+    parentIndex: 11
+    spriteID: a007413dffada4c05b0140afcf915782
+    layerID: 1054
+    mosaicPosition: {x: 372, y: 4}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Troll03_LeftArm
+    spriteName: Troll03_LeftArm
+    isGroup: 0
+    parentIndex: 11
+    spriteID: 2cc566e5b47e04dc8952a5dcccae818b
+    layerID: 365
+    mosaicPosition: {x: 372, y: 1551}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Troll02
+    spriteName: 
+    isGroup: 1
+    parentIndex: -1
+    spriteID: ca73311a56e004fb1b647ab136e333a1
+    layerID: 359
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 1
+  - name: Troll02_Eyes02
+    spriteName: Troll02_Eyes02
+    isGroup: 0
+    parentIndex: 22
+    spriteID: a19a6002538bd44aba3cd5aa7b78c96d
+    layerID: 913
+    mosaicPosition: {x: 372, y: 530}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Troll02_Eyes01
+    spriteName: Troll02_Eyes01
+    isGroup: 0
+    parentIndex: 22
+    spriteID: 970dd9294b85b433693295e892587e27
+    layerID: 934
+    mosaicPosition: {x: 372, y: 689}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Troll02_Head
+    spriteName: Troll02_Head
+    isGroup: 0
+    parentIndex: 22
+    spriteID: f544239de547e4828b48a1ac27c7e1df
+    layerID: 348
+    mosaicPosition: {x: 4, y: 327}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Troll02_RightArm
+    spriteName: Troll02_RightArm
+    isGroup: 0
+    parentIndex: 22
+    spriteID: fb5d072c1b60142f9a8d80e70cb8052e
+    layerID: 267
+    mosaicPosition: {x: 536, y: 966}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Troll02_Body
+    spriteName: Troll02_Body
+    isGroup: 0
+    parentIndex: 22
+    spriteID: efeec8c107ed240d2b5fd24766e666bf
+    layerID: 253
+    mosaicPosition: {x: 372, y: 848}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Troll02_RightLEg
+    spriteName: Troll02_RightLEg
+    isGroup: 0
+    parentIndex: 22
+    spriteID: 21977fd7ed6364771a2969fd81339d9c
+    layerID: 1042
+    mosaicPosition: {x: 635, y: 813}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Troll02_LeftLeg
+    spriteName: Troll02_LeftLeg
+    isGroup: 0
+    parentIndex: 22
+    spriteID: 9d5d3148483104ece85b32a2390b4bd3
+    layerID: 1036
+    mosaicPosition: {x: 536, y: 1626}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Troll02_LeftHand
+    spriteName: Troll02_LeftHand
+    isGroup: 0
+    parentIndex: 22
+    spriteID: bce4473e9878e4a0cb8b25f08d3bda97
+    layerID: 936
+    mosaicPosition: {x: 867, y: 189}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Troll02_Weapon
+    spriteName: Troll02_Weapon
+    isGroup: 0
+    parentIndex: 22
+    spriteID: 3f9ec2b62a727459cbb9a77e5b227247
+    layerID: 224
+    mosaicPosition: {x: 4, y: 1585}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Troll02_LeftArm
+    spriteName: Troll02_LeftArm
+    isGroup: 0
+    parentIndex: 22
+    spriteID: dbf2644166ef540feb3bed8f19ac47e5
+    layerID: 195
+    mosaicPosition: {x: 372, y: 1698}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Troll01
+    spriteName: 
+    isGroup: 1
+    parentIndex: -1
+    spriteID: 021632bbd61a54cbb94489b94c7e783d
+    layerID: 189
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 1
+  - name: Troll01_Eyes02
+    spriteName: Troll01_Eyes02
+    isGroup: 0
+    parentIndex: 33
+    spriteID: 84bcc5b9565784dffa31c9b8d5470347
+    layerID: 868
+    mosaicPosition: {x: 372, y: 1192}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Troll01_Eyes01
+    spriteName: Troll01_Eyes01
+    isGroup: 0
+    parentIndex: 33
+    spriteID: 757f24768e7974cd49a977cc70ba0c9f
+    layerID: 144
+    mosaicPosition: {x: 372, y: 1298}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Troll01_Head
+    spriteName: Troll01_Head
+    isGroup: 0
+    parentIndex: 33
+    spriteID: 90f08edc7ddc44bf39c579f879a86584
+    layerID: 178
+    mosaicPosition: {x: 372, y: 293}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Troll01_RightArm
+    spriteName: Troll01_RightArm
+    isGroup: 0
+    parentIndex: 33
+    spriteID: 0fba919ae206844c0bee3c7623b183a0
+    layerID: 1009
+    mosaicPosition: {x: 536, y: 1265}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Troll01_Body
+    spriteName: Troll01_Body
+    isGroup: 0
+    parentIndex: 33
+    spriteID: 562a00f150e9c4ce4a473b6a46e1b1f9
+    layerID: 71
+    mosaicPosition: {x: 372, y: 1020}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Troll01_RightLeg
+    spriteName: Troll01_RightLeg
+    isGroup: 0
+    parentIndex: 33
+    spriteID: e63894e94d2544f518b98eab49f3d523
+    layerID: 1031
+    mosaicPosition: {x: 635, y: 919}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Troll01_LeftLeg
+    spriteName: Troll01_LeftLeg
+    isGroup: 0
+    parentIndex: 33
+    spriteID: 507323465dff54237afad06be384f3d7
+    layerID: 1025
+    mosaicPosition: {x: 536, y: 1732}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Troll01_LeftHand
+    spriteName: Troll01_LeftHand
+    isGroup: 0
+    parentIndex: 33
+    spriteID: fffe617ba308049ffaf161b620b9d6de
+    layerID: 905
+    mosaicPosition: {x: 945, y: 189}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Troll01_Weapon
+    spriteName: Troll01_Weapon
+    isGroup: 0
+    parentIndex: 33
+    spriteID: 430c9b4168ace4c8096dae97061c8730
+    layerID: 38
+    mosaicPosition: {x: 4, y: 1292}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Troll01_LeftArm
+    spriteName: Troll01_LeftArm
+    isGroup: 0
+    parentIndex: 33
+    spriteID: 7c14f9da0ec274b7c85e8de16b157700
+    layerID: 7
+    mosaicPosition: {x: 372, y: 1845}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  mosaicPSDLayers: []
+  rigPSDLayers: []
+  sharedRigPSDLayers: []
+  importFileNodeState: 1
+  platformSettingsDirtyTick: 0
+  spriteSizeExpandChanged: 0
+  generateGOHierarchy: 0
+  textureAssetName: 
+  prefabAssetName: 
+  spriteLibAssetName: 
+  skeletonAssetName: 
+  secondarySpriteTextures: []

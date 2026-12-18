@@ -163,7 +163,7 @@ public class Enemy : Entity, IDamagable, IPoolable
     /// <param name="velocity">目标速度向量。</param>
     public void SetVelocity(Vector2 velocity)
     {
-        rb.velocity = velocity;
+        rb.linearVelocity = velocity;
     }
 
     /// <summary>Animator 动画结束回调，转发至当前状态。</summary>
@@ -204,7 +204,7 @@ public class Enemy : Entity, IDamagable, IPoolable
         {
             if (rb != null)
             {
-                rb.velocity = Vector2.zero;
+                rb.linearVelocity = Vector2.zero;
             }
 
             return;
@@ -214,7 +214,7 @@ public class Enemy : Entity, IDamagable, IPoolable
         moveSpeed = enemy_Health.entity_Stats.GetMoveSpeed();
         if (rb != null)
         {
-            rb.velocity = Vector2.zero;
+            rb.linearVelocity = Vector2.zero;
         }
 
         stateMachine.InitialState(idleState);
@@ -247,7 +247,7 @@ public class Enemy : Entity, IDamagable, IPoolable
 
         if (rb != null)
         {
-            rb.velocity = Vector2.zero;
+            rb.linearVelocity = Vector2.zero;
         }
 
         AnimationDriver?.ResetDriver();

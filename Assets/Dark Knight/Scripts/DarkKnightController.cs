@@ -197,7 +197,7 @@ namespace TealFalconEnemySeries
             _animator.SetFloat("Speed", Mathf.Abs(currentSpeed) / animationSpeed);
 
             // Apply the calculated speed to the Rigidbody2D
-            _rigidBody.velocity = new Vector2(currentSpeed, 0);
+            _rigidBody.linearVelocity = new Vector2(currentSpeed, 0);
 
             //Footstep Sound
 
@@ -392,14 +392,14 @@ namespace TealFalconEnemySeries
             DissolveStatus = 1f;
             instanceMaterial.SetFloat("_Dissolve", DissolveStatus);
             transform.position = deathPlace;
-            _rigidBody.velocity = Vector2.zero;
+            _rigidBody.linearVelocity = Vector2.zero;
             _rigidBody.angularVelocity = 0f;
 
             foreach (Rigidbody2D rb in RBList)
             {
 
                 // rb.gravityScale = 1f;
-                rb.velocity = Vector2.zero;
+                rb.linearVelocity = Vector2.zero;
                 rb.angularVelocity = 0f;
 
             }

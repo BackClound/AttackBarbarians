@@ -1,7 +1,1124 @@
 fileFormatVersion: 2
 guid: fdf8d0bdd919a3e41a246bdccb29cd11
-DefaultImporter:
+ScriptedImporter:
+  internalIDToNameTable: []
   externalObjects: {}
+  serializedVersion: 2
   userData: 
   assetBundleName: 
   assetBundleVariant: 
+  script: {fileID: 11500000, guid: b2a9591990af98743ba3ff7cf1000886, type: 3}
+  textureImporterSettings:
+    alphaSource: 1
+    mipMapMode: 0
+    enableMipMap: 1
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+    convertToNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+    swizzle: 50462976
+    isReadable: 0
+    streamingMipmaps: 0
+    streamingMipmapsPriority: 0
+    vTOnly: 0
+    ignoreMipmapLimit: 0
+    nPOTScale: 1
+    sRGBTexture: 1
+    spriteMode: 2
+    spriteExtrude: 1
+    spriteMeshType: 1
+    alignment: 0
+    spritePivot: {x: 0.5, y: 0.5}
+    spritePixelsToUnits: 100
+    spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+    spriteGenerateFallbackPhysicsShape: 0
+    generateCubemap: 6
+    cubemapConvolution: 0
+    seamlessCubemap: 0
+    alphaIsTransparency: 1
+    spriteTessellationDetail: -1
+    textureType: 8
+    textureShape: 1
+    singleChannelComponent: 0
+    flipbookRows: 0
+    flipbookColumns: 0
+    ignorePngGamma: 0
+    cookieMode: 0
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 0
+    wrapV: 0
+    wrapW: 0
+    normalMap: 0
+    textureFormat: 0
+    maxTextureSize: 0
+    lightmap: 0
+    compressionQuality: 0
+    linearTexture: 0
+    grayScaleToAlpha: 0
+    rGBM: 0
+    cubemapConvolutionSteps: 0
+    cubemapConvolutionExponent: 0
+    maxTextureSizeSet: 0
+    compressionQualitySet: 0
+    textureFormatSet: 0
+    applyGammaDecoding: 0
+  singleSpriteImportData:
+  - name: 
+    originalName: 
+    pivot: {x: 0, y: 0}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    spriteID: 9aec84369fb824bc59950dbece718aa8
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 0, y: 0}
+    spritePosition: {x: 0, y: 0}
+  multiSpriteImportData: []
+  layeredSpriteImportData:
+  - name: Bat04_RightWing01
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 631
+      y: 4
+      width: 201
+      height: 148
+    spriteID: 9c5a9755d04f4422781478de24f0bf83
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 631, y: 4}
+    spritePosition: {x: 71, y: 110}
+  - name: Bat04_Nose
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 371
+      y: 529
+      width: 72
+      height: 35
+    spriteID: a192674ad3d8343339103511bf719320
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 371, y: 529}
+    spritePosition: {x: 285, y: 107}
+  - name: Bat04_Horn
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 480
+      y: 468
+      width: 51
+      height: 66
+    spriteID: e846d74d6e0694d8e8fd9d2d5900c5ec
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 480, y: 468}
+    spritePosition: {x: 299, y: 220}
+  - name: Bat04_Eye03
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 715
+      y: 367
+      width: 89
+      height: 74
+    spriteID: 24b969c179eef4404ad3b2f8b4c59443
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 715, y: 367}
+    spritePosition: {x: 273, y: 147}
+  - name: Bat04_Eeye02
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 256
+      y: 367
+      width: 109
+      height: 93
+    spriteID: 0dc3b688a610846bd8cce08947bbda37
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 256, y: 367}
+    spritePosition: {x: 265, y: 137}
+  - name: Bat04_Eye01
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 373
+      y: 367
+      width: 108
+      height: 93
+    spriteID: bf4079ff439654e729a2e562ea334cd1
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 373, y: 367}
+    spritePosition: {x: 265, y: 137}
+  - name: Bat04_Body
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 779
+      y: 162
+      width: 135
+      height: 143
+    spriteID: 9a6e20b706f03495da4a901ea014ad74
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 779, y: 162}
+    spritePosition: {x: 249, y: 110}
+  - name: Bat04_LeftWing01
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 485
+      y: 162
+      width: 156
+      height: 144
+    spriteID: e455bc91365574a2aa7f6b88aca2f359
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 485, y: 162}
+    spritePosition: {x: 354, y: 100}
+  - name: Bat03_RightWing01
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 4
+      width: 201
+      height: 150
+    spriteID: 04a45b67b49b7482a98edfffbf62e705
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 4}
+    spritePosition: {x: 71, y: 110}
+  - name: Bat03_Nose
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 142
+      y: 367
+      width: 106
+      height: 108
+    spriteID: 99564fe9b9fcc41e09fb475d093a81ac
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 142, y: 367}
+    spritePosition: {x: 266, y: 82}
+  - name: Bat02_Eye03
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 489
+      y: 367
+      width: 105
+      height: 63
+    spriteID: e03778e96be324c52990fc36054aa692
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 489, y: 367}
+    spritePosition: {x: 269, y: 168}
+  - name: Bat02_Eye02
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 909
+      y: 367
+      width: 105
+      height: 54
+    spriteID: 6c6ee247e765a42c29a8ad3b597a481d
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 909, y: 367}
+    spritePosition: {x: 269, y: 168}
+  - name: Bat02_Eye01
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 602
+      y: 367
+      width: 105
+      height: 63
+    spriteID: cf70ebe4510bd47808149894b0ec4c33
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 602, y: 367}
+    spritePosition: {x: 269, y: 168}
+  - name: Boody03_Body
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 162
+      width: 145
+      height: 197
+    spriteID: d3f6c327299894959b46e910422ce495
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 162}
+    spritePosition: {x: 253, y: 100}
+  - name: Bat03_LeftWing01
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 840
+      y: 4
+      width: 156
+      height: 146
+    spriteID: ee82a744b4f0c4b29aecc31b31264e8c
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 840, y: 4}
+    spritePosition: {x: 354, y: 100}
+  - name: Bat02_RightWing01
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 213
+      y: 4
+      width: 201
+      height: 150
+    spriteID: 99c29f8a84b594f2e99cac2488326a28
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 213, y: 4}
+    spritePosition: {x: 71, y: 110}
+  - name: Bat02_Nose
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 922
+      y: 249
+      width: 77
+      height: 90
+    spriteID: 0c94c2781e93a47a6a2f0626f75b81ea
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 922, y: 249}
+    spritePosition: {x: 283, y: 90}
+  - name: Bat02_Eyes03
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 142
+      y: 483
+      width: 89
+      height: 79
+    spriteID: 9dfdf61c35de24aa8bf113ceeafbe959
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 142, y: 483}
+    spritePosition: {x: 276, y: 150}
+  - name: Bat02_Eyes02
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 812
+      y: 367
+      width: 89
+      height: 67
+    spriteID: 2335a66958b4b44adbd0a307f03f9569
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 812, y: 367}
+    spritePosition: {x: 276, y: 150}
+  - name: Bat02_Eyes01
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 922
+      y: 162
+      width: 89
+      height: 79
+    spriteID: bf8173de59f6a48c98b3464b7293ba89
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 922, y: 162}
+    spritePosition: {x: 276, y: 150}
+  - name: Bat02_Body
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 649
+      y: 162
+      width: 122
+      height: 178
+    spriteID: 57586244cd3fd4b20b0dd6157c332b4f
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 649, y: 162}
+    spritePosition: {x: 253, y: 100}
+  - name: Bat02_LeftWing01
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 157
+      y: 162
+      width: 156
+      height: 146
+    spriteID: 4d17deba906e745358c7e31a8305c1e4
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 157, y: 162}
+    spritePosition: {x: 354, y: 100}
+  - name: Bat01_RightWing01
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 422
+      y: 4
+      width: 201
+      height: 150
+    spriteID: 5e6f66992a0b34b62be100f8ad7d6aa8
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 422, y: 4}
+    spritePosition: {x: 71, y: 110}
+  - name: Bat01_Nose
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 256
+      y: 468
+      width: 107
+      height: 52
+    spriteID: 37558a605e47d43b488a4e425eca75b9
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 256, y: 468}
+    spritePosition: {x: 268, y: 129}
+  - name: bat01_Eyes03
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 371
+      y: 468
+      width: 101
+      height: 53
+    spriteID: df981ba5768914c94bce9e1a3db7861b
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 371, y: 468}
+    spritePosition: {x: 271, y: 168}
+  - name: bat01_Eyes02
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 256
+      y: 528
+      width: 87
+      height: 42
+    spriteID: 5385c92c97e2d4ad3a97f14135ce13b0
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 256, y: 528}
+    spritePosition: {x: 279, y: 175}
+  - name: bat01_Eyes01
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 779
+      y: 313
+      width: 87
+      height: 46
+    spriteID: c79203987d2c943709d0bb3bab998a37
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 779, y: 313}
+    spritePosition: {x: 279, y: 175}
+  - name: Bat01_Body
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 367
+      width: 130
+      height: 205
+    spriteID: 616f6ca2f14c14e7399e1512600f3e10
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 367}
+    spritePosition: {x: 253, y: 100}
+  - name: Bat01_LeftWing01
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 321
+      y: 162
+      width: 156
+      height: 146
+    spriteID: 395eec325b13346c590c62a1af91daaf
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 321, y: 162}
+    spritePosition: {x: 354, y: 100}
+  spriteImportData: []
+  rigSpriteImportData: []
+  sharedRigSpriteImportData: []
+  mosaicSpriteImportData: []
+  sharedRigCharacterData:
+    bones: []
+    parts: []
+    dimension: {x: 0, y: 0}
+    characterGroups: []
+    pivot: {x: 0, y: 0}
+    boneReadOnly: 0
+  characterData:
+    bones: []
+    parts: []
+    dimension: {x: 0, y: 0}
+    characterGroups: []
+    pivot: {x: 0, y: 0}
+    boneReadOnly: 0
+  platformSettings: []
+  mosaicLayers: 1
+  characterMode: 1
+  documentPivot: {x: 0, y: 0}
+  documentAlignment: 7
+  importHiddenLayers: 0
+  layerMappingOption: 2
+  generatePhysicsShape: 0
+  paperDollMode: 0
+  keepDupilcateSpriteName: 1
+  generateTileAssets: 0
+  tilePaletteCellLayout: 0
+  tilePaletteHexagonLayout: 0
+  tilePaletteCellSize: {x: 1, y: 1, z: 0}
+  tilePaletteCellSizing: 0
+  transparencySortMode: 0
+  transparencySortAxis: {x: 0, y: 0, z: 1}
+  tileTemplate: {instanceID: 0}
+  padding: 4
+  spriteSizeExpand: 0
+  skeletonAssetReferenceID: 
+  pipeline: {instanceID: 0}
+  pipelineVersion: 
+  spriteCategoryList:
+    categories: []
+  spritePackingTag: 
+  resliceFromLayer: 0
+  pSDLayerImportSetting: []
+  psdLayers:
+  - name: Bat04
+    spriteName: 
+    isGroup: 1
+    parentIndex: -1
+    spriteID: 6016d6e2a88e047e0adaf92b5b7ff67c
+    layerID: 524
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 1
+  - name: Bat04_RightWing01
+    spriteName: Bat04_RightWing01
+    isGroup: 0
+    parentIndex: 0
+    spriteID: 9c5a9755d04f4422781478de24f0bf83
+    layerID: 523
+    mosaicPosition: {x: 631, y: 4}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Bat04_Nose
+    spriteName: Bat04_Nose
+    isGroup: 0
+    parentIndex: 0
+    spriteID: a192674ad3d8343339103511bf719320
+    layerID: 837
+    mosaicPosition: {x: 371, y: 529}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Bat04_Horn
+    spriteName: Bat04_Horn
+    isGroup: 0
+    parentIndex: 0
+    spriteID: e846d74d6e0694d8e8fd9d2d5900c5ec
+    layerID: 839
+    mosaicPosition: {x: 480, y: 468}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Bat04_Eye03
+    spriteName: Bat04_Eye03
+    isGroup: 0
+    parentIndex: 0
+    spriteID: 24b969c179eef4404ad3b2f8b4c59443
+    layerID: 832
+    mosaicPosition: {x: 715, y: 367}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Bat04_Eeye02
+    spriteName: Bat04_Eeye02
+    isGroup: 0
+    parentIndex: 0
+    spriteID: 0dc3b688a610846bd8cce08947bbda37
+    layerID: 811
+    mosaicPosition: {x: 256, y: 367}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Bat04_Eye01
+    spriteName: Bat04_Eye01
+    isGroup: 0
+    parentIndex: 0
+    spriteID: bf4079ff439654e729a2e562ea334cd1
+    layerID: 799
+    mosaicPosition: {x: 373, y: 367}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Bat04_Body
+    spriteName: Bat04_Body
+    isGroup: 0
+    parentIndex: 0
+    spriteID: 9a6e20b706f03495da4a901ea014ad74
+    layerID: 835
+    mosaicPosition: {x: 779, y: 162}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Bat04_LeftWing01
+    spriteName: Bat04_LeftWing01
+    isGroup: 0
+    parentIndex: 0
+    spriteID: e455bc91365574a2aa7f6b88aca2f359
+    layerID: 495
+    mosaicPosition: {x: 485, y: 162}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Bat03
+    spriteName: 
+    isGroup: 1
+    parentIndex: -1
+    spriteID: 9d96b4a9adf77403c94b59e974e68edd
+    layerID: 450
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 1
+  - name: Bat03_RightWing01
+    spriteName: Bat03_RightWing01
+    isGroup: 0
+    parentIndex: 9
+    spriteID: 04a45b67b49b7482a98edfffbf62e705
+    layerID: 449
+    mosaicPosition: {x: 4, y: 4}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Bat03_Nose
+    spriteName: Bat03_Nose
+    isGroup: 0
+    parentIndex: 9
+    spriteID: 99564fe9b9fcc41e09fb475d093a81ac
+    layerID: 439
+    mosaicPosition: {x: 142, y: 367}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Bat02_Eye03
+    spriteName: Bat02_Eye03
+    isGroup: 0
+    parentIndex: 9
+    spriteID: e03778e96be324c52990fc36054aa692
+    layerID: 751
+    mosaicPosition: {x: 489, y: 367}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Bat02_Eye02
+    spriteName: Bat02_Eye02
+    isGroup: 0
+    parentIndex: 9
+    spriteID: 6c6ee247e765a42c29a8ad3b597a481d
+    layerID: 742
+    mosaicPosition: {x: 909, y: 367}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Bat02_Eye01
+    spriteName: Bat02_Eye01
+    isGroup: 0
+    parentIndex: 9
+    spriteID: cf70ebe4510bd47808149894b0ec4c33
+    layerID: 732
+    mosaicPosition: {x: 602, y: 367}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Boody03_Body
+    spriteName: Boody03_Body
+    isGroup: 0
+    parentIndex: 9
+    spriteID: d3f6c327299894959b46e910422ce495
+    layerID: 728
+    mosaicPosition: {x: 4, y: 162}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Bat03_LeftWing01
+    spriteName: Bat03_LeftWing01
+    isGroup: 0
+    parentIndex: 9
+    spriteID: ee82a744b4f0c4b29aecc31b31264e8c
+    layerID: 411
+    mosaicPosition: {x: 840, y: 4}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Bat02
+    spriteName: 
+    isGroup: 1
+    parentIndex: -1
+    spriteID: 3f90faec4e7bd4e909c9228615e70d32
+    layerID: 26
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 1
+  - name: Bat02_RightWing01
+    spriteName: Bat02_RightWing01
+    isGroup: 0
+    parentIndex: 17
+    spriteID: 99c29f8a84b594f2e99cac2488326a28
+    layerID: 43
+    mosaicPosition: {x: 213, y: 4}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Bat02_Nose
+    spriteName: Bat02_Nose
+    isGroup: 0
+    parentIndex: 17
+    spriteID: 0c94c2781e93a47a6a2f0626f75b81ea
+    layerID: 30
+    mosaicPosition: {x: 922, y: 249}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Bat02_Eyes03
+    spriteName: Bat02_Eyes03
+    isGroup: 0
+    parentIndex: 17
+    spriteID: 9dfdf61c35de24aa8bf113ceeafbe959
+    layerID: 667
+    mosaicPosition: {x: 142, y: 483}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Bat02_Eyes02
+    spriteName: Bat02_Eyes02
+    isGroup: 0
+    parentIndex: 17
+    spriteID: 2335a66958b4b44adbd0a307f03f9569
+    layerID: 672
+    mosaicPosition: {x: 812, y: 367}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Bat02_Eyes01
+    spriteName: Bat02_Eyes01
+    isGroup: 0
+    parentIndex: 17
+    spriteID: bf8173de59f6a48c98b3464b7293ba89
+    layerID: 34
+    mosaicPosition: {x: 922, y: 162}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Bat02_Body
+    spriteName: Bat02_Body
+    isGroup: 0
+    parentIndex: 17
+    spriteID: 57586244cd3fd4b20b0dd6157c332b4f
+    layerID: 36
+    mosaicPosition: {x: 649, y: 162}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Bat02_LeftWing01
+    spriteName: Bat02_LeftWing01
+    isGroup: 0
+    parentIndex: 17
+    spriteID: 4d17deba906e745358c7e31a8305c1e4
+    layerID: 38
+    mosaicPosition: {x: 157, y: 162}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Bat01
+    spriteName: 
+    isGroup: 1
+    parentIndex: -1
+    spriteID: f7f94484493164c9c9f1e4c257db0d15
+    layerID: 379
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 1
+  - name: Bat01_RightWing01
+    spriteName: Bat01_RightWing01
+    isGroup: 0
+    parentIndex: 25
+    spriteID: 5e6f66992a0b34b62be100f8ad7d6aa8
+    layerID: 378
+    mosaicPosition: {x: 422, y: 4}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Bat01_Nose
+    spriteName: Bat01_Nose
+    isGroup: 0
+    parentIndex: 25
+    spriteID: 37558a605e47d43b488a4e425eca75b9
+    layerID: 368
+    mosaicPosition: {x: 256, y: 468}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: bat01_Eyes03
+    spriteName: bat01_Eyes03
+    isGroup: 0
+    parentIndex: 25
+    spriteID: df981ba5768914c94bce9e1a3db7861b
+    layerID: 688
+    mosaicPosition: {x: 371, y: 468}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: bat01_Eyes02
+    spriteName: bat01_Eyes02
+    isGroup: 0
+    parentIndex: 25
+    spriteID: 5385c92c97e2d4ad3a97f14135ce13b0
+    layerID: 682
+    mosaicPosition: {x: 256, y: 528}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: bat01_Eyes01
+    spriteName: bat01_Eyes01
+    isGroup: 0
+    parentIndex: 25
+    spriteID: c79203987d2c943709d0bb3bab998a37
+    layerID: 684
+    mosaicPosition: {x: 779, y: 313}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Bat01_Body
+    spriteName: Bat01_Body
+    isGroup: 0
+    parentIndex: 25
+    spriteID: 616f6ca2f14c14e7399e1512600f3e10
+    layerID: 356
+    mosaicPosition: {x: 4, y: 367}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Bat01_LeftWing01
+    spriteName: Bat01_LeftWing01
+    isGroup: 0
+    parentIndex: 25
+    spriteID: 395eec325b13346c590c62a1af91daaf
+    layerID: 350
+    mosaicPosition: {x: 321, y: 162}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  mosaicPSDLayers: []
+  rigPSDLayers: []
+  sharedRigPSDLayers: []
+  importFileNodeState: 1
+  platformSettingsDirtyTick: 0
+  spriteSizeExpandChanged: 0
+  generateGOHierarchy: 0
+  textureAssetName: 
+  prefabAssetName: 
+  spriteLibAssetName: 
+  skeletonAssetName: 
+  secondarySpriteTextures: []
