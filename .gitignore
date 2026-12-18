@@ -113,3 +113,14 @@ InitTestScene*.unity*
 
 # Auto-generated scenes by play mode tests
 /[Aa]ssets/[Ii]nit[Tt]est[Ss]cene*.unity*
+
+# macOS 目录垃圾文件(会在大小写不敏感的盘上造出幽灵 .meta)
+.DS_Store
+.DS_Store.meta
+
+# 团结引擎崩溃自动存档:二进制,Unity 6 按 YAML 解析会直接报 Parser Failure
+/[Aa]ssets/[Rr]ecovery/
+/[Aa]ssets/[Rr]ecovery.meta
+
+# Tools/TuanjieGuidDump.cs 在 Tuanjie 里导出的临时对照表,可由脚本重新生成
+/GuidDump.tsv

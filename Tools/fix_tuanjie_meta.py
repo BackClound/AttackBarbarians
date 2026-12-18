@@ -48,11 +48,12 @@ YAML_EXTS = {
 }
 SKIP_DIR_NAMES = {"_recovery", ".git", "library", "temp", "obj", "logs"}
 
+# 注意 braces 要转义:正文里的 externalObjects: {} 会被 str.format 当成占位符
 FOLDER_META_TEMPLATE = """fileFormatVersion: 2
 guid: {guid}
 folderAsset: yes
 DefaultImporter:
-  externalObjects: {}
+  externalObjects: {{}}
   userData:
   assetBundleName:
   assetBundleVariant:

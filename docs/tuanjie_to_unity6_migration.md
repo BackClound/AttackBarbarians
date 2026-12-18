@@ -32,6 +32,8 @@
 
 ## 2. 操作步骤
 
+> 2026-12-18 已在 `UnityBranch` 上执行完毕,实际数字见文末「本次执行结果」。
+
 ### A. 在 Tuanjie 侧导出对照表(一次性)
 
 ```bash
@@ -45,6 +47,8 @@ git worktree add ../AB-tuanjie f99ece3^
 4. 控制台必须出现两行 **`[GuidDump] PASS`**(MainScene、EnemyBoss_WillOWisp)。若出现 `FAIL`,说明这份工程已被改过,换一个更早的提交重来;
 5. 把生成的 `../AB-tuanjie/GuidDump.tsv` 拷到 Unity 工程根目录(与 `Assets/` 同级)。
 
+> 对照表里查不到 `Assets/Scripts/_Assemblies/AB.Meta` 这一项:**名字以 `.Meta` 结尾的目录,团结引擎的 AssetDatabase 同样会把它当成 meta 文件跳过**,所以导出不到。脚本只能给它新生成一个 guid——已确认全工程没有任何 YAML 引用目录资产的 guid,这么做是安全的。这也再次印证:这个目录名必须改。
+
 ### B. 在 Unity 工程里修复
 
 ```bash
@@ -55,7 +59,7 @@ rm -rf ../AB-tuanjie   # 或 git worktree remove ../AB-tuanjie
 
 脚本依次做六件事(细节见 `python Tools/fix_tuanjie_meta.py --help`):
 
-1. 从 `f99ece3^` 恢复被截断的 444 个 `.meta` 正文(上次转换只留下 `fileFormatVersion` + `guid` 两行,幸好都是 `.cs`,导入器是默认值,不影响表现);
+1. 从 `f99ece3^` 恢复被截断的 443 个 `.meta` 正文(上次转换只留下 `fileFormatVersion` + `guid` 两行,幸好都是 `.cs`,导入器是默认值,不影响表现);
 2. 用 `GuidDump.tsv` 把 guid 写回真实值;`.meta` 已是合法 hex 但和对照表不一致时默认不动,只打警告(需要强推加 `--trust-dump`);
 3. 把 YAML 里可能残留的 base64 引用一并登记;
 4. 全量替换引用:`.unity` / `.prefab` / `.asset` / `.mat` / `.controller` / `.anim` 等,保证 `.meta` 与引用两边同步;
@@ -71,13 +75,14 @@ ls Assets/Scripts/_Assemblies/AB.meta && rm Assets/Scripts/_Assemblies/AB.meta
 
 2) 强烈建议把目录 `Assets/Scripts/_Assemblies/AB.Meta` 改名,例如 `AB.MetaGame`:凡是名字以 `.meta` 结尾的目录都会被各种工具(包括 Unity 自己的目录扫描)误认成 meta 文件,这次事故就是这么来的。程序集名取自 `AB.Meta.asmdef` 里的 `name` 字段,改目录名不影响 `AB.App` 等对它的引用;改名后该 asmdef 的 meta 会拿到一个新 guid,这也是安全的——asmdef 之间按名字引用,不按 guid。
 
-顺带处理仓库垃圾文件(建议同一提交内完成):
+顺带处理仓库垃圾文件(**已随本次修复一并完成**):
 
 ```bash
-git rm -r --cached "Assets/_Recovery" && rm -rf "Assets/_Recovery"   # 二进制崩溃存档,是 YAML 解析报错的来源
-git rm --cached $(git ls-files | grep DS_Store) && find . -name .DS_Store -delete
-printf '\n# macOS 目录垃圾文件\n.DS_Store\n.DS_Store.meta\n# Unity 崩溃自动存档\n/[Aa]ssets/[Rr]ecovery/\n' >> .gitignore
+git rm -r --cached "Assets/_Recovery" "Assets/_Recovery.meta" && rm -rf "Assets/_Recovery" "Assets/_Recovery.meta"
+git rm --cached $(git ls-files | grep DS_Store) && find . -name .DS_Store -not -path "./.git/*" -delete
 ```
+
+`.gitignore` 里已补:`.DS_Store` / `.DS_Store.meta`、`/[Aa]ssets/[Rr]ecovery/`、`/GuidDump.tsv`。
 
 ### C. 清缓存后用 Unity 6 打开
 
@@ -110,3 +115,21 @@ git add -A && git commit -m "migrate meta files and yaml tags from tuanjie to un
 ## 4. 回滚
 
 改动全在一个提交里,`git revert <sha>` 或 `git checkout f99ece3 -- Assets ProjectSettings` 即可回到修复前;之后仍需重删 `Library/` 再打开。
+
+---
+
+## 5. 本次执行结果(2026-12-18,`python Tools/fix_tuanjie_meta.py --base 67d88b8 --apply`)
+
+| 项目 | 数字 |
+| --- | --- |
+| 对照表条目 | 2754 条,与工程内 `.meta` 数量一一对应,两条自检 PASS |
+| 恢复被截断的 meta 正文 | 443 个 |
+| 改写 meta 的 guid | 744 个(0 个是新生成的,全部来自对照表) |
+| 补齐目录 meta | 1 个:`Assets/Scripts/_Assemblies/AB.Meta.meta`(新 guid) |
+| YAML 头改写 | Assets 431 个 + ProjectSettings 9 个 |
+| 复核:非法 guid | **0** |
+| 复核:guid 重复 | **0 组** |
+| 复核:残留 yousandi 标签 | **0** |
+| 复核:解析不到的十六进制引用 | 211 个 / 2470 处,与对照表交集为 **0**——全部是 UPM 包内的脚本与内置资源(`com.unity.ugui`、TextMeshPro、InputSystem、Spine、URP、Cinemachine 以及 `0000…e000…` 这类 Unity 合成 guid),要等 `Library` 建好后才会被解析,不属于工程资产断链 |
+
+改动规模:1226 个文件被修改(绝大多数只动 1 行)、173 个文件删除(`_Recovery` 二进制存档 + 170 个 `.DS_Store`)、1 个新目录 meta。
