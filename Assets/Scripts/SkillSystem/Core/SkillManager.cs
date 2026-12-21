@@ -184,9 +184,10 @@ public class SkillManager : MonoBehaviour
     private void RegisterEffectTypes()
     {
         effects.Clear();
-        for (int t = 0; t <= (int)SkillType.Heal; t++)
+        SkillType[] allTypes = SkillTypes.All;
+        for (int i = 0; i < allTypes.Length; i++)
         {
-            SkillType type = (SkillType)t;
+            SkillType type = allTypes[i];
             ISkillEffect effect = SkillEffectFactory.Create(type);
             if (effect != null)
             {

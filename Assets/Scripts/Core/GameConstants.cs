@@ -183,9 +183,9 @@ public static class GameConstants
         public const string EliteModeConfig = "Config/Elite/EliteModeConfig_Default";
         public const string RunRewardSettlement = "Config/RunReward/RunRewardSettlement_Default";
         public const string DamageCalculation = "Config/Damage/DamageCalculation_Default";
-        public const string ProjectileDefault = "Config/Projectile/Projectile_Default";
+        public const string ProjectileDefault = "Config/Projectile/Projectile_BulletData";
         public const string AutoAttackDefault = "Config/AutoAttack/AutoAttack_Default";
-        public const string CollisionDefault = "Config/Collision/Collision_Default";
+        public const string CollisionDefault = "Config/Collision/CollisionData_Default";
         public const string RewardPoolDefault = "Config/Upgrade/RewardPool_Default";
         public const string SkillUnlockTable = "Config/Skill/SkillUnlockTable_Default";
         public const string MapDefault = "Config/Map/MapData_Default";

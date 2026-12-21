@@ -18,9 +18,10 @@ internal static class UpgradeRunPoolRules
         }
 
         int count = 0;
-        for (int t = 0; t <= (int)SkillType.Heal; t++)
+        SkillType[] allTypes = SkillTypes.All;
+        for (int i = 0; i < allTypes.Length; i++)
         {
-            if (manager.IsSkillUnlocked((SkillType)t))
+            if (manager.IsSkillUnlocked(allTypes[i]))
             {
                 count++;
             }

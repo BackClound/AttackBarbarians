@@ -5,7 +5,7 @@ using UnityEngine;
 /// </summary>
 /// <remarks>
 /// <para><b>是否需要挂载：</b>否（ScriptableObject 资产）。</para>
-/// <para><b>路径：</b><c>Assets/Resources/Config/Collision/Collision_Default.asset</c></para>
+/// <para><b>路径：</b><c>Assets/Resources/Config/Collision/CollisionData_Default.asset</c></para>
 /// </remarks>
 [CreateAssetMenu(fileName = "CollisionData", menuName = "Attack Barbarians/Config/Collision Data")]
 public class CollisionDataSO : ScriptableObject

@@ -5,7 +5,7 @@ using UnityEngine;
 /// </summary>
 /// <remarks>
 /// <para><b>是否需要挂载：</b>否（ScriptableObject）。</para>
-/// <para><b>默认资产：</b><c>Assets/Resources/Config/Projectile/Projectile_Default.asset</c></para>
+/// <para><b>默认资产：</b><c>Assets/Resources/Config/Projectile/Projectile_BulletData.asset</c></para>
 /// </remarks>
 [CreateAssetMenu(fileName = "ProjectileData", menuName = "Attack Barbarians/Config/Projectile Data")]
 public class ProjectileDataSO : ConfigDataBase

@@ -11,18 +11,19 @@ public static class PlaytestBootstrap
 {
     private const int StartupBuffRetryFrames = 90;
 
-    private static bool isSubscribed;
+    /// <summary>
+    /// 已订阅所在的 <see cref="EventBus"/> 实例。<see cref="GameBootstrapper"/> 每次引导都会 <c>new EventBus()</c>，
+    /// 订阅随旧总线一起失效；用实例身份而非 bool 判断，否则第二局起 <see cref="OnGameStarted"/> 永不触发，
+    /// <see cref="startupBuffsAppliedForRun"/> 卡在 true → 开局 Buff 静默消失。
+    /// </summary>
+    private static EventBus subscribedBus;
     private static bool startupBuffsAppliedForRun;
 
     /// <summary>订阅开局事件以应用试玩配置。</summary>
     /// <param name="gameConfig">游戏全局配置。</param>
     public static void Initialize(GameConfig gameConfig)
     {
-        if (!isSubscribed)
-        {
-            GameEvents.SubscribeGameStarted(OnGameStarted);
-            isSubscribed = true;
-        }
+        SyncSubscription();
 
         if (gameConfig != null && gameConfig.EnableRuntimeLogs)
         {
@@ -31,6 +32,39 @@ public static class PlaytestBootstrap
                 $"count={gameConfig.SkillUnlockOverrides.Count}, " +
                 $"StartupBuffs={gameConfig.EnableStartupBuffs} count={gameConfig.StartupBuffs.Count}");
         }
+    }
+
+    /// <summary>清除静态状态（测试或强制重开局用；正常引导流程由 <see cref="Initialize"/> 的总线身份判断覆盖）。</summary>
+    public static void Reset()
+    {
+        if (subscribedBus != null)
+        {
+            GameEvents.UnsubscribeGameStarted(OnGameStarted);
+        }
+
+        subscribedBus = null;
+        startupBuffsAppliedForRun = false;
+    }
+
+    /// <summary>把 <see cref="OnGameStarted"/> 订阅到当前总线（每条总线只订一次），并复位本局开局 Buff 标记。</summary>
+    private static void SyncSubscription()
+    {
+        EventBus currentBus = ServiceLocator.TryGet(out EventBus bus) ? bus : null;
+        if (currentBus == null)
+        {
+            // 总线尚未注册：保持待订阅状态，下次 Initialize 再试。
+            subscribedBus = null;
+            return;
+        }
+
+        if (subscribedBus == currentBus)
+        {
+            return;
+        }
+
+        GameEvents.SubscribeGameStarted(OnGameStarted);
+        subscribedBus = currentBus;
+        startupBuffsAppliedForRun = false;
     }
 
     /// <summary>新一局开始时重置开局 Buff 应用标记。</summary>

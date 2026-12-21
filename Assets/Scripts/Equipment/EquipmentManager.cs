@@ -235,8 +235,15 @@ public class EquipmentManager : MonoBehaviour, IGameSystem
         int next = previous + 1;
         long cost = data.GetEnhanceCostForLevel(next);
 
-        if (!ServiceLocator.TryGet(out ResourceManager resourceManager) &&
-            !resourceManager.TrySpend(CurrencyType.Gold, cost, ResourceChangeReason.EquipmentEnhance, out string spendFailure))
+        // 必须分成两个守卫：写成 `!TryGet(...) && !TrySpend(...)` 时正常路径（TryGet 成功）整个条件恒为 false，
+        // TrySpend 永远不会执行 —— 等级照升、金币照不扣，且没有任何日志。
+        if (!ServiceLocator.TryGet(out ResourceManager resourceManager))
+        {
+            LogFailure(configId, "ResourceManager 未注册，无法扣除强化费用");
+            return false;
+        }
+
+        if (!resourceManager.TrySpend(CurrencyType.Gold, cost, ResourceChangeReason.EquipmentEnhance, out string spendFailure))
         {
             LogFailure(configId, spendFailure);
             return false;

@@ -217,7 +217,7 @@ public class Enemy : Entity, IDamagable, IPoolable
             rb.linearVelocity = Vector2.zero;
         }
 
-        stateMachine.InitialState(idleState);
+        stateMachine.ResetState(idleState);
     }
 
     /// <summary>
@@ -249,6 +249,10 @@ public class Enemy : Entity, IDamagable, IPoolable
         {
             rb.linearVelocity = Vector2.zero;
         }
+
+        // 回池必须清空状态：否则下一世 ResetState 之前任何读到 currentState 的路径都会拿到上一世的 DeadState，
+        // 表现为「生成即死亡」。不调 OnExit —— 表现层由下方 ResetDriver 统一复位。
+        stateMachine?.Clear();
 
         AnimationDriver?.ResetDriver();
     }

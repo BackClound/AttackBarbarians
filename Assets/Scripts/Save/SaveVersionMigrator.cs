@@ -28,6 +28,11 @@ public static class SaveVersionMigrator
             version = 0;
         }
 
+        if (version > SaveConstants.CurrentVersion)
+        {
+            ReportNewerSaveVersion(version);
+        }
+
         while (version < SaveConstants.CurrentVersion)
         {
             switch (version)
@@ -49,8 +54,13 @@ public static class SaveVersionMigrator
                     version = 4;
                     break;
                 default:
-                    Debug.LogWarning($"[SaveVersionMigrator] 未知版本 {version}，重置为默认存档。");
-                    return SaveData.CreateDefault();
+                    // 走到这里意味着有人把 SaveConstants.CurrentVersion 上调了，却没有挂上对应的 case ——
+                    // 而「把常量 +1」正是开始下一版存档工作的正常第一步。
+                    // 此时绝不能重置存档：那会让所有老玩家打开游戏的第一个动作就是清空自己的进度，
+                    // 且唯一提示是一行真机上没人会看的日志。保留原样数据、跳出循环、硬报错。
+                    ReportMissingStep(version);
+                    EnsureCollections(data);
+                    return data;
             }
 
             data.version = version;
@@ -58,6 +68,61 @@ public static class SaveVersionMigrator
 
         EnsureCollections(data);
         return data;
+    }
+
+    /// <summary>
+    /// 迁移链是否存在缺口（<c>CurrentVersion</c> 已上调但缺少对应 <c>case</c>）。
+    /// </summary>
+    /// <remarks>
+    /// 置位后本次进程内的存档一律按原样保留、不做迁移。供启动自检与打包闸门读取，
+    /// 目的不是优雅降级而是让「忘了挂 case」在第一次运行时就以 <c>LogError</c> 暴露。
+    /// </remarks>
+    public static bool IsMigrationChainBroken { get; private set; }
+
+    /// <summary>最近一次检出缺口时存档所处的版本号。</summary>
+    public static int BrokenChainAtVersion { get; private set; }
+
+    /// <summary>清除缺口标记（仅在补齐迁移步骤后由测试或热重载流程调用）。</summary>
+    public static void ClearMigrationChainBreak()
+    {
+        IsMigrationChainBroken = false;
+        BrokenChainAtVersion = 0;
+        HasReadNewerSave = false;
+    }
+
+    /// <summary>本次进程是否读到过版本号高于 <see cref="SaveConstants.CurrentVersion"/> 的存档（版本回滚事故）。</summary>
+    public static bool HasReadNewerSave { get; private set; }
+
+    /// <summary>上报「存档比本构建更新」：只警告一次。存档按原样保留、不降级回写。</summary>
+    /// <param name="version">存档自带的版本号。</param>
+    private static void ReportNewerSaveVersion(int version)
+    {
+        if (HasReadNewerSave)
+        {
+            return;
+        }
+
+        HasReadNewerSave = true;
+        Debug.LogWarning(
+            $"[SaveVersionMigrator] 存档版本 v{version} 高于本构建的 v{SaveConstants.CurrentVersion}（构建回滚或跨分支读写）。" +
+            "存档按原样读取，不会降级回写；本构建新增的字段将保持默认值。");
+    }
+
+    /// <summary>上报迁移链缺口：只 <c>LogError</c> 一次，避免每次存档加载都刷屏。</summary>
+    /// <param name="version">缺处理器的那个版本号。</param>
+    private static void ReportMissingStep(int version)
+    {
+        BrokenChainAtVersion = version;
+        if (IsMigrationChainBroken)
+        {
+            return;
+        }
+
+        IsMigrationChainBroken = true;
+        Debug.LogError(
+            $"[SaveVersionMigrator] 迁移链缺少 v{version} → v{version + 1} 的处理：" +
+            $"SaveConstants.CurrentVersion={SaveConstants.CurrentVersion}，但 switch 里没有 case {version}。" +
+            $"存档已按 v{version} 原样保留（未迁移、未重置）。请补上 MigrateV{version}ToV{version + 1} 并挂进 switch 后再发布。");
     }
 
     /// <summary>

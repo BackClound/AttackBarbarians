@@ -173,7 +173,14 @@ public class SaveManager : MonoBehaviour, IGameSystem
             currentData = SaveData.CreateDefault();
         }
 
-        currentData.version = SaveConstants.CurrentVersion;
+        // 只在「需要往上补版」时改写版本号：
+        // 1) 高于本构建的存档不得被降级盖章（否则版本回滚后迁移链会对错版本重跑）；
+        // 2) 迁移链存在缺口时（SaveVersionMigrator 已报错并原样保留数据）不得伪造已升级的版本号。
+        if (currentData.version < SaveConstants.CurrentVersion && !SaveVersionMigrator.IsMigrationChainBroken)
+        {
+            currentData.version = SaveConstants.CurrentVersion;
+        }
+
         currentData.lastSavedUtcTicks = DateTime.UtcNow.Ticks;
 
         string json = JsonUtility.ToJson(currentData, prettyPrint: true);

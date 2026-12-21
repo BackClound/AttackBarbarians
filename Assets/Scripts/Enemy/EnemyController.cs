@@ -19,6 +19,7 @@ public class EnemyController : MonoBehaviour, IEntityStateMachineHost
     private Enemy enemy;
     private Enemy_Health enemyHealth;
     private Entity_Stats entityStats;
+    private EnemyStatusController statusController;
     private readonly EnemyRuntimeData runtimeData = new EnemyRuntimeData();
     private readonly StatRuntimeSnapshot scaledSnapshot = new StatRuntimeSnapshot();
     private IEnemyAbility[] abilities;
@@ -38,6 +39,22 @@ public class EnemyController : MonoBehaviour, IEntityStateMachineHost
     public string ConfigId => runtimeData.ConfigId;
     /// <summary>是否已完成池化初始化。</summary>
     public bool IsReady => isInitialized;
+    /// <summary>是否因麻痹/冰冻被禁止一切敌对行动（冷却照常走，只挡执行）。</summary>
+    public bool IsActionBlocked => Status != null && Status.IsActionBlocked;
+
+    /// <summary>控制状态组件，惰性解析（<c>BossSkillRunner</c> 的护盾技能会在运行时补挂该组件）。</summary>
+    private EnemyStatusController Status
+    {
+        get
+        {
+            if (statusController == null)
+            {
+                TryGetComponent(out statusController);
+            }
+
+            return statusController;
+        }
+    }
 
     /// <summary>缓存组件与能力引用。</summary>
     private void Awake()
@@ -83,7 +100,8 @@ public class EnemyController : MonoBehaviour, IEntityStateMachineHost
         ApplyCombatFieldsFromConfig(data);
         if (enemy != null && enemy.idleState != null)
         {
-            enemy.stateMachine.InitialState(enemy.idleState);
+            // 池化复用：实例可能仍停在上一世的 DeadState，必须强制复位而不是走 InitialState 的空操作分支。
+            enemy.stateMachine.ResetState(enemy.idleState);
         }
 
         SetupSpecialEnemyMechanics(data, markAsSpecial);
@@ -195,6 +213,13 @@ public class EnemyController : MonoBehaviour, IEntityStateMachineHost
     public void ExecuteWallAttack()
     {
         if (!isInitialized || enemy == null)
+        {
+            return;
+        }
+
+        // 控制效果的统一落地闸口：近战动画帧、Boss 范围/弹幕、远程能力都经此结算，
+        // 在此拦截即可保证「麻痹/冰冻 = 打不出伤害」，无需在各状态的 Update 里散点补 if。
+        if (IsActionBlocked)
         {
             return;
         }

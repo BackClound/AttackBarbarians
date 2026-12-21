@@ -22,6 +22,9 @@ public class EntityState
         this.stateMachine = machine;
     }
 
+    /// <summary>供 <see cref="UnityEngine.Debug"/> 定位用的上下文对象，子类可覆写为宿主组件。</summary>
+    public virtual Object Context => null;
+
     /// <summary>绑定动画驱动（由 PlayerState / EnemyState 在构造时注入）。</summary>
     /// <param name="driver">实体动画驱动。</param>
     protected void BindAnimationDriver(IEntityAnimationDriver driver)

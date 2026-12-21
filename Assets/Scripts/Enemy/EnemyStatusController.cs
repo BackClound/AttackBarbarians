@@ -20,6 +20,14 @@ public class EnemyStatusController : MonoBehaviour
     public bool IsFrozen => Time.time < freezeUntil;
     /// <summary>是否被禁止移动（麻痹或冰冻）。</summary>
     public bool IsMovementBlocked => IsStunned || IsFrozen;
+    /// <summary>是否被禁止一切敌对行动（麻痹或冰冻）：移动与攻击都不得推进。</summary>
+    /// <remarks>
+    /// 与 <see cref="IsMovementBlocked"/> 目前同源，但语义分离：控制效果必须同时锁住
+    /// 近战动画帧、Boss 技能与特殊能力，否则「控了但没控住」——被冻住的敌人仍照常打墙。
+    /// 消费点：<see cref="EnemyController.ExecuteWallAttack"/>、<see cref="EnemyAbilityBase"/>、
+    /// <c>BossSkillRunner.TryCast</c>。
+    /// </remarks>
+    public bool IsActionBlocked => IsStunned || IsFrozen;
 
     /// <summary>当前移速倍率（受减速影响，被禁止移动时为 0）。</summary>
     public float MoveSpeedMultiplier

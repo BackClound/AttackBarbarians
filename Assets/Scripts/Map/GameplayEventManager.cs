@@ -254,6 +254,18 @@ public class GameplayEventManager : MonoBehaviour, IGameSystem
             return;
         }
 
+        // 时长 <= 0 的事件不参与 Tick 倒计时，只能靠 EndsOnWaveComplete 在波次结束时收尾。
+        // 若它同时带着需要到期撤销的效果（尤其 PauseSpawns），MapRuntimeContext 的修正会被永久锁死 ——
+        // 表现为「这一波之后再也不刷怪」，且没有任何报错。宁可丢弃该事件的持续效果，也不能锁死刷怪。
+        if (eventData.DurationSeconds <= 0f && !eventData.EndsOnWaveComplete && HasSustainedEffects(eventData))
+        {
+            Debug.LogError(
+                $"[GameplayEventManager] 事件 {eventData.ConfigId} 时长为 0 且未勾选 endsOnWaveComplete，" +
+                "但配置了需要到期撤销的效果（ModifySpawnInterval / ModifyEnemyStats / PauseSpawns / ModifyRewardMultiplier）。" +
+                "该事件已跳过，以免刷怪被永久暂停。请补 DurationSeconds 或 EndsOnWaveComplete。");
+            return;
+        }
+
         ApplyInstantEffects(eventData);
 
         var active = new ActiveEvent
@@ -268,6 +280,29 @@ public class GameplayEventManager : MonoBehaviour, IGameSystem
             eventData.ConfigId,
             waveIndex,
             eventData.DurationSeconds));
+    }
+
+    /// <summary>是否包含需要到期撤销的持续型效果（区别于 <see cref="GameplayEventEffectType.ApplyPlayerBuff"/> 这类即时效果）。</summary>
+    /// <param name="eventData">事件配置。</param>
+    /// <returns>含持续型效果时为 <c>true</c>。</returns>
+    private static bool HasSustainedEffects(GameplayEventDataSO eventData)
+    {
+        IReadOnlyList<GameplayEventEffectConfig> effects = eventData.Effects;
+        if (effects == null)
+        {
+            return false;
+        }
+
+        for (int i = 0; i < effects.Count; i++)
+        {
+            if (effects[i].EffectType != GameplayEventEffectType.None &&
+                effects[i].EffectType != GameplayEventEffectType.ApplyPlayerBuff)
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     /// <summary>应用无需持续计时的即时效果（如玩家 Buff）。</summary>

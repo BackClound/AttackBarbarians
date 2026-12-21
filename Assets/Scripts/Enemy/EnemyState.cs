@@ -24,6 +24,9 @@ public class EnemyState : EntityState
         BindAnimationDriver(enemy.AnimationDriver);
     }
 
+    /// <summary>日志上下文为宿主敌人。</summary>
+    public override Object Context => enemy;
+
     /// <summary>
     /// 检测墙体是否在攻击范围内。
     /// </summary>

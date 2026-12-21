@@ -66,6 +66,12 @@ public abstract class EnemyAbilityBase : MonoBehaviour, IEnemyAbility
             return;
         }
 
+        // 麻痹/冰冻只挡执行、不挡冷却计时，解控后能力立即可用。
+        if (owner != null && owner.IsActionBlocked)
+        {
+            return;
+        }
+
         if (TryExecute())
         {
             cooldownTimer = config.CooldownSeconds;

@@ -29,9 +29,10 @@ internal static class MetaSkillBuffProgressResolver
     public static int CountMetaUnlockedSkills(SkillUnlockService unlockService, SaveData save)
     {
         int count = 0;
-        for (int t = 0; t <= (int)SkillType.Heal; t++)
+        SkillType[] allTypes = SkillTypes.All;
+        for (int i = 0; i < allTypes.Length; i++)
         {
-            SkillType type = (SkillType)t;
+            SkillType type = allTypes[i];
             string skillId = ResolveSkillConfigId(type);
             if (string.IsNullOrWhiteSpace(skillId))
             {

@@ -5,6 +5,8 @@ using UnityEngine;
 /// </summary>
 public class EnemyDeadState : EnemyState
 {
+    private bool hasRecycled;
+
     /// <summary>
     /// 创建死亡状态实例。
     /// </summary>
@@ -21,17 +23,21 @@ public class EnemyDeadState : EnemyState
     public override void OnEnter()
     {
         base.OnEnter();
+        hasRecycled = false;
         StopMovement();
     }
 
     /// <summary>
-    /// 死亡动画结束后调用 <see cref="Enemy.Die"/> 回收实例。
+    /// 死亡动画结束后调用 <see cref="Enemy.Die"/> 回收实例，每世只回收一次。
     /// </summary>
     public override void OnUpdate()
     {
-        if (isAnimFinished)
+        if (!isAnimFinished || hasRecycled)
         {
-            enemy.Die();
+            return;
         }
+
+        hasRecycled = true;
+        enemy.Die();
     }
 }

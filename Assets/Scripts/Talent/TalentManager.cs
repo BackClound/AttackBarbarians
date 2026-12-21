@@ -142,8 +142,19 @@ public class TalentManager : MonoBehaviour, IGameSystem
         int next = previous + 1;
         long cost = data.GetUpgradeCostForLevel(next);
 
-        if (!ServiceLocator.TryGet(out ResourceManager resourceManager) &&
-            !resourceManager.TrySpend(CurrencyType.Gold, cost, ResourceChangeReason.TalentUpgrade, out string spendFailure))
+        // 必须分成两个守卫：写成 `!TryGet(...) && !TrySpend(...)` 时正常路径（TryGet 成功）整个条件恒为 false，
+        // TrySpend 永远不会执行 —— 等级照升、金币照不扣，且没有任何日志。
+        if (!ServiceLocator.TryGet(out ResourceManager resourceManager))
+        {
+            if (configManager != null && configManager.ShouldLog())
+            {
+                Debug.LogWarning($"[TalentManager] ResourceManager 未注册，无法扣除升级费用: {configId}");
+            }
+
+            return false;
+        }
+
+        if (!resourceManager.TrySpend(CurrencyType.Gold, cost, ResourceChangeReason.TalentUpgrade, out string spendFailure))
         {
             if (!string.IsNullOrEmpty(spendFailure) && configManager != null && configManager.ShouldLog())
             {

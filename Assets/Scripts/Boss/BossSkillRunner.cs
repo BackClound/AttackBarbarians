@@ -128,6 +128,12 @@ public sealed class BossSkillRunner
             return false;
         }
 
+        // 麻痹/冰冻期间不得释放技能：返回 false 让冷却照常留在 0，解控后立即可放。
+        if (enemyController.IsActionBlocked)
+        {
+            return false;
+        }
+
         switch (skill.SkillType)
         {
             case BossSkillType.Charge:
