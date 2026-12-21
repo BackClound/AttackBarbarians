@@ -66,7 +66,7 @@ MonoBehaviour:
     stacks: 1
   defaultPoolPrewarmCount: 8
   allowPoolGrowth: 1
-  performanceBudget: {fileID: 0}
+  performanceBudget: {fileID: 11400000, guid: 7c8617c21a32043489431029c696f4ba, type: 2}
   saveFileName: save.json
   enableAutoSave: 1
   autoSaveDebounceSeconds: 2

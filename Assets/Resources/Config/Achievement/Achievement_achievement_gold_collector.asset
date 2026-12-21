@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f41b7b890e41443958c35a85c9695bd5, type: 3}
+  m_Name: Achievement_achievement_gold_collector
+  m_EditorClassIdentifier: Assembly-CSharp::AchievementDataSO
+  configId: achievement.gold_collector
+  displayName: "\u5E9F\u6599\u56E4\u79EF\u8005"
+  icon: {fileID: 0}
+  description: "\u7D2F\u8BA1\u83B7\u5F97 1000 \u5E9F\u6599\u91D1"
+  targetType: 5
+  targetValue: 1000
+  rewardType: 0
+  rewardAmount: 800

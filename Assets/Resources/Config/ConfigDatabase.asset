@@ -334,8 +334,19 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 783a0e610c60e4b999ad4b0dc419125b, type: 2}
   - {fileID: 11400000, guid: 76b43551ff3894cd2908b38f820b9288, type: 2}
   - {fileID: 11400000, guid: 546707489b68b4fbe8199ae43964f41e, type: 2}
-  achievements: []
-  dailyRewardEntries: []
+  achievements:
+  - {fileID: 11400000, guid: 2f114eebaf5374b5cb7dad9374b589e7, type: 2}
+  - {fileID: 11400000, guid: 23b0d96898efe44f7abfd61bceec8857, type: 2}
+  - {fileID: 11400000, guid: a85ad7296dca34d1fadf0234cab6be13, type: 2}
+  - {fileID: 11400000, guid: 6843815c60ecf445b9e6745de4c69b3e, type: 2}
+  dailyRewardEntries:
+  - {fileID: 11400000, guid: c4a3ed60eb298405b8e43683a7ba9f1f, type: 2}
+  - {fileID: 11400000, guid: 5d2ac0274a7084fe3bddf1fde5e9af12, type: 2}
+  - {fileID: 11400000, guid: db577f5139f51454290c5f5ca6265619, type: 2}
+  - {fileID: 11400000, guid: 05d596b21360446ba890bd6dd24d0dee, type: 2}
+  - {fileID: 11400000, guid: 58a07a18c83074167b5e87bc5007aae0, type: 2}
+  - {fileID: 11400000, guid: de8da1b4f30b7435f811db9c0c72d834, type: 2}
+  - {fileID: 11400000, guid: 240cc49f3fd0940c3a7928cfe4f9d18a, type: 2}
   upgradeCards:
   - {fileID: 11400000, guid: 8727bc44658d94f46a60316532440886, type: 2}
   - {fileID: 11400000, guid: e61dcfa20e1234c06a51d34f957e5991, type: 2}

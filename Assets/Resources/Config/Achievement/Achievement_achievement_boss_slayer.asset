@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f41b7b890e41443958c35a85c9695bd5, type: 3}
+  m_Name: Achievement_achievement_boss_slayer
+  m_EditorClassIdentifier: Assembly-CSharp::AchievementDataSO
+  configId: achievement.boss_slayer
+  displayName: "\u9996\u9886\u730E\u624B"
+  icon: {fileID: 0}
+  description: "\u51FB\u8D25 1 \u540D Boss"
+  targetType: 1
+  targetValue: 1
+  rewardType: 1
+  rewardAmount: 3
