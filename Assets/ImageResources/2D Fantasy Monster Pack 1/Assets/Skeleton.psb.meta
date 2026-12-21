@@ -1,7 +1,2340 @@
 fileFormatVersion: 2
 guid: 9fce69e0ab9233b428953bb0e10001ce
-DefaultImporter:
+ScriptedImporter:
+  internalIDToNameTable: []
   externalObjects: {}
+  serializedVersion: 2
   userData: 
   assetBundleName: 
   assetBundleVariant: 
+  script: {fileID: 11500000, guid: b2a9591990af98743ba3ff7cf1000886, type: 3}
+  textureImporterSettings:
+    alphaSource: 1
+    mipMapMode: 0
+    enableMipMap: 1
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+    convertToNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+    swizzle: 50462976
+    isReadable: 0
+    streamingMipmaps: 0
+    streamingMipmapsPriority: 0
+    vTOnly: 0
+    ignoreMipmapLimit: 0
+    nPOTScale: 1
+    sRGBTexture: 1
+    spriteMode: 2
+    spriteExtrude: 1
+    spriteMeshType: 1
+    alignment: 0
+    spritePivot: {x: 0.5, y: 0.5}
+    spritePixelsToUnits: 100
+    spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+    spriteGenerateFallbackPhysicsShape: 0
+    generateCubemap: 6
+    cubemapConvolution: 0
+    seamlessCubemap: 0
+    alphaIsTransparency: 1
+    spriteTessellationDetail: -1
+    textureType: 8
+    textureShape: 1
+    singleChannelComponent: 0
+    flipbookRows: 0
+    flipbookColumns: 0
+    ignorePngGamma: 0
+    cookieMode: 0
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 0
+    wrapV: 0
+    wrapW: 0
+    normalMap: 0
+    textureFormat: 0
+    maxTextureSize: 0
+    lightmap: 0
+    compressionQuality: 0
+    linearTexture: 0
+    grayScaleToAlpha: 0
+    rGBM: 0
+    cubemapConvolutionSteps: 0
+    cubemapConvolutionExponent: 0
+    maxTextureSizeSet: 0
+    compressionQualitySet: 0
+    textureFormatSet: 0
+    applyGammaDecoding: 0
+  singleSpriteImportData:
+  - name: 
+    originalName: 
+    pivot: {x: 0, y: 0}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    spriteID: 605eec814261e45afb2c45ef8fc2741d
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 0, y: 0}
+    spritePosition: {x: 0, y: 0}
+  multiSpriteImportData: []
+  layeredSpriteImportData:
+  - name: Skeleton04_Eyes03
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 64
+      y: 894
+      width: 99
+      height: 26
+    spriteID: 48469bf2948a94f1480640394c169822
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 64, y: 894}
+    spritePosition: {x: 300, y: 272}
+  - name: Skeleton04_Eyes02
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 748
+      y: 460
+      width: 101
+      height: 31
+    spriteID: 8777a87e8afbe49dfb45cdff1639be73
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 748, y: 460}
+    spritePosition: {x: 298, y: 268}
+  - name: Skeleton04_Eyes01
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 721
+      y: 656
+      width: 101
+      height: 34
+    spriteID: 119ff72be06d4494cbe7d22fc10d9778
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 721, y: 656}
+    spritePosition: {x: 298, y: 268}
+  - name: Skeleton04_Crown
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 575
+      y: 499
+      width: 138
+      height: 136
+    spriteID: 8ec1ab1ec54514cd197f27528a130f0a
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 575, y: 499}
+    spritePosition: {x: 260, y: 344}
+  - name: Skeleton04_Head
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 748
+      y: 261
+      width: 189
+      height: 191
+    spriteID: a23703cb8aec740089af981e38366841
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 748, y: 261}
+    spritePosition: {x: 233, y: 190}
+  - name: Skeleton04_RightHand
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 415
+      y: 698
+      width: 110
+      height: 126
+    spriteID: 4a0b3b7d362b145a3a8419ae1ecd73cd
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 415, y: 698}
+    spritePosition: {x: 162, y: 43}
+  - name: Skeleton04_LowerRightArm
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 752
+      y: 781
+      width: 52
+      height: 64
+    spriteID: 195ed9c08578342f0aeec9f6dfd0eafa
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 752, y: 781}
+    spritePosition: {x: 217, y: 114}
+  - name: Skeleton04_UpperRightArm
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 533
+      y: 698
+      width: 94
+      height: 75
+    spriteID: 96778fa0684f9448197807cb3c7ee0f4
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 533, y: 698}
+    spritePosition: {x: 209, y: 160}
+  - name: Skeleton04_Pelvis
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 279
+      y: 698
+      width: 128
+      height: 123
+    spriteID: 6d52ecd9572f34c9cb74b900efb2c35b
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 279, y: 698}
+    spritePosition: {x: 254, y: 15}
+  - name: Skeleton04_UpperRightLeg
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 643
+      y: 855
+      width: 54
+      height: 47
+    spriteID: b69c21a62472642e4a6bb49841d29ac5
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 643, y: 855}
+    spritePosition: {x: 325, y: 0}
+  - name: Skeleton04_LowerRightLeg
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 705
+      y: 855
+      width: 54
+      height: 47
+    spriteID: 2f128e743c6cc48aa8b7786b56ca5e2a
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 705, y: 855}
+    spritePosition: {x: 257, y: 0}
+  - name: Skeleton04_UpperLeftLeg
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 975
+      y: 499
+      width: 27
+      height: 68
+    spriteID: 40cca0227ed404159b3b72cc245ef668
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 975, y: 499}
+    spritePosition: {x: 338, y: 22}
+  - name: Skeleton04_UpperRightLeg
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 975
+      y: 575
+      width: 27
+      height: 68
+    spriteID: 454094e6bd9494a408c4d243ee05e793
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 975, y: 575}
+    spritePosition: {x: 267, y: 26}
+  - name: Skeleton04_Torso
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 721
+      y: 499
+      width: 119
+      height: 149
+    spriteID: 0ce15491be5184d20b11f0a750bc0bdc
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 721, y: 499}
+    spritePosition: {x: 255, y: 77}
+  - name: Skeleton04_LeftHand
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 4
+      width: 292
+      height: 249
+    spriteID: bdfbeac52f0d54ac897f5cd788e88bb6
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 4}
+    spritePosition: {x: 343, y: 70}
+  - name: Skeleton04_LowerRightArm
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 391
+      y: 855
+      width: 55
+      height: 55
+    spriteID: 1b7d6d7dc3d8a4bd1821ff513d725734
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 391, y: 855}
+    spritePosition: {x: 355, y: 118}
+  - name: Skeleton04_UpperRightArm
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 862
+      y: 698
+      width: 66
+      height: 75
+    spriteID: 8b3880ff4ae6e42eca9cdf940ca935fa
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 862, y: 698}
+    spritePosition: {x: 336, y: 154}
+  - name: Skeleton04_Cape
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 201
+      y: 499
+      width: 179
+      height: 191
+    spriteID: cbf185e238f3f4064a9e3cf62da40cdd
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 201, y: 499}
+    spritePosition: {x: 186, y: 20}
+  - name: Skeleton03_Eyes03
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 173
+      y: 894
+      width: 99
+      height: 26
+    spriteID: a669158e216ab40c38767a7577f1717d
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 173, y: 894}
+    spritePosition: {x: 300, y: 272}
+  - name: Skeleton03_Eyes02
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 64
+      y: 855
+      width: 101
+      height: 31
+    spriteID: 101fea4f5dd3c4c41be243a7a2561c89
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 64, y: 855}
+    spritePosition: {x: 298, y: 268}
+  - name: Skeleton03_Eyes01
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 575
+      y: 643
+      width: 101
+      height: 34
+    spriteID: b33c01b020b4447e29673f8f621f09ac
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 575, y: 643}
+    spritePosition: {x: 298, y: 268}
+  - name: Skeleton03_Head
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 283
+      y: 261
+      width: 240
+      height: 228
+    spriteID: 25534469a109e4114aa1d4ee8c7c92c5
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 283, y: 261}
+    spritePosition: {x: 198, y: 178}
+  - name: Skeleton03_RightHand
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 533
+      y: 781
+      width: 65
+      height: 52
+    spriteID: c9ef92fcaaceb4af4862a71532aa5e39
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 533, y: 781}
+    spritePosition: {x: 205, y: 75}
+  - name: Skeleton03_LowerRightArm
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 812
+      y: 781
+      width: 52
+      height: 64
+    spriteID: 18be4afb5a56145019260b8d175db17f
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 812, y: 781}
+    spritePosition: {x: 217, y: 114}
+  - name: Skeleton03_UpperRightArm
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 764
+      y: 698
+      width: 90
+      height: 75
+    spriteID: aa4636a15e5514449ab4ea9954f87fa4
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 764, y: 698}
+    spritePosition: {x: 213, y: 160}
+  - name: Skeleton03_Pelvis
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 131
+      y: 698
+      width: 140
+      height: 125
+    spriteID: 32c76ababa3904664967ee2b747d3f3c
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 131, y: 698}
+    spritePosition: {x: 247, y: 15}
+  - name: Skeleton03_UpperRightLeg
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 767
+      y: 855
+      width: 54
+      height: 47
+    spriteID: 31ad2b0b3e58c495d83a67a655c42d44
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 767, y: 855}
+    spritePosition: {x: 325, y: 0}
+  - name: Skeleton03_LowerRightLeg
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 829
+      y: 855
+      width: 54
+      height: 47
+    spriteID: 27ef31afa1cbb4bbd9d0087fe920cd43
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 829, y: 855}
+    spritePosition: {x: 257, y: 0}
+  - name: Skeleton03_UpperLeftLeg
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 128
+      y: 930
+      width: 27
+      height: 68
+    spriteID: 34003a71fd2b14a6e8fc98623779f940
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 128, y: 930}
+    spritePosition: {x: 338, y: 22}
+  - name: Skeleton03_UpperRightLeg
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 163
+      y: 930
+      width: 27
+      height: 68
+    spriteID: 29e682b96ca9e4ec4b8fb88cf7138fd9
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 163, y: 930}
+    spritePosition: {x: 267, y: 26}
+  - name: Skeleton03_Torso
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 848
+      y: 499
+      width: 119
+      height: 149
+    spriteID: 163af1662e0c24e589b9d47b28804caf
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 848, y: 499}
+    spritePosition: {x: 255, y: 77}
+  - name: Skeleton03_LeftHand
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 569
+      y: 4
+      width: 271
+      height: 230
+    spriteID: b85d5a111940e4a8680cd4d344c67ea8
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 569, y: 4}
+    spritePosition: {x: 359, y: 80}
+  - name: Skeleton03_LowerRightArm
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 454
+      y: 855
+      width: 55
+      height: 55
+    spriteID: 15973fe4cf6794e6980a1204eaf3699b
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 454, y: 855}
+    spritePosition: {x: 355, y: 118}
+  - name: Skeleton03_UpperRightArm
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 945
+      y: 334
+      width: 52
+      height: 67
+    spriteID: d5b984e8aebd945aa81c32795e6055d8
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 945, y: 334}
+    spritePosition: {x: 336, y: 154}
+  - name: Skeleton02_Eyes03
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 282
+      y: 894
+      width: 99
+      height: 26
+    spriteID: 050445320cc2e4716ae9283e6a702504
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 282, y: 894}
+    spritePosition: {x: 300, y: 272}
+  - name: Skeleton02_Eyes02
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 173
+      y: 855
+      width: 101
+      height: 31
+    spriteID: 70e11dc82db3e4112b051729a9aefa95
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 173, y: 855}
+    spritePosition: {x: 298, y: 268}
+  - name: Skeleton02_Eyes01
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 848
+      y: 656
+      width: 101
+      height: 34
+    spriteID: d492a397b2b5041e1bf53a3a2801ff81
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 848, y: 656}
+    spritePosition: {x: 298, y: 268}
+  - name: Skeleton02_Head
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 304
+      y: 4
+      width: 257
+      height: 246
+    spriteID: 43b3d81eed7154468a79d21f156713d5
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 304, y: 4}
+    spritePosition: {x: 193, y: 168}
+  - name: Skeleton02_RightHand
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 606
+      y: 781
+      width: 65
+      height: 52
+    spriteID: 15e8bfcc702524b45a1ef7969e2291aa
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 606, y: 781}
+    spritePosition: {x: 205, y: 75}
+  - name: Skeleton02_LowerRightArm
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 872
+      y: 781
+      width: 52
+      height: 64
+    spriteID: d7b588e4e14a041f6a8dbcdbe9c929d2
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 872, y: 781}
+    spritePosition: {x: 217, y: 114}
+  - name: Skeleton02_UpperRightArm
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 936
+      y: 698
+      width: 63
+      height: 65
+    spriteID: 63766dfbc31a44f9ebb6b29d33908b45
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 936, y: 698}
+    spritePosition: {x: 240, y: 160}
+  - name: Skeleton02_Pelvis
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 848
+      y: 161
+      width: 160
+      height: 76
+    spriteID: babb166094f0e42b0a0bc691cbace81c
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 848, y: 161}
+    spritePosition: {x: 232, y: 40}
+  - name: Skeleton02_UpperRightLeg
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 891
+      y: 855
+      width: 54
+      height: 47
+    spriteID: 56f297b1bb9244c8598509df62181e13
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 891, y: 855}
+    spritePosition: {x: 325, y: 0}
+  - name: Skeleton02_LowerRightLeg
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 953
+      y: 855
+      width: 54
+      height: 47
+    spriteID: 83b373d8a22544238a63f8e6919bf2b3
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 953, y: 855}
+    spritePosition: {x: 257, y: 0}
+  - name: Skeleton02_UpperLeftLeg
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 198
+      y: 930
+      width: 27
+      height: 68
+    spriteID: d4a194c5c62e24eb6bef9c95b5f10795
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 198, y: 930}
+    spritePosition: {x: 338, y: 22}
+  - name: Skeleton02_UpperRightLeg
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 233
+      y: 930
+      width: 27
+      height: 68
+    spriteID: 9c3af1c06a1a647578c93e049284e1db
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 233, y: 930}
+    spritePosition: {x: 267, y: 26}
+  - name: Skeleton02_Torso
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 848
+      y: 4
+      width: 140
+      height: 149
+    spriteID: 92ed4153da8aa4f64937e75ffb3868a3
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 848, y: 4}
+    spritePosition: {x: 244, y: 77}
+  - name: Skeleton02_LeftHand
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 531
+      y: 261
+      width: 209
+      height: 178
+    spriteID: ab3de79fc0cc444348581e969602f633
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 531, y: 261}
+    spritePosition: {x: 359, y: 80}
+  - name: Skeleton02_LowerRightArm
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 517
+      y: 855
+      width: 55
+      height: 55
+    spriteID: 2e40b536e3e5a440d860b13f40e7202f
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 517, y: 855}
+    spritePosition: {x: 355, y: 118}
+  - name: Skeleton02_UpperRightArm
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 945
+      y: 409
+      width: 52
+      height: 67
+    spriteID: 57cc3c49724b0434aac0c6bc1f57c2d1
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 945, y: 409}
+    spritePosition: {x: 336, y: 154}
+  - name: Skeleton02_Cape
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 388
+      y: 499
+      width: 179
+      height: 191
+    spriteID: 1a8a10c4f4a0046d0ae798b5fe4077ca
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 388, y: 499}
+    spritePosition: {x: 186, y: 20}
+  - name: Skeleton01_Eyes03
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 640
+      y: 447
+      width: 99
+      height: 26
+    spriteID: 532b3216f6a054ccebd424376ef24e56
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 640, y: 447}
+    spritePosition: {x: 300, y: 272}
+  - name: Skeleton01_Eyes02
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 282
+      y: 855
+      width: 101
+      height: 31
+    spriteID: 9983dd8185aed41368dffc9c8127bd05
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 282, y: 855}
+    spritePosition: {x: 298, y: 268}
+  - name: Skeleton01_Eyes01
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 531
+      y: 447
+      width: 101
+      height: 34
+    spriteID: 89021b38b6a1344db898c9ae5a8b594b
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 531, y: 447}
+    spritePosition: {x: 298, y: 268}
+  - name: Skeleton01_Head
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 499
+      width: 189
+      height: 191
+    spriteID: 1f09b82634cb74004800bb6fbfc5edec
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 499}
+    spritePosition: {x: 233, y: 190}
+  - name: Skeleton01_RightHand
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 679
+      y: 781
+      width: 65
+      height: 52
+    spriteID: c912192797c144eb79dff53fc34414ca
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 679, y: 781}
+    spritePosition: {x: 205, y: 75}
+  - name: Skeleton01_LowerRightArm
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 932
+      y: 781
+      width: 52
+      height: 64
+    spriteID: 0ae35a5d38b31484084ce499e5d57ee1
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 932, y: 781}
+    spritePosition: {x: 217, y: 114}
+  - name: Skeleton01_UpperRightArm
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 945
+      y: 261
+      width: 63
+      height: 65
+    spriteID: ce4e542090e2249eab9b46e3edaa3e46
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 945, y: 261}
+    spritePosition: {x: 240, y: 160}
+  - name: Skeleton01_Pelvis
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 635
+      y: 698
+      width: 121
+      height: 58
+    spriteID: d74289f852d284d579188615a4233fdc
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 635, y: 698}
+    spritePosition: {x: 254, y: 55}
+  - name: Skeleton01_UpperRightLeg
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 930
+      width: 54
+      height: 47
+    spriteID: 343a98a09e6b44fcbbe33b094b785c54
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 930}
+    spritePosition: {x: 325, y: 0}
+  - name: Skeleton01_LowerRightLeg
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 66
+      y: 930
+      width: 54
+      height: 47
+    spriteID: f3b09ad3be4db4e7485f0cf7c07ef8bb
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 66, y: 930}
+    spritePosition: {x: 257, y: 0}
+  - name: Skeleton01_UpperLeftLeg
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 268
+      y: 930
+      width: 27
+      height: 68
+    spriteID: 037301c50bef94d6bb674f4583a702e0
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 268, y: 930}
+    spritePosition: {x: 338, y: 22}
+  - name: Skeleton01_UpperRightLeg
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 303
+      y: 930
+      width: 27
+      height: 68
+    spriteID: 00c383b1eb3d844379fbcd16bfca4e3f
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 303, y: 930}
+    spritePosition: {x: 267, y: 26}
+  - name: Skeleton01_Torso
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 698
+      width: 119
+      height: 149
+    spriteID: 5a33c4767a24a432cb454495c0cce59b
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 698}
+    spritePosition: {x: 255, y: 77}
+  - name: Skeleton01_LeftHand
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 261
+      width: 271
+      height: 230
+    spriteID: 516d51d7f9b0d4b0e8eed9ae9999aa68
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 261}
+    spritePosition: {x: 359, y: 80}
+  - name: Skeleton01_LowerRightArm
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 580
+      y: 855
+      width: 55
+      height: 55
+    spriteID: 9f3e24f6473c74438b375282a7bbdbd6
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 580, y: 855}
+    spritePosition: {x: 355, y: 118}
+  - name: Skeleton01_UpperRightArm
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 855
+      width: 52
+      height: 67
+    spriteID: bd67b733d8b9c4e92abc341bcb9d6a7d
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 855}
+    spritePosition: {x: 336, y: 154}
+  spriteImportData: []
+  rigSpriteImportData: []
+  sharedRigSpriteImportData: []
+  mosaicSpriteImportData: []
+  sharedRigCharacterData:
+    bones: []
+    parts: []
+    dimension: {x: 0, y: 0}
+    characterGroups: []
+    pivot: {x: 0, y: 0}
+    boneReadOnly: 0
+  characterData:
+    bones: []
+    parts: []
+    dimension: {x: 0, y: 0}
+    characterGroups: []
+    pivot: {x: 0, y: 0}
+    boneReadOnly: 0
+  platformSettings: []
+  mosaicLayers: 1
+  characterMode: 1
+  documentPivot: {x: 0, y: 0}
+  documentAlignment: 7
+  importHiddenLayers: 0
+  layerMappingOption: 2
+  generatePhysicsShape: 0
+  paperDollMode: 0
+  keepDupilcateSpriteName: 1
+  generateTileAssets: 0
+  tilePaletteCellLayout: 0
+  tilePaletteHexagonLayout: 0
+  tilePaletteCellSize: {x: 1, y: 1, z: 0}
+  tilePaletteCellSizing: 0
+  transparencySortMode: 0
+  transparencySortAxis: {x: 0, y: 0, z: 1}
+  tileTemplate: {instanceID: 0}
+  padding: 4
+  spriteSizeExpand: 0
+  skeletonAssetReferenceID: 
+  pipeline: {instanceID: 0}
+  pipelineVersion: 
+  spriteCategoryList:
+    categories: []
+  spritePackingTag: 
+  resliceFromLayer: 0
+  pSDLayerImportSetting: []
+  psdLayers:
+  - name: Skeleton04
+    spriteName: 
+    isGroup: 1
+    parentIndex: -1
+    spriteID: 6ed2fe28d16a449efb455100c922299c
+    layerID: 849
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 1
+  - name: Skeleton04_Eyes03
+    spriteName: Skeleton04_Eyes03
+    isGroup: 0
+    parentIndex: 0
+    spriteID: 48469bf2948a94f1480640394c169822
+    layerID: 848
+    mosaicPosition: {x: 64, y: 894}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Skeleton04_Eyes02
+    spriteName: Skeleton04_Eyes02
+    isGroup: 0
+    parentIndex: 0
+    spriteID: 8777a87e8afbe49dfb45cdff1639be73
+    layerID: 844
+    mosaicPosition: {x: 748, y: 460}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Skeleton04_Eyes01
+    spriteName: Skeleton04_Eyes01
+    isGroup: 0
+    parentIndex: 0
+    spriteID: 119ff72be06d4494cbe7d22fc10d9778
+    layerID: 837
+    mosaicPosition: {x: 721, y: 656}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Skeleton04_Crown
+    spriteName: Skeleton04_Crown
+    isGroup: 0
+    parentIndex: 0
+    spriteID: 8ec1ab1ec54514cd197f27528a130f0a
+    layerID: 855
+    mosaicPosition: {x: 575, y: 499}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Skeleton04_Head
+    spriteName: Skeleton04_Head
+    isGroup: 0
+    parentIndex: 0
+    spriteID: a23703cb8aec740089af981e38366841
+    layerID: 830
+    mosaicPosition: {x: 748, y: 261}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Skeleton04_RightHand
+    spriteName: Skeleton04_RightHand
+    isGroup: 0
+    parentIndex: 0
+    spriteID: 4a0b3b7d362b145a3a8419ae1ecd73cd
+    layerID: 817
+    mosaicPosition: {x: 415, y: 698}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Skeleton04_LowerRightArm
+    spriteName: Skeleton04_LowerRightArm
+    isGroup: 0
+    parentIndex: 0
+    spriteID: 195ed9c08578342f0aeec9f6dfd0eafa
+    layerID: 804
+    mosaicPosition: {x: 752, y: 781}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Skeleton04_UpperRightArm
+    spriteName: Skeleton04_UpperRightArm
+    isGroup: 0
+    parentIndex: 0
+    spriteID: 96778fa0684f9448197807cb3c7ee0f4
+    layerID: 791
+    mosaicPosition: {x: 533, y: 698}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Skeleton04_Pelvis
+    spriteName: Skeleton04_Pelvis
+    isGroup: 0
+    parentIndex: 0
+    spriteID: 6d52ecd9572f34c9cb74b900efb2c35b
+    layerID: 778
+    mosaicPosition: {x: 279, y: 698}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Skeleton04_UpperRightLeg
+    spriteName: Skeleton04_UpperRightLeg
+    isGroup: 0
+    parentIndex: 0
+    spriteID: b69c21a62472642e4a6bb49841d29ac5
+    layerID: 765
+    mosaicPosition: {x: 643, y: 855}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Skeleton04_LowerRightLeg
+    spriteName: Skeleton04_LowerRightLeg
+    isGroup: 0
+    parentIndex: 0
+    spriteID: 2f128e743c6cc48aa8b7786b56ca5e2a
+    layerID: 761
+    mosaicPosition: {x: 705, y: 855}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Skeleton04_UpperLeftLeg
+    spriteName: Skeleton04_UpperLeftLeg
+    isGroup: 0
+    parentIndex: 0
+    spriteID: 40cca0227ed404159b3b72cc245ef668
+    layerID: 757
+    mosaicPosition: {x: 975, y: 499}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Skeleton04_UpperRightLeg
+    spriteName: Skeleton04_UpperRightLeg
+    isGroup: 0
+    parentIndex: 0
+    spriteID: 454094e6bd9494a408c4d243ee05e793
+    layerID: 753
+    mosaicPosition: {x: 975, y: 575}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Skeleton04_Torso
+    spriteName: Skeleton04_Torso
+    isGroup: 0
+    parentIndex: 0
+    spriteID: 0ce15491be5184d20b11f0a750bc0bdc
+    layerID: 749
+    mosaicPosition: {x: 721, y: 499}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Skeleton04_LeftHand
+    spriteName: Skeleton04_LeftHand
+    isGroup: 0
+    parentIndex: 0
+    spriteID: bdfbeac52f0d54ac897f5cd788e88bb6
+    layerID: 745
+    mosaicPosition: {x: 4, y: 4}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Skeleton04_LowerRightArm
+    spriteName: Skeleton04_LowerRightArm
+    isGroup: 0
+    parentIndex: 0
+    spriteID: 1b7d6d7dc3d8a4bd1821ff513d725734
+    layerID: 696
+    mosaicPosition: {x: 391, y: 855}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Skeleton04_UpperRightArm
+    spriteName: Skeleton04_UpperRightArm
+    isGroup: 0
+    parentIndex: 0
+    spriteID: 8b3880ff4ae6e42eca9cdf940ca935fa
+    layerID: 692
+    mosaicPosition: {x: 862, y: 698}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Skeleton04_Cape
+    spriteName: Skeleton04_Cape
+    isGroup: 0
+    parentIndex: 0
+    spriteID: cbf185e238f3f4064a9e3cf62da40cdd
+    layerID: 1410
+    mosaicPosition: {x: 201, y: 499}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Skeleton03
+    spriteName: 
+    isGroup: 1
+    parentIndex: -1
+    spriteID: f1d1b08c0e423430d8128b5c9f90ad7a
+    layerID: 1381
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 1
+  - name: Skeleton03_Eyes03
+    spriteName: Skeleton03_Eyes03
+    isGroup: 0
+    parentIndex: 19
+    spriteID: a669158e216ab40c38767a7577f1717d
+    layerID: 1380
+    mosaicPosition: {x: 173, y: 894}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Skeleton03_Eyes02
+    spriteName: Skeleton03_Eyes02
+    isGroup: 0
+    parentIndex: 19
+    spriteID: 101fea4f5dd3c4c41be243a7a2561c89
+    layerID: 1376
+    mosaicPosition: {x: 64, y: 855}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Skeleton03_Eyes01
+    spriteName: Skeleton03_Eyes01
+    isGroup: 0
+    parentIndex: 19
+    spriteID: b33c01b020b4447e29673f8f621f09ac
+    layerID: 1369
+    mosaicPosition: {x: 575, y: 643}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Skeleton03_Head
+    spriteName: Skeleton03_Head
+    isGroup: 0
+    parentIndex: 19
+    spriteID: 25534469a109e4114aa1d4ee8c7c92c5
+    layerID: 1362
+    mosaicPosition: {x: 283, y: 261}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Skeleton03_RightHand
+    spriteName: Skeleton03_RightHand
+    isGroup: 0
+    parentIndex: 19
+    spriteID: c9ef92fcaaceb4af4862a71532aa5e39
+    layerID: 1349
+    mosaicPosition: {x: 533, y: 781}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Skeleton03_LowerRightArm
+    spriteName: Skeleton03_LowerRightArm
+    isGroup: 0
+    parentIndex: 19
+    spriteID: 18be4afb5a56145019260b8d175db17f
+    layerID: 1336
+    mosaicPosition: {x: 812, y: 781}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Skeleton03_UpperRightArm
+    spriteName: Skeleton03_UpperRightArm
+    isGroup: 0
+    parentIndex: 19
+    spriteID: aa4636a15e5514449ab4ea9954f87fa4
+    layerID: 1323
+    mosaicPosition: {x: 764, y: 698}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Skeleton03_Pelvis
+    spriteName: Skeleton03_Pelvis
+    isGroup: 0
+    parentIndex: 19
+    spriteID: 32c76ababa3904664967ee2b747d3f3c
+    layerID: 1310
+    mosaicPosition: {x: 131, y: 698}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Skeleton03_UpperRightLeg
+    spriteName: Skeleton03_UpperRightLeg
+    isGroup: 0
+    parentIndex: 19
+    spriteID: 31ad2b0b3e58c495d83a67a655c42d44
+    layerID: 1297
+    mosaicPosition: {x: 767, y: 855}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Skeleton03_LowerRightLeg
+    spriteName: Skeleton03_LowerRightLeg
+    isGroup: 0
+    parentIndex: 19
+    spriteID: 27ef31afa1cbb4bbd9d0087fe920cd43
+    layerID: 1293
+    mosaicPosition: {x: 829, y: 855}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Skeleton03_UpperLeftLeg
+    spriteName: Skeleton03_UpperLeftLeg
+    isGroup: 0
+    parentIndex: 19
+    spriteID: 34003a71fd2b14a6e8fc98623779f940
+    layerID: 1289
+    mosaicPosition: {x: 128, y: 930}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Skeleton03_UpperRightLeg
+    spriteName: Skeleton03_UpperRightLeg
+    isGroup: 0
+    parentIndex: 19
+    spriteID: 29e682b96ca9e4ec4b8fb88cf7138fd9
+    layerID: 1285
+    mosaicPosition: {x: 163, y: 930}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Skeleton03_Torso
+    spriteName: Skeleton03_Torso
+    isGroup: 0
+    parentIndex: 19
+    spriteID: 163af1662e0c24e589b9d47b28804caf
+    layerID: 1281
+    mosaicPosition: {x: 848, y: 499}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Skeleton03_LeftHand
+    spriteName: Skeleton03_LeftHand
+    isGroup: 0
+    parentIndex: 19
+    spriteID: b85d5a111940e4a8680cd4d344c67ea8
+    layerID: 1277
+    mosaicPosition: {x: 569, y: 4}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Skeleton03_LowerRightArm
+    spriteName: Skeleton03_LowerRightArm
+    isGroup: 0
+    parentIndex: 19
+    spriteID: 15973fe4cf6794e6980a1204eaf3699b
+    layerID: 1228
+    mosaicPosition: {x: 454, y: 855}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Skeleton03_UpperRightArm
+    spriteName: Skeleton03_UpperRightArm
+    isGroup: 0
+    parentIndex: 19
+    spriteID: d5b984e8aebd945aa81c32795e6055d8
+    layerID: 1224
+    mosaicPosition: {x: 945, y: 334}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Skeleton02
+    spriteName: 
+    isGroup: 1
+    parentIndex: -1
+    spriteID: d50692942d25a4cd49dc5c5e15df424e
+    layerID: 1021
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 1
+  - name: Skeleton02_Eyes03
+    spriteName: Skeleton02_Eyes03
+    isGroup: 0
+    parentIndex: 36
+    spriteID: 050445320cc2e4716ae9283e6a702504
+    layerID: 1020
+    mosaicPosition: {x: 282, y: 894}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Skeleton02_Eyes02
+    spriteName: Skeleton02_Eyes02
+    isGroup: 0
+    parentIndex: 36
+    spriteID: 70e11dc82db3e4112b051729a9aefa95
+    layerID: 1016
+    mosaicPosition: {x: 173, y: 855}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Skeleton02_Eyes01
+    spriteName: Skeleton02_Eyes01
+    isGroup: 0
+    parentIndex: 36
+    spriteID: d492a397b2b5041e1bf53a3a2801ff81
+    layerID: 1009
+    mosaicPosition: {x: 848, y: 656}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Skeleton02_Head
+    spriteName: Skeleton02_Head
+    isGroup: 0
+    parentIndex: 36
+    spriteID: 43b3d81eed7154468a79d21f156713d5
+    layerID: 1029
+    mosaicPosition: {x: 304, y: 4}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Skeleton02_RightHand
+    spriteName: Skeleton02_RightHand
+    isGroup: 0
+    parentIndex: 36
+    spriteID: 15e8bfcc702524b45a1ef7969e2291aa
+    layerID: 989
+    mosaicPosition: {x: 606, y: 781}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Skeleton02_LowerRightArm
+    spriteName: Skeleton02_LowerRightArm
+    isGroup: 0
+    parentIndex: 36
+    spriteID: d7b588e4e14a041f6a8dbcdbe9c929d2
+    layerID: 976
+    mosaicPosition: {x: 872, y: 781}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Skeleton02_UpperRightArm
+    spriteName: Skeleton02_UpperRightArm
+    isGroup: 0
+    parentIndex: 36
+    spriteID: 63766dfbc31a44f9ebb6b29d33908b45
+    layerID: 963
+    mosaicPosition: {x: 936, y: 698}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Skeleton02_Pelvis
+    spriteName: Skeleton02_Pelvis
+    isGroup: 0
+    parentIndex: 36
+    spriteID: babb166094f0e42b0a0bc691cbace81c
+    layerID: 950
+    mosaicPosition: {x: 848, y: 161}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Skeleton02_UpperRightLeg
+    spriteName: Skeleton02_UpperRightLeg
+    isGroup: 0
+    parentIndex: 36
+    spriteID: 56f297b1bb9244c8598509df62181e13
+    layerID: 937
+    mosaicPosition: {x: 891, y: 855}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Skeleton02_LowerRightLeg
+    spriteName: Skeleton02_LowerRightLeg
+    isGroup: 0
+    parentIndex: 36
+    spriteID: 83b373d8a22544238a63f8e6919bf2b3
+    layerID: 933
+    mosaicPosition: {x: 953, y: 855}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Skeleton02_UpperLeftLeg
+    spriteName: Skeleton02_UpperLeftLeg
+    isGroup: 0
+    parentIndex: 36
+    spriteID: d4a194c5c62e24eb6bef9c95b5f10795
+    layerID: 929
+    mosaicPosition: {x: 198, y: 930}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Skeleton02_UpperRightLeg
+    spriteName: Skeleton02_UpperRightLeg
+    isGroup: 0
+    parentIndex: 36
+    spriteID: 9c3af1c06a1a647578c93e049284e1db
+    layerID: 925
+    mosaicPosition: {x: 233, y: 930}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Skeleton02_Torso
+    spriteName: Skeleton02_Torso
+    isGroup: 0
+    parentIndex: 36
+    spriteID: 92ed4153da8aa4f64937e75ffb3868a3
+    layerID: 921
+    mosaicPosition: {x: 848, y: 4}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Skeleton02_LeftHand
+    spriteName: Skeleton02_LeftHand
+    isGroup: 0
+    parentIndex: 36
+    spriteID: ab3de79fc0cc444348581e969602f633
+    layerID: 917
+    mosaicPosition: {x: 531, y: 261}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Skeleton02_LowerRightArm
+    spriteName: Skeleton02_LowerRightArm
+    isGroup: 0
+    parentIndex: 36
+    spriteID: 2e40b536e3e5a440d860b13f40e7202f
+    layerID: 868
+    mosaicPosition: {x: 517, y: 855}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Skeleton02_UpperRightArm
+    spriteName: Skeleton02_UpperRightArm
+    isGroup: 0
+    parentIndex: 36
+    spriteID: 57cc3c49724b0434aac0c6bc1f57c2d1
+    layerID: 864
+    mosaicPosition: {x: 945, y: 409}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Skeleton02_Cape
+    spriteName: Skeleton02_Cape
+    isGroup: 0
+    parentIndex: 36
+    spriteID: 1a8a10c4f4a0046d0ae798b5fe4077ca
+    layerID: 1041
+    mosaicPosition: {x: 388, y: 499}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Skeleton01
+    spriteName: 
+    isGroup: 1
+    parentIndex: -1
+    spriteID: 33598ae9c0d124e7c8ab8e1f6dcf234c
+    layerID: 191
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 1
+  - name: Skeleton01_Eyes03
+    spriteName: Skeleton01_Eyes03
+    isGroup: 0
+    parentIndex: 54
+    spriteID: 532b3216f6a054ccebd424376ef24e56
+    layerID: 198
+    mosaicPosition: {x: 640, y: 447}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Skeleton01_Eyes02
+    spriteName: Skeleton01_Eyes02
+    isGroup: 0
+    parentIndex: 54
+    spriteID: 9983dd8185aed41368dffc9c8127bd05
+    layerID: 687
+    mosaicPosition: {x: 282, y: 855}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Skeleton01_Eyes01
+    spriteName: Skeleton01_Eyes01
+    isGroup: 0
+    parentIndex: 54
+    spriteID: 89021b38b6a1344db898c9ae5a8b594b
+    layerID: 638
+    mosaicPosition: {x: 531, y: 447}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Skeleton01_Head
+    spriteName: Skeleton01_Head
+    isGroup: 0
+    parentIndex: 54
+    spriteID: 1f09b82634cb74004800bb6fbfc5edec
+    layerID: 184
+    mosaicPosition: {x: 4, y: 499}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Skeleton01_RightHand
+    spriteName: Skeleton01_RightHand
+    isGroup: 0
+    parentIndex: 54
+    spriteID: c912192797c144eb79dff53fc34414ca
+    layerID: 176
+    mosaicPosition: {x: 679, y: 781}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Skeleton01_LowerRightArm
+    spriteName: Skeleton01_LowerRightArm
+    isGroup: 0
+    parentIndex: 54
+    spriteID: 0ae35a5d38b31484084ce499e5d57ee1
+    layerID: 670
+    mosaicPosition: {x: 932, y: 781}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Skeleton01_UpperRightArm
+    spriteName: Skeleton01_UpperRightArm
+    isGroup: 0
+    parentIndex: 54
+    spriteID: ce4e542090e2249eab9b46e3edaa3e46
+    layerID: 657
+    mosaicPosition: {x: 945, y: 261}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Skeleton01_Pelvis
+    spriteName: Skeleton01_Pelvis
+    isGroup: 0
+    parentIndex: 54
+    spriteID: d74289f852d284d579188615a4233fdc
+    layerID: 159
+    mosaicPosition: {x: 635, y: 698}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Skeleton01_UpperRightLeg
+    spriteName: Skeleton01_UpperRightLeg
+    isGroup: 0
+    parentIndex: 54
+    spriteID: 343a98a09e6b44fcbbe33b094b785c54
+    layerID: 146
+    mosaicPosition: {x: 4, y: 930}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Skeleton01_LowerRightLeg
+    spriteName: Skeleton01_LowerRightLeg
+    isGroup: 0
+    parentIndex: 54
+    spriteID: f3b09ad3be4db4e7485f0cf7c07ef8bb
+    layerID: 140
+    mosaicPosition: {x: 66, y: 930}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Skeleton01_UpperLeftLeg
+    spriteName: Skeleton01_UpperLeftLeg
+    isGroup: 0
+    parentIndex: 54
+    spriteID: 037301c50bef94d6bb674f4583a702e0
+    layerID: 671
+    mosaicPosition: {x: 268, y: 930}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Skeleton01_UpperRightLeg
+    spriteName: Skeleton01_UpperRightLeg
+    isGroup: 0
+    parentIndex: 54
+    spriteID: 00c383b1eb3d844379fbcd16bfca4e3f
+    layerID: 673
+    mosaicPosition: {x: 303, y: 930}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Skeleton01_Torso
+    spriteName: Skeleton01_Torso
+    isGroup: 0
+    parentIndex: 54
+    spriteID: 5a33c4767a24a432cb454495c0cce59b
+    layerID: 121
+    mosaicPosition: {x: 4, y: 698}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Skeleton01_LeftHand
+    spriteName: Skeleton01_LeftHand
+    isGroup: 0
+    parentIndex: 54
+    spriteID: 516d51d7f9b0d4b0e8eed9ae9999aa68
+    layerID: 115
+    mosaicPosition: {x: 4, y: 261}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Skeleton01_LowerRightArm
+    spriteName: Skeleton01_LowerRightArm
+    isGroup: 0
+    parentIndex: 54
+    spriteID: 9f3e24f6473c74438b375282a7bbdbd6
+    layerID: 677
+    mosaicPosition: {x: 580, y: 855}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Skeleton01_UpperRightArm
+    spriteName: Skeleton01_UpperRightArm
+    isGroup: 0
+    parentIndex: 54
+    spriteID: bd67b733d8b9c4e92abc341bcb9d6a7d
+    layerID: 679
+    mosaicPosition: {x: 4, y: 855}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  mosaicPSDLayers: []
+  rigPSDLayers: []
+  sharedRigPSDLayers: []
+  importFileNodeState: 1
+  platformSettingsDirtyTick: 0
+  spriteSizeExpandChanged: 0
+  generateGOHierarchy: 0
+  textureAssetName: 
+  prefabAssetName: 
+  spriteLibAssetName: 
+  skeletonAssetName: 
+  secondarySpriteTextures: []

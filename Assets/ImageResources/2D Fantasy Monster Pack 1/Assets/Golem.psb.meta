@@ -1,7 +1,1146 @@
 fileFormatVersion: 2
 guid: b30a3c7ab9b62b54ba872de1ba23d65d
-DefaultImporter:
+ScriptedImporter:
+  internalIDToNameTable: []
   externalObjects: {}
+  serializedVersion: 2
   userData: 
   assetBundleName: 
   assetBundleVariant: 
+  script: {fileID: 11500000, guid: b2a9591990af98743ba3ff7cf1000886, type: 3}
+  textureImporterSettings:
+    alphaSource: 1
+    mipMapMode: 0
+    enableMipMap: 1
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+    convertToNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+    swizzle: 50462976
+    isReadable: 0
+    streamingMipmaps: 0
+    streamingMipmapsPriority: 0
+    vTOnly: 0
+    ignoreMipmapLimit: 0
+    nPOTScale: 1
+    sRGBTexture: 1
+    spriteMode: 2
+    spriteExtrude: 1
+    spriteMeshType: 1
+    alignment: 0
+    spritePivot: {x: 0.5, y: 0.5}
+    spritePixelsToUnits: 100
+    spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+    spriteGenerateFallbackPhysicsShape: 0
+    generateCubemap: 6
+    cubemapConvolution: 0
+    seamlessCubemap: 0
+    alphaIsTransparency: 1
+    spriteTessellationDetail: -1
+    textureType: 8
+    textureShape: 1
+    singleChannelComponent: 0
+    flipbookRows: 0
+    flipbookColumns: 0
+    ignorePngGamma: 0
+    cookieMode: 0
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 0
+    wrapV: 0
+    wrapW: 0
+    normalMap: 0
+    textureFormat: 0
+    maxTextureSize: 0
+    lightmap: 0
+    compressionQuality: 0
+    linearTexture: 0
+    grayScaleToAlpha: 0
+    rGBM: 0
+    cubemapConvolutionSteps: 0
+    cubemapConvolutionExponent: 0
+    maxTextureSizeSet: 0
+    compressionQualitySet: 0
+    textureFormatSet: 0
+    applyGammaDecoding: 0
+  singleSpriteImportData:
+  - name: 
+    originalName: 
+    pivot: {x: 0, y: 0}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    spriteID: 0c6270d9e3f444e96ab9b788c8b22fcc
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 0, y: 0}
+    spritePosition: {x: 0, y: 0}
+  multiSpriteImportData: []
+  layeredSpriteImportData:
+  - name: Golem03_RightArm
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 352
+      y: 4
+      width: 185
+      height: 286
+    spriteID: 403ed455b47c94d85b1590f142024575
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 352, y: 4}
+    spritePosition: {x: 18, y: 66}
+  - name: Golem03_RightShoulder
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 545
+      y: 4
+      width: 162
+      height: 186
+    spriteID: 4366d5d1000824e49a35b06aa42c0015
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 545, y: 4}
+    spritePosition: {x: 61, y: 337}
+  - name: Golem03_RightEyebrown
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 545
+      y: 1570
+      width: 111
+      height: 49
+    spriteID: bff0af807b7ec4640a71f50b80f3ced3
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 545, y: 1570}
+    spritePosition: {x: 276, y: 540}
+  - name: Golem03_LeftEyeBrown
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 545
+      y: 1627
+      width: 104
+      height: 49
+    spriteID: f27af9bc6f3af427db04c3137b654e7c
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 545, y: 1627}
+    spritePosition: {x: 379, y: 540}
+  - name: Golem03_Head
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 1172
+      width: 276
+      height: 322
+    spriteID: c23de966fcce4410f95306c66bef49b1
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 1172}
+    spritePosition: {x: 220, y: 358}
+  - name: Golem03_Body
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 4
+      width: 340
+      height: 382
+    spriteID: d8f98d2f64b864d53abc7d88d7aebcaf
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 4}
+    spritePosition: {x: 166, y: 127}
+  - name: Golem03_LeftShoulder
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 715
+      y: 4
+      width: 164
+      height: 180
+    spriteID: e04f6391a1f494198bff53996b18b545
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 715, y: 4}
+    spritePosition: {x: 438, y: 335}
+  - name: Golem03_LeftArm01
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 352
+      y: 298
+      width: 180
+      height: 278
+    spriteID: 7fb05618c345f4a8e96dc2c07d268c1d
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 352, y: 298}
+    spritePosition: {x: 424, y: 81}
+  - name: Golem03_RighLeg
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 545
+      y: 1048
+      width: 113
+      height: 112
+    spriteID: 364a3773721854409a1f3c6a697bab98
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 545, y: 1048}
+    spritePosition: {x: 167, y: 0}
+  - name: Golem03_LeftLeg
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 545
+      y: 810
+      width: 116
+      height: 112
+    spriteID: 848c1b1e3033743daa41f75995b657b9
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 545, y: 810}
+    spritePosition: {x: 367, y: 0}
+  - name: Golem02_RightArm
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 352
+      y: 584
+      width: 180
+      height: 258
+    spriteID: 6e243b352502b4428872067703d81bbc
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 352, y: 584}
+    spritePosition: {x: 23, y: 66}
+  - name: Golem02_RightShoulder
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 352
+      y: 1628
+      width: 184
+      height: 198
+    spriteID: 5628463990fd749c6bd5d3330bb3cf4e
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 352, y: 1628}
+    spritePosition: {x: 45, y: 337}
+  - name: Golem02_RightEyebrown
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 545
+      y: 1286
+      width: 111
+      height: 64
+    spriteID: 3e8ea9da3fc11496892cc0a6c2d4be30
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 545, y: 1286}
+    spritePosition: {x: 276, y: 538}
+  - name: Golem02_LeftEyeBrown
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 545
+      y: 1499
+      width: 104
+      height: 63
+    spriteID: 76c59a1339e1140e3914084d52dc18fb
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 545, y: 1499}
+    spritePosition: {x: 379, y: 539}
+  - name: Golem02_Head
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 1502
+      width: 297
+      height: 272
+    spriteID: 0bb12bfd955b34cd4b1d87b0b18b923d
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 1502}
+    spritePosition: {x: 208, y: 402}
+  - name: Golem02_Body
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 394
+      width: 340
+      height: 381
+    spriteID: 68cb87aafdd69455fba3a79f03be5c79
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 394}
+    spritePosition: {x: 166, y: 128}
+  - name: Golem02_LeftShoulder
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 352
+      y: 1834
+      width: 185
+      height: 189
+    spriteID: 25babb4eb7e894c96b78a9f6751cb551
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 352, y: 1834}
+    spritePosition: {x: 429, y: 345}
+  - name: Golem02_LeftArm01
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 352
+      y: 1116
+      width: 176
+      height: 248
+    spriteID: c5daf497a3f5746509583bf2a182cc14
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 352, y: 1116}
+    spritePosition: {x: 425, y: 81}
+  - name: Golem02_RighLeg
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 545
+      y: 540
+      width: 120
+      height: 134
+    spriteID: ba7f5bd2a1790462cbc772f333803196
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 545, y: 540}
+    spritePosition: {x: 163, y: 2}
+  - name: Golem02_LeftLeg
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 545
+      y: 682
+      width: 119
+      height: 120
+    spriteID: ce329ff52d47a4e6597736d3c095c5e7
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 545, y: 682}
+    spritePosition: {x: 369, y: 2}
+  - name: Golem01_RightArm
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 352
+      y: 850
+      width: 180
+      height: 258
+    spriteID: ebfc1378174ba49038c99b8a0732fa4f
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 352, y: 850}
+    spritePosition: {x: 23, y: 66}
+  - name: Golem01_RightEyebrown
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 545
+      y: 1358
+      width: 111
+      height: 63
+    spriteID: 12a9636c994c7448284055df88e6e9e9
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 545, y: 1358}
+    spritePosition: {x: 276, y: 538}
+  - name: Golem01_LeftEyeBrown
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 545
+      y: 1429
+      width: 111
+      height: 62
+    spriteID: 9255ac57e225c46b6831d2d984148bee
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 545, y: 1429}
+    spritePosition: {x: 371, y: 539}
+  - name: Golem01_Head
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 1782
+      width: 276
+      height: 220
+    spriteID: e591a7aece2f04519931990c2d0f349b
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 1782}
+    spritePosition: {x: 220, y: 402}
+  - name: Golem01_RightShoulder
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 545
+      y: 198
+      width: 157
+      height: 170
+    spriteID: c2bfdefc4697e461393059f4916924b7
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 545, y: 198}
+    spritePosition: {x: 66, y: 337}
+  - name: Golem01_Body
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 783
+      width: 340
+      height: 381
+    spriteID: 740b4c83423584be79e9f3ab780ac41f
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 783}
+    spritePosition: {x: 166, y: 128}
+  - name: Golem01_LeftShoulder
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 545
+      y: 376
+      width: 152
+      height: 156
+    spriteID: d4d541886b80d472c852fc2c27933388
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 545, y: 376}
+    spritePosition: {x: 438, y: 345}
+  - name: Golem01_LeftArm01
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 352
+      y: 1372
+      width: 173
+      height: 248
+    spriteID: 989543db55e61435498de3e0c2df785a
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 352, y: 1372}
+    spritePosition: {x: 428, y: 81}
+  - name: Golem01_RighLeg
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 545
+      y: 930
+      width: 117
+      height: 110
+    spriteID: 5e2c4f79f7e9f4ae5a075811a60e1ed2
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 545, y: 930}
+    spritePosition: {x: 163, y: 2}
+  - name: Golem01_LeftLeg
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 545
+      y: 1168
+      width: 115
+      height: 110
+    spriteID: 743ffd7c0df33435985a1317ad13b121
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 545, y: 1168}
+    spritePosition: {x: 369, y: 2}
+  spriteImportData: []
+  rigSpriteImportData: []
+  sharedRigSpriteImportData: []
+  mosaicSpriteImportData: []
+  sharedRigCharacterData:
+    bones: []
+    parts: []
+    dimension: {x: 0, y: 0}
+    characterGroups: []
+    pivot: {x: 0, y: 0}
+    boneReadOnly: 0
+  characterData:
+    bones: []
+    parts: []
+    dimension: {x: 0, y: 0}
+    characterGroups: []
+    pivot: {x: 0, y: 0}
+    boneReadOnly: 0
+  platformSettings: []
+  mosaicLayers: 1
+  characterMode: 1
+  documentPivot: {x: 0, y: 0}
+  documentAlignment: 7
+  importHiddenLayers: 0
+  layerMappingOption: 2
+  generatePhysicsShape: 0
+  paperDollMode: 0
+  keepDupilcateSpriteName: 1
+  generateTileAssets: 0
+  tilePaletteCellLayout: 0
+  tilePaletteHexagonLayout: 0
+  tilePaletteCellSize: {x: 1, y: 1, z: 0}
+  tilePaletteCellSizing: 0
+  transparencySortMode: 0
+  transparencySortAxis: {x: 0, y: 0, z: 1}
+  tileTemplate: {instanceID: 0}
+  padding: 4
+  spriteSizeExpand: 0
+  skeletonAssetReferenceID: 
+  pipeline: {instanceID: 0}
+  pipelineVersion: 
+  spriteCategoryList:
+    categories: []
+  spritePackingTag: 
+  resliceFromLayer: 0
+  pSDLayerImportSetting: []
+  psdLayers:
+  - name: Golem03
+    spriteName: 
+    isGroup: 1
+    parentIndex: -1
+    spriteID: 240f1e6faf31843a2bb8c7ab25512181
+    layerID: 2208
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 1
+  - name: Golem03_RightArm
+    spriteName: Golem03_RightArm
+    isGroup: 0
+    parentIndex: 0
+    spriteID: 403ed455b47c94d85b1590f142024575
+    layerID: 2207
+    mosaicPosition: {x: 352, y: 4}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Golem03_RightShoulder
+    spriteName: Golem03_RightShoulder
+    isGroup: 0
+    parentIndex: 0
+    spriteID: 4366d5d1000824e49a35b06aa42c0015
+    layerID: 2186
+    mosaicPosition: {x: 545, y: 4}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Golem03_RightEyebrown
+    spriteName: Golem03_RightEyebrown
+    isGroup: 0
+    parentIndex: 0
+    spriteID: bff0af807b7ec4640a71f50b80f3ced3
+    layerID: 2178
+    mosaicPosition: {x: 545, y: 1570}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Golem03_LeftEyeBrown
+    spriteName: Golem03_LeftEyeBrown
+    isGroup: 0
+    parentIndex: 0
+    spriteID: f27af9bc6f3af427db04c3137b654e7c
+    layerID: 2162
+    mosaicPosition: {x: 545, y: 1627}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Golem03_Head
+    spriteName: Golem03_Head
+    isGroup: 0
+    parentIndex: 0
+    spriteID: c23de966fcce4410f95306c66bef49b1
+    layerID: 2209
+    mosaicPosition: {x: 4, y: 1172}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Golem03_Body
+    spriteName: Golem03_Body
+    isGroup: 0
+    parentIndex: 0
+    spriteID: d8f98d2f64b864d53abc7d88d7aebcaf
+    layerID: 2082
+    mosaicPosition: {x: 4, y: 4}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Golem03_LeftShoulder
+    spriteName: Golem03_LeftShoulder
+    isGroup: 0
+    parentIndex: 0
+    spriteID: e04f6391a1f494198bff53996b18b545
+    layerID: 2067
+    mosaicPosition: {x: 715, y: 4}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Golem03_LeftArm01
+    spriteName: Golem03_LeftArm01
+    isGroup: 0
+    parentIndex: 0
+    spriteID: 7fb05618c345f4a8e96dc2c07d268c1d
+    layerID: 1988
+    mosaicPosition: {x: 352, y: 298}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Golem03_RighLeg
+    spriteName: Golem03_RighLeg
+    isGroup: 0
+    parentIndex: 0
+    spriteID: 364a3773721854409a1f3c6a697bab98
+    layerID: 1974
+    mosaicPosition: {x: 545, y: 1048}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Golem03_LeftLeg
+    spriteName: Golem03_LeftLeg
+    isGroup: 0
+    parentIndex: 0
+    spriteID: 848c1b1e3033743daa41f75995b657b9
+    layerID: 1969
+    mosaicPosition: {x: 545, y: 810}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Golem02
+    spriteName: 
+    isGroup: 1
+    parentIndex: -1
+    spriteID: 105f7fd4fc93f4ce2bd31896189541da
+    layerID: 1709
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 1
+  - name: Golem02_RightArm
+    spriteName: Golem02_RightArm
+    isGroup: 0
+    parentIndex: 11
+    spriteID: 6e243b352502b4428872067703d81bbc
+    layerID: 1708
+    mosaicPosition: {x: 352, y: 584}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Golem02_RightShoulder
+    spriteName: Golem02_RightShoulder
+    isGroup: 0
+    parentIndex: 11
+    spriteID: 5628463990fd749c6bd5d3330bb3cf4e
+    layerID: 1651
+    mosaicPosition: {x: 352, y: 1628}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Golem02_RightEyebrown
+    spriteName: Golem02_RightEyebrown
+    isGroup: 0
+    parentIndex: 11
+    spriteID: 3e8ea9da3fc11496892cc0a6c2d4be30
+    layerID: 1687
+    mosaicPosition: {x: 545, y: 1286}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Golem02_LeftEyeBrown
+    spriteName: Golem02_LeftEyeBrown
+    isGroup: 0
+    parentIndex: 11
+    spriteID: 76c59a1339e1140e3914084d52dc18fb
+    layerID: 1680
+    mosaicPosition: {x: 545, y: 1499}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Golem02_Head
+    spriteName: Golem02_Head
+    isGroup: 0
+    parentIndex: 11
+    spriteID: 0bb12bfd955b34cd4b1d87b0b18b923d
+    layerID: 1958
+    mosaicPosition: {x: 4, y: 1502}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Golem02_Body
+    spriteName: Golem02_Body
+    isGroup: 0
+    parentIndex: 11
+    spriteID: 68cb87aafdd69455fba3a79f03be5c79
+    layerID: 1644
+    mosaicPosition: {x: 4, y: 394}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Golem02_LeftShoulder
+    spriteName: Golem02_LeftShoulder
+    isGroup: 0
+    parentIndex: 11
+    spriteID: 25babb4eb7e894c96b78a9f6751cb551
+    layerID: 1627
+    mosaicPosition: {x: 352, y: 1834}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Golem02_LeftArm01
+    spriteName: Golem02_LeftArm01
+    isGroup: 0
+    parentIndex: 11
+    spriteID: c5daf497a3f5746509583bf2a182cc14
+    layerID: 1555
+    mosaicPosition: {x: 352, y: 1116}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Golem02_RighLeg
+    spriteName: Golem02_RighLeg
+    isGroup: 0
+    parentIndex: 11
+    spriteID: ba7f5bd2a1790462cbc772f333803196
+    layerID: 1541
+    mosaicPosition: {x: 545, y: 540}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Golem02_LeftLeg
+    spriteName: Golem02_LeftLeg
+    isGroup: 0
+    parentIndex: 11
+    spriteID: ce329ff52d47a4e6597736d3c095c5e7
+    layerID: 1534
+    mosaicPosition: {x: 545, y: 682}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Golem01
+    spriteName: 
+    isGroup: 1
+    parentIndex: -1
+    spriteID: ac07a6ae54d5840f587168ec0ae11d91
+    layerID: 1196
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 1
+  - name: Golem01_RightArm
+    spriteName: Golem01_RightArm
+    isGroup: 0
+    parentIndex: 22
+    spriteID: ebfc1378174ba49038c99b8a0732fa4f
+    layerID: 1184
+    mosaicPosition: {x: 352, y: 850}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Golem01_RightEyebrown
+    spriteName: Golem01_RightEyebrown
+    isGroup: 0
+    parentIndex: 22
+    spriteID: 12a9636c994c7448284055df88e6e9e9
+    layerID: 1096
+    mosaicPosition: {x: 545, y: 1358}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Golem01_LeftEyeBrown
+    spriteName: Golem01_LeftEyeBrown
+    isGroup: 0
+    parentIndex: 22
+    spriteID: 9255ac57e225c46b6831d2d984148bee
+    layerID: 1101
+    mosaicPosition: {x: 545, y: 1429}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Golem01_Head
+    spriteName: Golem01_Head
+    isGroup: 0
+    parentIndex: 22
+    spriteID: e591a7aece2f04519931990c2d0f349b
+    layerID: 1087
+    mosaicPosition: {x: 4, y: 1782}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Golem01_RightShoulder
+    spriteName: Golem01_RightShoulder
+    isGroup: 0
+    parentIndex: 22
+    spriteID: c2bfdefc4697e461393059f4916924b7
+    layerID: 1308
+    mosaicPosition: {x: 545, y: 198}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Golem01_Body
+    spriteName: Golem01_Body
+    isGroup: 0
+    parentIndex: 22
+    spriteID: 740b4c83423584be79e9f3ab780ac41f
+    layerID: 1108
+    mosaicPosition: {x: 4, y: 783}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Golem01_LeftShoulder
+    spriteName: Golem01_LeftShoulder
+    isGroup: 0
+    parentIndex: 22
+    spriteID: d4d541886b80d472c852fc2c27933388
+    layerID: 1312
+    mosaicPosition: {x: 545, y: 376}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Golem01_LeftArm01
+    spriteName: Golem01_LeftArm01
+    isGroup: 0
+    parentIndex: 22
+    spriteID: 989543db55e61435498de3e0c2df785a
+    layerID: 1194
+    mosaicPosition: {x: 352, y: 1372}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Golem01_RighLeg
+    spriteName: Golem01_RighLeg
+    isGroup: 0
+    parentIndex: 22
+    spriteID: 5e2c4f79f7e9f4ae5a075811a60e1ed2
+    layerID: 1125
+    mosaicPosition: {x: 545, y: 930}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Golem01_LeftLeg
+    spriteName: Golem01_LeftLeg
+    isGroup: 0
+    parentIndex: 22
+    spriteID: 743ffd7c0df33435985a1317ad13b121
+    layerID: 1282
+    mosaicPosition: {x: 545, y: 1168}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  mosaicPSDLayers: []
+  rigPSDLayers: []
+  sharedRigPSDLayers: []
+  importFileNodeState: 1
+  platformSettingsDirtyTick: 0
+  spriteSizeExpandChanged: 0
+  generateGOHierarchy: 0
+  textureAssetName: 
+  prefabAssetName: 
+  spriteLibAssetName: 
+  skeletonAssetName: 
+  secondarySpriteTextures: []

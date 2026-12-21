@@ -1,7 +1,612 @@
 fileFormatVersion: 2
 guid: 1c958830b083cbb429d2df229d45dd5d
-DefaultImporter:
+ScriptedImporter:
+  internalIDToNameTable: []
   externalObjects: {}
+  serializedVersion: 2
   userData: 
   assetBundleName: 
   assetBundleVariant: 
+  script: {fileID: 11500000, guid: b2a9591990af98743ba3ff7cf1000886, type: 3}
+  textureImporterSettings:
+    alphaSource: 1
+    mipMapMode: 0
+    enableMipMap: 1
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+    convertToNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+    swizzle: 50462976
+    isReadable: 0
+    streamingMipmaps: 0
+    streamingMipmapsPriority: 0
+    vTOnly: 0
+    ignoreMipmapLimit: 0
+    nPOTScale: 1
+    sRGBTexture: 1
+    spriteMode: 2
+    spriteExtrude: 1
+    spriteMeshType: 1
+    alignment: 0
+    spritePivot: {x: 0.5, y: 0.5}
+    spritePixelsToUnits: 100
+    spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+    spriteGenerateFallbackPhysicsShape: 0
+    generateCubemap: 6
+    cubemapConvolution: 0
+    seamlessCubemap: 0
+    alphaIsTransparency: 1
+    spriteTessellationDetail: -1
+    textureType: 8
+    textureShape: 1
+    singleChannelComponent: 0
+    flipbookRows: 0
+    flipbookColumns: 0
+    ignorePngGamma: 0
+    cookieMode: 0
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 0
+    wrapV: 0
+    wrapW: 0
+    normalMap: 0
+    textureFormat: 0
+    maxTextureSize: 0
+    lightmap: 0
+    compressionQuality: 0
+    linearTexture: 0
+    grayScaleToAlpha: 0
+    rGBM: 0
+    cubemapConvolutionSteps: 0
+    cubemapConvolutionExponent: 0
+    maxTextureSizeSet: 0
+    compressionQualitySet: 0
+    textureFormatSet: 0
+    applyGammaDecoding: 0
+  singleSpriteImportData:
+  - name: 
+    originalName: 
+    pivot: {x: 0, y: 0}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    spriteID: 63e146852550c425b971e5b194cdd510
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 0, y: 0}
+    spritePosition: {x: 0, y: 0}
+  multiSpriteImportData: []
+  layeredSpriteImportData:
+  - name: Shroom04_Cap01
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 228
+      width: 311
+      height: 151
+    spriteID: ab42f92cd0cda4801b292d0ed9148ca2
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 228}
+    spritePosition: {x: 4, y: 49}
+  - name: Shroom03_Cap01
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 387
+      width: 219
+      height: 158
+    spriteID: 600f1efadae8a43c1a12e2c34a5c781b
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 387}
+    spritePosition: {x: 33, y: 110}
+  - name: Shroom02_Cap01
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 4
+      width: 253
+      height: 216
+    spriteID: 67df30040a0cf4af083dc075510d572b
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 4}
+    spritePosition: {x: 23, y: 56}
+  - name: Shroom01_Cap01
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 265
+      y: 4
+      width: 241
+      height: 179
+    spriteID: efe1a70c17a654b4ca3d70ffb10cd259
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 265, y: 4}
+    spritePosition: {x: 28, y: 59}
+  - name: Shroom_Eyes03
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 419
+      y: 456
+      width: 84
+      height: 51
+    spriteID: 67a64d147c5d94615b6a33f4c6f5ffc9
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 419, y: 456}
+    spritePosition: {x: 150, y: 29}
+  - name: Shroom_Eyes02
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 231
+      y: 654
+      width: 96
+      height: 46
+    spriteID: e554aec25429d433aa7b97f464e67c0c
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 231, y: 654}
+    spritePosition: {x: 143, y: 36}
+  - name: Shroom_Eyes01
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 419
+      y: 387
+      width: 84
+      height: 61
+    spriteID: 54decc45d19314f3eb30204bf0584d48
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 419, y: 387}
+    spritePosition: {x: 150, y: 30}
+  - name: Shroom04_Body
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 740
+      width: 180
+      height: 172
+    spriteID: 50552c6b743d44940b090eb14c566bd7
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 740}
+    spritePosition: {x: 68, y: 0}
+  - name: Shroom03_Body
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 553
+      width: 180
+      height: 179
+    spriteID: 26a2500546b364c3296578647299b182
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 553}
+    spritePosition: {x: 68, y: 0}
+  - name: Shroom01_Body
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 231
+      y: 387
+      width: 180
+      height: 172
+    spriteID: 368bdb9194c1e45cc80b654af0b13e50
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 231, y: 387}
+    spritePosition: {x: 68, y: 0}
+  - name: Shroom03_Cap02
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 231
+      y: 567
+      width: 168
+      height: 79
+    spriteID: 8323df9b6a9bc4fd388d8663f60011e0
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 231, y: 567}
+    spritePosition: {x: 84, y: 110}
+  - name: Shroom02_Cap02
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 323
+      y: 228
+      width: 169
+      height: 103
+    spriteID: 71cad4e5a727e497d87453656496c354
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 323, y: 228}
+    spritePosition: {x: 105, y: 66}
+  - name: Shroom01_Cap02
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 920
+      width: 188
+      height: 90
+    spriteID: 6c59ade4afcb447fa8508c03d6fc5ff3
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 920}
+    spritePosition: {x: 77, y: 62}
+  spriteImportData: []
+  rigSpriteImportData: []
+  sharedRigSpriteImportData: []
+  mosaicSpriteImportData: []
+  sharedRigCharacterData:
+    bones: []
+    parts: []
+    dimension: {x: 0, y: 0}
+    characterGroups: []
+    pivot: {x: 0, y: 0}
+    boneReadOnly: 0
+  characterData:
+    bones: []
+    parts: []
+    dimension: {x: 0, y: 0}
+    characterGroups: []
+    pivot: {x: 0, y: 0}
+    boneReadOnly: 0
+  platformSettings: []
+  mosaicLayers: 1
+  characterMode: 1
+  documentPivot: {x: 0, y: 0}
+  documentAlignment: 7
+  importHiddenLayers: 0
+  layerMappingOption: 2
+  generatePhysicsShape: 0
+  paperDollMode: 0
+  keepDupilcateSpriteName: 1
+  generateTileAssets: 0
+  tilePaletteCellLayout: 0
+  tilePaletteHexagonLayout: 0
+  tilePaletteCellSize: {x: 1, y: 1, z: 0}
+  tilePaletteCellSizing: 0
+  transparencySortMode: 0
+  transparencySortAxis: {x: 0, y: 0, z: 1}
+  tileTemplate: {instanceID: 0}
+  padding: 4
+  spriteSizeExpand: 0
+  skeletonAssetReferenceID: 
+  pipeline: {instanceID: 0}
+  pipelineVersion: 
+  spriteCategoryList:
+    categories: []
+  spritePackingTag: 
+  resliceFromLayer: 0
+  pSDLayerImportSetting: []
+  psdLayers:
+  - name: Shroom_Cap01
+    spriteName: 
+    isGroup: 1
+    parentIndex: -1
+    spriteID: 3e5188ce47d8d4cda941dd9f661ef471
+    layerID: 612
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 1
+  - name: Shroom04_Cap01
+    spriteName: Shroom04_Cap01
+    isGroup: 0
+    parentIndex: 0
+    spriteID: ab42f92cd0cda4801b292d0ed9148ca2
+    layerID: 401
+    mosaicPosition: {x: 4, y: 228}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Shroom03_Cap01
+    spriteName: Shroom03_Cap01
+    isGroup: 0
+    parentIndex: 0
+    spriteID: 600f1efadae8a43c1a12e2c34a5c781b
+    layerID: 437
+    mosaicPosition: {x: 4, y: 387}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Shroom02_Cap01
+    spriteName: Shroom02_Cap01
+    isGroup: 0
+    parentIndex: 0
+    spriteID: 67df30040a0cf4af083dc075510d572b
+    layerID: 542
+    mosaicPosition: {x: 4, y: 4}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Shroom01_Cap01
+    spriteName: Shroom01_Cap01
+    isGroup: 0
+    parentIndex: 0
+    spriteID: efe1a70c17a654b4ca3d70ffb10cd259
+    layerID: 609
+    mosaicPosition: {x: 265, y: 4}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Shroom_Eyes
+    spriteName: 
+    isGroup: 1
+    parentIndex: -1
+    spriteID: 0513a2f0ed75340f09fae595446bd5c4
+    layerID: 610
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 1
+  - name: Shroom_Eyes03
+    spriteName: Shroom_Eyes03
+    isGroup: 0
+    parentIndex: 5
+    spriteID: 67a64d147c5d94615b6a33f4c6f5ffc9
+    layerID: 149
+    mosaicPosition: {x: 419, y: 456}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Shroom_Eyes02
+    spriteName: Shroom_Eyes02
+    isGroup: 0
+    parentIndex: 5
+    spriteID: e554aec25429d433aa7b97f464e67c0c
+    layerID: 142
+    mosaicPosition: {x: 231, y: 654}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Shroom_Eyes01
+    spriteName: Shroom_Eyes01
+    isGroup: 0
+    parentIndex: 5
+    spriteID: 54decc45d19314f3eb30204bf0584d48
+    layerID: 49
+    mosaicPosition: {x: 419, y: 387}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Shroom_Body
+    spriteName: 
+    isGroup: 1
+    parentIndex: -1
+    spriteID: 6398cd2415cd64dc7b749d78c09aeaf2
+    layerID: 614
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 1
+  - name: Shroom04_Body
+    spriteName: Shroom04_Body
+    isGroup: 0
+    parentIndex: 9
+    spriteID: 50552c6b743d44940b090eb14c566bd7
+    layerID: 403
+    mosaicPosition: {x: 4, y: 740}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Shroom03_Body
+    spriteName: Shroom03_Body
+    isGroup: 0
+    parentIndex: 9
+    spriteID: 26a2500546b364c3296578647299b182
+    layerID: 327
+    mosaicPosition: {x: 4, y: 553}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Shroom01_Body
+    spriteName: Shroom01_Body
+    isGroup: 0
+    parentIndex: 9
+    spriteID: 368bdb9194c1e45cc80b654af0b13e50
+    layerID: 590
+    mosaicPosition: {x: 231, y: 387}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Shroom_Cap02
+    spriteName: 
+    isGroup: 1
+    parentIndex: -1
+    spriteID: faecdefcd0e934393855082b77491664
+    layerID: 616
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 1
+  - name: Shroom03_Cap02
+    spriteName: Shroom03_Cap02
+    isGroup: 0
+    parentIndex: 13
+    spriteID: 8323df9b6a9bc4fd388d8663f60011e0
+    layerID: 416
+    mosaicPosition: {x: 231, y: 567}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Shroom02_Cap02
+    spriteName: Shroom02_Cap02
+    isGroup: 0
+    parentIndex: 13
+    spriteID: 71cad4e5a727e497d87453656496c354
+    layerID: 550
+    mosaicPosition: {x: 323, y: 228}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Shroom01_Cap02
+    spriteName: Shroom01_Cap02
+    isGroup: 0
+    parentIndex: 13
+    spriteID: 6c59ade4afcb447fa8508c03d6fc5ff3
+    layerID: 592
+    mosaicPosition: {x: 4, y: 920}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  mosaicPSDLayers: []
+  rigPSDLayers: []
+  sharedRigPSDLayers: []
+  importFileNodeState: 1
+  platformSettingsDirtyTick: 0
+  spriteSizeExpandChanged: 0
+  generateGOHierarchy: 0
+  textureAssetName: 
+  prefabAssetName: 
+  spriteLibAssetName: 
+  skeletonAssetName: 
+  secondarySpriteTextures: []

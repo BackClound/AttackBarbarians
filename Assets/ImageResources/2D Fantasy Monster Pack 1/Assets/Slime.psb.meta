@@ -1,7 +1,526 @@
 fileFormatVersion: 2
 guid: c86bec52946e7fc45adfe6adce1ad225
-DefaultImporter:
+ScriptedImporter:
+  internalIDToNameTable: []
   externalObjects: {}
+  serializedVersion: 2
   userData: 
   assetBundleName: 
   assetBundleVariant: 
+  script: {fileID: 11500000, guid: b2a9591990af98743ba3ff7cf1000886, type: 3}
+  textureImporterSettings:
+    alphaSource: 1
+    mipMapMode: 0
+    enableMipMap: 1
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+    convertToNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+    swizzle: 50462976
+    isReadable: 0
+    streamingMipmaps: 0
+    streamingMipmapsPriority: 0
+    vTOnly: 0
+    ignoreMipmapLimit: 0
+    nPOTScale: 1
+    sRGBTexture: 1
+    spriteMode: 2
+    spriteExtrude: 1
+    spriteMeshType: 1
+    alignment: 0
+    spritePivot: {x: 0.5, y: 0.5}
+    spritePixelsToUnits: 100
+    spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+    spriteGenerateFallbackPhysicsShape: 0
+    generateCubemap: 6
+    cubemapConvolution: 0
+    seamlessCubemap: 0
+    alphaIsTransparency: 1
+    spriteTessellationDetail: -1
+    textureType: 8
+    textureShape: 1
+    singleChannelComponent: 0
+    flipbookRows: 0
+    flipbookColumns: 0
+    ignorePngGamma: 0
+    cookieMode: 0
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 0
+    wrapV: 0
+    wrapW: 0
+    normalMap: 0
+    textureFormat: 0
+    maxTextureSize: 0
+    lightmap: 0
+    compressionQuality: 0
+    linearTexture: 0
+    grayScaleToAlpha: 0
+    rGBM: 0
+    cubemapConvolutionSteps: 0
+    cubemapConvolutionExponent: 0
+    maxTextureSizeSet: 0
+    compressionQualitySet: 0
+    textureFormatSet: 0
+    applyGammaDecoding: 0
+  singleSpriteImportData:
+  - name: 
+    originalName: 
+    pivot: {x: 0, y: 0}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    spriteID: 4baf7a54705d14b568bda3ce579a94cf
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 0, y: 0}
+    spritePosition: {x: 0, y: 0}
+  multiSpriteImportData: []
+  layeredSpriteImportData:
+  - name: Slime_Eyes03
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 286
+      y: 632
+      width: 129
+      height: 65
+    spriteID: 53681b02981bc428784b55a27454c170
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 286, y: 632}
+    spritePosition: {x: 193, y: 56}
+  - name: Slime_Eyes02
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 403
+      y: 717
+      width: 103
+      height: 61
+    spriteID: ee801c3806ce74394af18605104bfddb
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 403, y: 717}
+    spritePosition: {x: 206, y: 53}
+  - name: Slime_Eyes01
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 286
+      y: 816
+      width: 103
+      height: 71
+    spriteID: 2f5344ff34f85423c9c3bfc6d6b178cc
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 286, y: 816}
+    spritePosition: {x: 206, y: 53}
+  - name: Slime04_Crown
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 286
+      y: 498
+      width: 129
+      height: 126
+    spriteID: ca8ddcedd587d4659a6b84eb7d1e2e2d
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 286, y: 498}
+    spritePosition: {x: 60, y: 168}
+  - name: Slime04_Body
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 253
+      width: 274
+      height: 237
+    spriteID: 84960b5994e5645d7aafc63d03a2ea1f
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 253}
+    spritePosition: {x: 69, y: 0}
+  - name: Slime04_Left_Wing
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 423
+      y: 498
+      width: 72
+      height: 87
+    spriteID: 6c6e04f06aab84bcaa552e23fe554dc3
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 423, y: 498}
+    spritePosition: {x: 316, y: 86}
+  - name: Slime04_Right_Wing
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 286
+      y: 717
+      width: 109
+      height: 91
+    spriteID: 0aa4a53da6d8a44ce88b98eab85e3cd9
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 286, y: 717}
+    spritePosition: {x: 1, y: 95}
+  - name: Slime03_Body
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 4
+      width: 274
+      height: 241
+    spriteID: 85ac61498b75b441893e6d40bfce0a78
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 4}
+    spritePosition: {x: 69, y: 0}
+  - name: Slime02_Body
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 498
+      width: 274
+      height: 211
+    spriteID: 19729e614788c40a1b5c9721df222aa1
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 498}
+    spritePosition: {x: 69, y: 0}
+  - name: Slime01_Body
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 717
+      width: 274
+      height: 200
+    spriteID: 4af0ffc7f3e284b98a277a54a7a4fffd
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 717}
+    spritePosition: {x: 69, y: 0}
+  spriteImportData: []
+  rigSpriteImportData: []
+  sharedRigSpriteImportData: []
+  mosaicSpriteImportData: []
+  sharedRigCharacterData:
+    bones: []
+    parts: []
+    dimension: {x: 0, y: 0}
+    characterGroups: []
+    pivot: {x: 0, y: 0}
+    boneReadOnly: 0
+  characterData:
+    bones: []
+    parts: []
+    dimension: {x: 0, y: 0}
+    characterGroups: []
+    pivot: {x: 0, y: 0}
+    boneReadOnly: 0
+  platformSettings: []
+  mosaicLayers: 1
+  characterMode: 1
+  documentPivot: {x: 0, y: 0}
+  documentAlignment: 7
+  importHiddenLayers: 0
+  layerMappingOption: 2
+  generatePhysicsShape: 0
+  paperDollMode: 0
+  keepDupilcateSpriteName: 1
+  generateTileAssets: 0
+  tilePaletteCellLayout: 0
+  tilePaletteHexagonLayout: 0
+  tilePaletteCellSize: {x: 1, y: 1, z: 0}
+  tilePaletteCellSizing: 0
+  transparencySortMode: 0
+  transparencySortAxis: {x: 0, y: 0, z: 1}
+  tileTemplate: {instanceID: 0}
+  padding: 4
+  spriteSizeExpand: 0
+  skeletonAssetReferenceID: 
+  pipeline: {instanceID: 0}
+  pipelineVersion: 
+  spriteCategoryList:
+    categories: []
+  spritePackingTag: 
+  resliceFromLayer: 0
+  pSDLayerImportSetting: []
+  psdLayers:
+  - name: Slime_Eyes
+    spriteName: 
+    isGroup: 1
+    parentIndex: -1
+    spriteID: 8d1a90cadf54441d0af00d6c953bf41a
+    layerID: 176
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 1
+  - name: Slime_Eyes03
+    spriteName: Slime_Eyes03
+    isGroup: 0
+    parentIndex: 0
+    spriteID: 53681b02981bc428784b55a27454c170
+    layerID: 192
+    mosaicPosition: {x: 286, y: 632}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Slime_Eyes02
+    spriteName: Slime_Eyes02
+    isGroup: 0
+    parentIndex: 0
+    spriteID: ee801c3806ce74394af18605104bfddb
+    layerID: 172
+    mosaicPosition: {x: 403, y: 717}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Slime_Eyes01
+    spriteName: Slime_Eyes01
+    isGroup: 0
+    parentIndex: 0
+    spriteID: 2f5344ff34f85423c9c3bfc6d6b178cc
+    layerID: 174
+    mosaicPosition: {x: 286, y: 816}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Slime04
+    spriteName: 
+    isGroup: 1
+    parentIndex: -1
+    spriteID: 9c615fcc2e7db43028d45cb25b89cfa4
+    layerID: 107
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 1
+  - name: Slime04_Crown
+    spriteName: Slime04_Crown
+    isGroup: 0
+    parentIndex: 4
+    spriteID: ca8ddcedd587d4659a6b84eb7d1e2e2d
+    layerID: 116
+    mosaicPosition: {x: 286, y: 498}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Slime04_Body
+    spriteName: Slime04_Body
+    isGroup: 0
+    parentIndex: 4
+    spriteID: 84960b5994e5645d7aafc63d03a2ea1f
+    layerID: 178
+    mosaicPosition: {x: 4, y: 253}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Slime04_Left_Wing
+    spriteName: Slime04_Left_Wing
+    isGroup: 0
+    parentIndex: 4
+    spriteID: 6c6e04f06aab84bcaa552e23fe554dc3
+    layerID: 136
+    mosaicPosition: {x: 423, y: 498}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Slime04_Right_Wing
+    spriteName: Slime04_Right_Wing
+    isGroup: 0
+    parentIndex: 4
+    spriteID: 0aa4a53da6d8a44ce88b98eab85e3cd9
+    layerID: 191
+    mosaicPosition: {x: 286, y: 717}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Slime03
+    spriteName: 
+    isGroup: 1
+    parentIndex: -1
+    spriteID: 7f704595af31846229c9329bd0f15063
+    layerID: 71
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 1
+  - name: Slime03_Body
+    spriteName: Slime03_Body
+    isGroup: 0
+    parentIndex: 9
+    spriteID: 85ac61498b75b441893e6d40bfce0a78
+    layerID: 164
+    mosaicPosition: {x: 4, y: 4}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Slime02
+    spriteName: 
+    isGroup: 1
+    parentIndex: -1
+    spriteID: 34ddca51e12d04a2bb26a022e9f9505c
+    layerID: 27
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 1
+  - name: Slime02_Body
+    spriteName: Slime02_Body
+    isGroup: 0
+    parentIndex: 11
+    spriteID: 19729e614788c40a1b5c9721df222aa1
+    layerID: 160
+    mosaicPosition: {x: 4, y: 498}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Slime01
+    spriteName: 
+    isGroup: 1
+    parentIndex: -1
+    spriteID: 51a2c0183a19c4469a8c583ad6c7c2ad
+    layerID: 24
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 1
+  - name: Slime01_Body
+    spriteName: Slime01_Body
+    isGroup: 0
+    parentIndex: 13
+    spriteID: 4af0ffc7f3e284b98a277a54a7a4fffd
+    layerID: 155
+    mosaicPosition: {x: 4, y: 717}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  mosaicPSDLayers: []
+  rigPSDLayers: []
+  sharedRigPSDLayers: []
+  importFileNodeState: 1
+  platformSettingsDirtyTick: 0
+  spriteSizeExpandChanged: 0
+  generateGOHierarchy: 0
+  textureAssetName: 
+  prefabAssetName: 
+  spriteLibAssetName: 
+  skeletonAssetName: 
+  secondarySpriteTextures: []

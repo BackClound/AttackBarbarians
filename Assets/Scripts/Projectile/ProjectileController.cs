@@ -147,7 +147,7 @@ public class ProjectileController : MonoBehaviour, IPoolable
         ResetFlightState();
         if (rb != null)
         {
-            rb.velocity = Vector2.zero;
+            rb.linearVelocity = Vector2.zero;
         }
     }
 
@@ -168,7 +168,7 @@ public class ProjectileController : MonoBehaviour, IPoolable
 
         if (rb != null)
         {
-            rb.velocity = Vector2.zero;
+            rb.linearVelocity = Vector2.zero;
         }
 
         CancelInvoke();
@@ -206,7 +206,7 @@ public class ProjectileController : MonoBehaviour, IPoolable
 
         if (rb != null)
         {
-            rb.velocity = Vector2.zero;
+            rb.linearVelocity = Vector2.zero;
         }
     }
 
@@ -314,7 +314,7 @@ public class ProjectileController : MonoBehaviour, IPoolable
             return;
         }
 
-        rb.velocity = moveDirection * activeData.MoveSpeed;
+        rb.linearVelocity = moveDirection * activeData.MoveSpeed;
     }
 
     /// <summary>非触发模式下圆形 NonAlloc 扫描命中。</summary>
