@@ -17,21 +17,6 @@ public static class GameDebug
     /// <param name="enabled">为 true 时允许 Log/LogWarning。</param>
     public static void SetRuntimeLogsEnabled(bool enabled) => runtimeLogsEnabled = enabled;
 
-    /// <summary>从 <see cref="ConfigManager"/> 或 <see cref="PerformanceManager"/> 同步日志开关。</summary>
-    public static void SyncFromConfig()
-    {
-        if (ServiceLocator.TryGet(out ConfigManager configManager) && configManager.GameConfig != null)
-        {
-            runtimeLogsEnabled = configManager.GameConfig.EnableRuntimeLogs;
-            return;
-        }
-
-        if (ServiceLocator.TryGet(out PerformanceManager performance) && performance.IsInitialized)
-        {
-            runtimeLogsEnabled = performance.RuntimeLogsEnabled;
-        }
-    }
-
     /// <summary>受门控的 Debug.Log，关闭时不产生字符串分配。</summary>
     /// <param name="message">日志内容。</param>
     /// <param name="context">可选 Unity 上下文对象。</param>

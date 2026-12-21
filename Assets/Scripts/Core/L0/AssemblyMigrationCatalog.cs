@@ -64,7 +64,7 @@ public static class AssemblyMigrationCatalog
         new FolderBinding("Assets/Scripts/Core/Singleton", "AB.Core", AssemblyMigrationPhase.CoreSingleton),
         new FolderBinding("Assets/Scripts/Contracts", "AB.Core", AssemblyMigrationPhase.CoreFoundation),
         new FolderBinding("Assets/Scripts/Core/L0", "AB.Core", AssemblyMigrationPhase.CoreFoundation),
-        new FolderBinding("Assets/Scripts/Events", "AB.Core", AssemblyMigrationPhase.CoreFoundation),
+        new FolderBinding("Assets/Scripts/Events", "AB.Config", AssemblyMigrationPhase.Config),
         new FolderBinding("Assets/Scripts/Pool", "AB.Core", AssemblyMigrationPhase.CoreFoundation),
         new FolderBinding("Assets/Scripts/Utils/DeviceInfo", "AB.Core", AssemblyMigrationPhase.CoreFoundation),
 
@@ -99,6 +99,10 @@ public static class AssemblyMigrationCatalog
         new FolderBinding("Assets/Scripts/Economy", "AB.MetaGame", AssemblyMigrationPhase.Meta),
         new FolderBinding("Assets/Scripts/Achievement", "AB.MetaGame", AssemblyMigrationPhase.Meta),
         new FolderBinding("Assets/Scripts/DailyReward", "AB.MetaGame", AssemblyMigrationPhase.Meta),
+        // 2026-12-21 补：这三处原先没有任何绑定，会永远留在 Assembly-CSharp 里被上层引用不到。
+        new FolderBinding("Assets/Scripts/Ads", "AB.MetaGame", AssemblyMigrationPhase.Meta),
+        new FolderBinding("Assets/Scripts/Meta", "AB.MetaGame", AssemblyMigrationPhase.Meta),
+        new FolderBinding("Assets/Scripts/UpgradeCard", "AB.MetaGame", AssemblyMigrationPhase.Meta),
 
         new FolderBinding("Assets/Scripts/UI", "AB.Presentation", AssemblyMigrationPhase.Presentation),
         new FolderBinding("Assets/Scripts/Audio", "AB.Presentation", AssemblyMigrationPhase.Presentation),
@@ -106,52 +110,30 @@ public static class AssemblyMigrationCatalog
         new FolderBinding("Assets/Scripts/ObjectVFX", "AB.Presentation", AssemblyMigrationPhase.Presentation),
 
         new FolderBinding("Assets/Scripts/Core/App", "AB.App", AssemblyMigrationPhase.App),
+        // Core 根目录剩下的都是 bootstrap / playtest 胶水（L0 与 Singleton 由上面更深的绑定接管）。
+        new FolderBinding("Assets/Scripts/Core", "AB.App", AssemblyMigrationPhase.App),
         new FolderBinding("Assets/Scripts/Managers", "AB.App", AssemblyMigrationPhase.App),
         new FolderBinding("Assets/Scripts/Utils", "AB.App", AssemblyMigrationPhase.App),
 
         new FolderBinding("Assets/Editor/Config", "AB.Editor", AssemblyMigrationPhase.Editor),
+        // Editor/AssemblyMigration 与 Assets/Editor 根目录脚本刻意不绑定：迁移工具必须留在
+        // Assembly-CSharp-Editor 里，否则它自己会成为被迁移程序集的依赖。
+        new FolderBinding("Assets/Editor/Playtest", "AB.Editor", AssemblyMigrationPhase.Editor),
+        new FolderBinding("Assets/Editor/Save", "AB.Editor", AssemblyMigrationPhase.Editor),
+        new FolderBinding("Assets/Editor/Vfx", "AB.Editor", AssemblyMigrationPhase.Editor),
     };
 
-    /// <summary>阶段激活前由 Editor 搬移的资源（保持 GUID）。</summary>
-    public static IReadOnlyList<AssetMove> AssetMoves { get; } = new[]
-    {
-        new AssetMove(
-            "Assets/Scripts/Damage/ElementType.cs",
-            "Assets/Scripts/Contracts/ElementType.cs",
-            AssemblyMigrationPhase.CoreFoundation),
-        new AssetMove(
-            "Assets/Scripts/Projectile/ProjectileMotionType.cs",
-            "Assets/Scripts/Contracts/ProjectileMotionType.cs",
-            AssemblyMigrationPhase.CoreFoundation),
-        new AssetMove("Assets/Scripts/Core/EventBus.cs", "Assets/Scripts/Core/L0/EventBus.cs", AssemblyMigrationPhase.CoreFoundation),
-        new AssetMove("Assets/Scripts/Core/ServiceLocator.cs", "Assets/Scripts/Core/L0/ServiceLocator.cs", AssemblyMigrationPhase.CoreFoundation),
-        new AssetMove("Assets/Scripts/Core/IGameSystem.cs", "Assets/Scripts/Core/L0/IGameSystem.cs", AssemblyMigrationPhase.CoreFoundation),
-        new AssetMove("Assets/Scripts/Core/GameState.cs", "Assets/Scripts/Core/L0/GameState.cs", AssemblyMigrationPhase.CoreFoundation),
-        new AssetMove("Assets/Scripts/Core/GameStateChange.cs", "Assets/Scripts/Core/L0/GameStateChange.cs", AssemblyMigrationPhase.CoreFoundation),
-        new AssetMove("Assets/Scripts/Core/GameStateMachine.cs", "Assets/Scripts/Core/L0/GameStateMachine.cs", AssemblyMigrationPhase.CoreFoundation),
-        new AssetMove("Assets/Scripts/Core/GameConstants.cs", "Assets/Scripts/Core/L0/GameConstants.cs", AssemblyMigrationPhase.CoreFoundation),
-        new AssetMove("Assets/Scripts/Core/GameDebug.cs", "Assets/Scripts/Core/L0/GameDebug.cs", AssemblyMigrationPhase.CoreFoundation),
-        new AssetMove(
-            "Assets/Scripts/Core/AssemblyMigrationPhase.cs",
-            "Assets/Scripts/Core/L0/AssemblyMigrationPhase.cs",
-            AssemblyMigrationPhase.CoreFoundation),
-        new AssetMove(
-            "Assets/Scripts/Core/AssemblyMigrationCatalog.cs",
-            "Assets/Scripts/Core/L0/AssemblyMigrationCatalog.cs",
-            AssemblyMigrationPhase.CoreFoundation),
-        new AssetMove(
-            "Assets/Scripts/Utils/DeviceInfoUtils.cs",
-            "Assets/Scripts/Utils/DeviceInfo/DeviceInfoUtils.cs",
-            AssemblyMigrationPhase.CoreFoundation),
-        new AssetMove(
-            "Assets/Scripts/Core/GameBootstrapper.cs",
-            "Assets/Scripts/Core/App/GameBootstrapper.cs",
-            AssemblyMigrationPhase.App),
-        new AssetMove(
-            "Assets/Scripts/Save/SaveConstants.cs",
-            "Assets/Scripts/Config/SaveConstants.cs",
-            AssemblyMigrationPhase.Config),
-    };
+    /// <summary>
+    /// 阶段激活前由 Editor 搬移的资源（保持 GUID）。
+    /// </summary>
+    /// <remarks>
+    /// 2026-12-21：原表中的 15 项搬移已全部直接落进仓库（连同 <c>.cs.meta</c> 一起 <c>git mv</c>，GUID 未变），
+    /// 另外 104 个纯词汇文件（枚举 / 结构体 / <c>*EventArgs</c> / 配置 SO）也已下沉到
+    /// <c>Contracts/</c>、<c>Events/</c>、<c>Config/Data/</c>。因此这里清空：
+    /// Editor 工具现在只负责生成 / 撤销 <c>.asmref</c>，不再搬资源。
+    /// 剩余的分层违规见 <c>docs/version_02/asmdef_migration.md</c> 的"实测状态"一节，那些需要改代码而不是搬文件。
+    /// </remarks>
+    public static IReadOnlyList<AssetMove> AssetMoves { get; } = new AssetMove[0];
 
     /// <summary>获取指定程序集的 <c>.asmdef</c> 文件路径。</summary>
     /// <param name="assemblyName">程序集名称。</param>

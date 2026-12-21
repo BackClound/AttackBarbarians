@@ -259,17 +259,3 @@ public class BuffUnlockService : MonoBehaviour, IGameSystem
     }
 }
 
-/// <summary>Buff 解锁变更事件参数。</summary>
-public sealed class BuffUnlockChangedEventArgs
-{
-    public BuffUnlockChangedEventArgs(SkillType skillType, SkillBuffKind kind, int tier)
-    {
-        SkillType = skillType;
-        Kind = kind;
-        Tier = tier;
-    }
-
-    public SkillType SkillType { get; }
-    public SkillBuffKind Kind { get; }
-    public int Tier { get; }
-}

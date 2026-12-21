@@ -79,7 +79,8 @@ public class ConfigManager : MonoBehaviour, IGameSystem
         LastValidation = ConfigValidator.ValidateDatabase(Database);
         LogValidationResult();
 
-        GameDebug.SyncFromConfig();
+        // 由本类把开关推给 GameDebug：GameDebug 位于 AB.Core，不能反向解析 ConfigManager / PerformanceManager。
+        GameDebug.SetRuntimeLogsEnabled(GameConfig != null && GameConfig.EnableRuntimeLogs);
         IsInitialized = true;
     }
 
