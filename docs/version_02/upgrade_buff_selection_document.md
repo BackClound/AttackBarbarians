@@ -364,8 +364,8 @@ activeBuffs         ← 局内临时 Buff + permanentUpgrades 中的 StatBuff
 
 - 主池：`Assets/Resources/Config/Upgrade/RewardPool_Default.asset`（119 entries）
 - 多 tier 卡：`UpgradeOption_{Kind}_T{n}.asset`
-- 一键重建：`Attack Barbarians → Config → Create Default Upgrade Assets`
-- 离线生成：`tools/generate_upgrade_tier_assets.py`
+- 一键重建：`Attack Barbarians → Config → Create Default Upgrade Assets`（唯一权威入口）
+- ~~离线生成：`tools/generate_upgrade_tier_assets.py`~~ **已删除**。该脚本与上述菜单生成同一批资产，但会把团结引擎的 YAML 命名空间 `%TAG !u! tag:yousandi.cn,2023:` 硬编码写进 `.asset`，且缺 `.meta` 时随机生成 guid。本工程只跑 Unity 6，不得再引入此类平行生成链。
 
 ---
 
