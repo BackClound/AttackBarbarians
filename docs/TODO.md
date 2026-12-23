@@ -1,7 +1,68 @@
 # 升级卡系统 — 待办事项
 
-> 最后更新：2026-06-07  
+> 最后更新：2026-12-23（对照代码逐条复核；上一版状态基于 2026-06-07，其间经历了引擎回退 + asmdef 拆分）
 > 范围：升级卡数据、奖励发放、各场景领取页面
+
+---
+
+## 复核结论摘要
+
+系统当前的真实形态是「**只进不出的抽卡器**」：抽取、发放、爆率预览、展示全都通了，但没有任何消费端——卡用不掉、卡上的效果载荷没人读、配套的存档字段连写入方都不存在。
+
+23 项待办：**6 项其实早已完成**（只是没勾）、**4 项做了一半**、**13 项确实没动**。另有 5 个 TODO 之外的缺陷，其中一个会炸经济（见「已知缺陷」第 1 条）。
+
+结构性事实，写文档时注意：
+
+- 数据类不在 `Assets/Scripts/UpgradeCard/` 下，而在 [Assets/Scripts/Config/Data/](Assets/Scripts/Config/Data/)（`UpgradeCardSO.cs`、`UpgradeCardRewardPoolSO.cs`）；`Assets/Scripts/UpgradeCard/Data/` 是个空目录。
+- 索引方式是 `ConfigDatabaseSO` 上的两个序列化 List（静态列表，**不是扫目录**），21 个资产 guid 与 `ConfigDatabase.asset` 双向一致，无 missing。
+- 奖池引用有效性 OK：13 张卡全部被至少一个奖池引用，0 孤儿 / 0 零权重。
+
+---
+
+## 修复顺序（本轮子任务）
+
+按依赖与风险排序，一条一条做，每条独立可提交。
+
+### Fix-1 · 场景接线：把两个已写好的面板接进 MainScene
+
+- **现状**：[MetaRewardPagePanel.cs](Assets/Scripts/UI/Panels/MetaRewardPagePanel.cs) 与 [UpgradeCardRewardPopupPanel.cs](Assets/Scripts/UI/Panels/UpgradeCardRewardPopupPanel.cs) 类是完整的，但 `Assets/Editor/` 全域 grep 这两个类名 0 命中，两个场景 / 70 个 prefab 里也没有对应组件节点；`MainScene.unity:49239-49240` 的 `metaRewardPage` / `upgradeCardPopup` 均为 `{fileID: 0}`。运行时调用点全走 `?.`，所以**静默空转、不报错、也不生效**。
+- **改动点**：在 [MainSceneBuilder.cs](Assets/Editor/MainSceneBuilder.cs) 里补两个节点的生成，并在写回 `MainSceneBattlePageView` 序列化字段的那段 `SerializedObject` 里补上这两个字段（现在 13 个字段只写了 11 个，恰好跳过这两个）。
+- **验收**：`MainScene.unity` 里两行不再是 `{fileID: 0}`；重跑 builder 幂等；在线/离线/通关/签到/结算五种来源发卡后能弹升级卡弹窗；幸运抽奖按钮点下去能真的领到卡（`TryClaimLottery` 目前唯一调用点在未入场景的 `MetaRewardPagePanel` 里）。
+- **备注**：`UpgradeCardRewardPopupPanel` 是 `OnEnable` 订阅 `UpgradeCard.Granted` 的，组件一进场景即自动生效；`upgradeCardPopup` 字段本身在代码库里其实无人使用（纯死字段，可考虑直接删）。
+
+### Fix-2 · 用卡出口 + `attributeBaseLevels` 读取端
+
+- **现状**：`UpgradeCardManager` 只有 `TryAddCard`（`count <= 0` 直接 return false），只能加不能减；全项目没有任何 `TryConsume/Use/Spend/Apply` 路径。`UpgradeCardSO` 上的 `levelsPerCard / skillConfigId / targetStat` 在资产里填好了但零读者。`SaveData.attributeBaseLevels` 的两个访问器零调用者，`PlayerRuntimeStats.CollectAllModifiers` 的四源合并（extra / talent / equipment / buff）里根本没有它——**四维局外加成实际来自 `talentLevels + equipment + permanentUpgrades`**。
+- **改动点**：
+  1. 加 `UpgradeCardManager.TryConsumeCard`（照 [BuffUnlockService.cs:198](Assets/Scripts/Meta/BuffUnlock/BuffUnlockService.cs#L198) 的模式抄），按 `UpgradeCardSO.Category` 分派：技能卡 → 技能等级 +`levelsPerCard`；属性卡 → `SaveData.SetAttributeBaseLevel`。
+  2. `GameConstants` 补 `UpgradeCard.Used` 事件（现在只有 `UpgradeCard.Granted`）。
+  3. `PlayerRuntimeStats.CollectAllModifiers` 增加 `attributeBaseLevels` 读取端——**不加这条，属性卡用掉也不加战力**。
+- **验收**：用一张属性卡后 `RebuildSnapshot()` 的对应维度含加成；用一张技能卡后目标技能等级 +1；库存 -1；存档重载后数值一致。
+
+### Fix-3 · 拆开 `rewardAmount` 的双语义（防炸，改动很小可以提前做）
+
+- **现状**：[ShopManager.cs:585-587](Assets/Scripts/Shop/ShopManager.cs#L585-L587) 对宝箱类商品是 `GrantUpgradeCardReward(item.RewardConfigId, Mathf.Max(1, item.RewardAmount))`，即**把 `rewardAmount` 当抽卡次数消费**；而 [ShopConfigBootstrapMenu.cs:56-86](Assets/Editor/Config/ShopConfigBootstrapMenu.cs#L56-L86) 给同样这 4 个宝箱硬写的是金币/钻石数额 800 / 8000 / 10 / 100，并在 `:207` 无条件落盘。当前资产值恰好是 1/10/1/10（升级卡菜单跑得晚），**一旦有人跑一次 `Shop → Create Default Shop Assets`，普通箱单抽立刻发 800 张卡**。
+- **改动点**：`ShopItemSO` 新增 `drawCount` 字段；`GrantReward` 的两个宝箱分支改读 `drawCount`；两个 bootstrap 各自只写自己负责的字段。
+- **验收**：先跑 Shop bootstrap 再跑 Upgrade Card bootstrap，普通箱单抽仍发 1 张、十连仍 10 张；金币/钻石发放数值不受影响。
+- **同时纠正**：原任务 3「执行 `Shop → Create Default Shop Assets` 后再次执行升级卡菜单」这条**别再照做**——`ShopConfigBootstrapMenu` 里 grep `rewardConfigId` 0 命中，重跑它不会补上奖池引用，只会把 `rewardAmount` 打回金币数额。
+
+### Fix-4 · 13 张升级卡正式图标
+
+- **现状**：13 张卡 + 8 个奖池的 `icon` 字段全是 `{fileID: 0}`，UI 上目前是占位色块。
+- **改动点**：按 [ui_icon_export_manifest.md](docs/version_02/ui_icon_export_manifest.md) 出图并配到 `icon` 字段；顺带补 8 个奖池的 `icon`。
+- **验收**：商城预览 / 发放弹窗 / 结算里没有占位色块。
+
+### Fix-5 · 结算与签到 UI 补全（含 2 个既有未绑字段 bug）
+
+- **战斗结算**：`GameOverPanelUI` 字段只有时长/波次/击杀/金币/钻石，无卡列表；且上游 `RunRewardSettledEventArgs` 压根不带升级卡发放结果，得先扩 args 再扩 UI（发放本身已在 `RunRewardSettlementService` 通了）。
+- **七日签到**：`DailyRewardPanelUI` 既不是动态格子也不是 Inspector 数组，只有单行文案；数据侧 `upgradeCardPoolConfigId` 7/7 已配好（第 7 天 `drawCount = 2`），面板把卡包部分整块漏了。
+- **顺带修两个既有 bug**：`GameOverPanelUI` 除 `headerText` 外 7 个字段在 `BattleScene.unity` 里全是 `{fileID: 0}`（`BattleSceneUiBuilder` 的通用工厂只写标题）；`UIManager.dailyRewardPanel` 同样未绑，导致签到入口 `ShowPanel("ui.sign_in")` 打不开。
+
+### Fix-6 · 背包 UI + 计时 + 校验（收尾杂项）
+
+- 升级卡背包：库存查看 + 技能卡/属性卡筛选。数据源 `upgradeCardInventory` 已就绪，但 `GetCardCount` / `GetAllUpgradeCards` 在 UI 层零消费者。注意 `TechBuffUnlockCardBagPanel` 类型硬绑 `BuffUnlockInventorySlot`，**不能**当升级卡背包复用；可复用的只有 `UpgradeCardDisplayView`。
+- 在线奖励计时：`MetaRewardService.Tick` 每帧累加在线秒数但**不广播任何事件**，UI 只在别的事件（资源/商店/签到）顺带刷新，所以主城倒计时会停在原地。补一个 Coroutine 或在服务里按秒广播。
+- `ConfigValidator`：两个 SO 的 `CollectValidationErrors` override **已经写好了**，但 `ValidateDatabase` 的类别清单里没有升级卡，导致 override 是永不被调用的死代码。把它们接进 `ValidateEntries` 即完成本条；再补「卡是否被任何奖池引用」的反向孤儿检查与 `weight == 0` 检查（目前 `Mathf.Max(1, weight)` 静默钳制，不报错）。
 
 ---
 
@@ -9,82 +70,110 @@
 
 ### 已完成
 - [x] 定义 `UpgradeCardCategory`（技能 / 属性 / 通用技能 / 通用属性）
-- [x] 定义 `UpgradeCardSO`、`UpgradeCardRewardPoolSO` 数据模型
+- [x] 定义 `UpgradeCardSO`、`UpgradeCardRewardPoolSO` 数据模型（在 `Assets/Scripts/Config/Data/`）
 - [x] 实现 `UpgradeCardManager`（库存、权重抽取、通用卡解析）
 - [x] 实现 `UpgradeCardConstants`（13 张卡 + 8 个奖池 configId）
-- [x] 扩展 `SaveData`：`upgradeCardInventory`、`attributeBaseLevels`
-- [x] 扩展 `ConfigDatabaseSO` / `ConfigManager` 索引升级卡与奖池
+- [x] 扩展 `SaveData`：`upgradeCardInventory`、`attributeBaseLevels`（后者仍是死字段，见 Fix-2）
+- [x] 扩展 `ConfigDatabaseSO` / `ConfigManager` 索引升级卡与奖池（静态序列化 List，资产 guid 双向一致）
 - [x] 提供 Editor 菜单：`Attack Barbarians → Upgrade Card → Create All Upgrade Cards & Reward Pools`
+- [x] **生成 `Assets/Resources/Config/UpgradeCard/` 资产** — 13 张卡 + `Pools/` 下 8 个奖池全部落盘，`m_Script` 指向的 SO 脚本 guid 全部可解析（原标 `[ ]`，实际已完成）
 
 ### 待完成
-- [ ] 在 Unity 中执行上述 Editor 菜单，生成 `Assets/Resources/Config/UpgradeCard/` 资产
-- [ ] 为 13 张升级卡配置图标（`icon` 字段，参考 `docs/version_02/ui_icon_export_manifest.md`）
-- [ ] 实现升级卡**使用/消耗**逻辑：将卡片应用到技能等级或四维属性等级
-- [ ] 实现 `attributeBaseLevels` 对局外战斗属性的实际加成（接入 `PlayerRuntimeStats` / 天赋管线）
-- [ ] 升级卡背包 UI：查看库存、筛选技能卡/属性卡
-- [ ] 为升级卡补充稀有度权重乘数（当前奖池仅用固定 weight）
-- [ ] `ConfigValidator` 增加升级卡与奖池交叉校验
+- [ ] 为 13 张升级卡配置图标（`icon` 字段全部 `{fileID: 0}`）→ Fix-4
+- [ ] 实现升级卡**使用/消耗**逻辑 → Fix-2
+- [ ] `attributeBaseLevels` 对战力的实际加成（接入 `PlayerRuntimeStats` 属性管线）→ Fix-2
+- [ ] 升级卡背包 UI：查看库存、筛选技能卡/属性卡 → Fix-6
+- [ ] 稀有度权重乘数（确认未实现：抽取只用 `entry.Weight`；池条目类只有 `card` + `weight`，`rarity` 只进 UI 星级与边框）→ Fix-6
+- [ ] `ConfigValidator` 升级卡与奖池交叉校验（校验代码已存在于两个 SO 的 override，但从未被调用）→ Fix-6
 
 ---
 
 ## 任务 2：各领取场景页面与随机奖励
 
 ### 已完成
-- [x] `MetaRewardService`：在线时长、离线巡逻、抽奖、通关奖励
-- [x] 商城宝箱：`ShopManager` 读取 `rewardConfigId` 奖池随机发卡
+- [x] `MetaRewardService`：在线时长、离线巡逻、抽奖、通关奖励（四路发卡 + 红点查询接口都通）
+- [x] 商城宝箱：`ShopManager` 读取 `rewardConfigId` 奖池随机发卡（注意 `rewardAmount` 语义冲突，见 Fix-3）
 - [x] 七日签到：`DailyRewardEntrySO` 支持 `upgradeCardPoolConfigId`
 - [x] 战斗结算：`RunRewardSettlementSO` 支持 `upgradeCardDrawCount`
-- [x] `MainSceneRewardPanel` 接入真实计时与红点
-- [x] `MetaRewardPagePanel`：在线 / 离线 / 抽奖 / 通关奖励页
-- [x] `UpgradeCardRewardPopupPanel`：升级卡发放弹窗
-- [x] `MainSceneBattlePageView` 绑定 Meta 奖励领取流程
-- [x] `GameBootstrapper` 注册 `UpgradeCardManager`、`MetaRewardService`
+- [x] `MainSceneRewardPanel` 接入真实计时与红点（只读不领，领取在 `MainSceneBattlePageView`；倒计时刷新问题见 Fix-6）
+- [x] `MetaRewardPagePanel`：在线 / 离线 / 抽奖 / 通关奖励页 —— **类可用但未进场景，抽奖实际点不动**（Fix-1）
+- [x] `UpgradeCardRewardPopupPanel`：升级卡发放弹窗 —— **类可用但未进场景，除商城箱外五种来源发卡无弹窗**（Fix-1）
+- [x] `MainSceneBattlePageView` 绑定 Meta 奖励领取流程（3/4：Online/Offline/Stage 已绑，LuckyDraw 落到 `_ => false`，Fix-1）
+- [x] `GameBootstrapper` 注册 `UpgradeCardManager`、`MetaRewardService`（`ResolveOrCreate` + `RegisterSystem`，`Tick` 名单 = 注册名单）
+- [x] 商城页单抽/十连抽取后弹出 `ShopCrateRewardPopupPanel`
+- [x] 商城补给箱「奖励预览」按箱型展示奖池与爆率（区分 common/premium，不区分单抽/十连；正确性依赖 builder 一次性写入的 `previewPoolConfigId`）
+- [x] `UpgradeCardDisplayView` 卡片组件
+- [x] 离线收益与免费钻石逻辑拆分 — `TryClaimFreeDiamond` 现仅被 `ShopPanelUI` 的免费钻石按钮调用，离线走 `MetaRewardService.TryClaimOfflineReward`，误绑已不存在（原标 `[ ]`，实际已完成）
 
 ### 待完成
-- [ ] 在 `MainSceneBuilder` 中生成并绑定 `MetaRewardPagePanel`、`UpgradeCardRewardPopupPanel` 节点
-- [ ] 在 `MainScene.unity` Inspector 中绑定 `metaRewardPage`、`upgradeCardPopup` 引用
-- [x] 商城页 `ShopSceneView` / `ShopCrateWidget` 单抽/十连抽取后弹出 `ShopCrateRewardPopupPanel`（3 列九宫格 + 可滚动瀑布流）
-- [x] 商城补给箱「奖励预览」按当前箱型展示对应奖池卡牌与爆率（普通箱 / 高级箱池子不同）
-- [x] `UpgradeCardDisplayView` 卡片组件（英文标题 / 图标 / 中文名 / 描述 / 稀有度星）
-- [ ] 为 13 张升级卡配置正式图标资源（替换占位色块）
-- [ ] 战斗结算 `GameOverPanelUI` 展示本局获得的升级卡列表
-- [ ] 七日签到 `DailyRewardPanelUI` 增加 7 日格子布局，并显示每日升级卡奖励预览
-- [ ] 在线奖励计时改为独立 Coroutine 实时刷新（`MainSceneRewardPanel` 目前依赖 `RefreshAll`）
-- [ ] 离线收益与免费钻石逻辑拆分（此前离线卡片误绑 `ShopManager.TryClaimFreeDiamond`）
-- [ ] 抽奖系统扩展：多抽、保底计数、`SaveData.gachaPityCounter`
-- [ ] 广告免费宝箱（`shop.ad_crate_*`）经 `AdRewardService` 发放时同步触发升级卡弹窗
-- [ ] 重新执行 `Shop Config Bootstrap` 与 `Achievement & Daily Reward Bootstrap` 以写入宝箱/签到奖池引用
+- [ ] 在 `MainSceneBuilder` 中生成并绑定 `MetaRewardPagePanel`、`UpgradeCardRewardPopupPanel` 节点 → Fix-1
+- [ ] 在 `MainScene.unity` Inspector 中绑定 `metaRewardPage`、`upgradeCardPopup`（`:49239-49240` 均为 `{fileID: 0}`）→ Fix-1
+- [ ] 为 13 张升级卡配置正式图标 → Fix-4
+- [ ] 战斗结算 `GameOverPanelUI` 展示本局获得的升级卡列表 → Fix-5
+- [ ] 七日签到 `DailyRewardPanelUI` 增加 7 日格子布局与卡奖励预览 → Fix-5
+- [ ] 在线奖励计时改为独立 Coroutine 实时刷新 → Fix-6
+- [ ] 抽奖系统扩展：多抽、保底、`SaveData.gachaPityCounter`（全项目 C# 0 命中，只在文档里出现过）→ 依赖经济数值方案，暂不进本轮
+- [ ] 广告免费宝箱发卡时同步触发升级卡弹窗 —— 半完成：发卡 + 弹 `ShopCrateRewardPopupPanel` 已通，但 drawCount 在 `ShopManager` 里硬编码 1，且 `ShopItem_shop_ad_crate_*.asset` 资产并不存在（靠 configId 字符串硬编码选池绕过）→ Fix-1 后顺手补
+- [x] ~~重新执行 `Shop Config Bootstrap` 与 `Achievement & Daily Reward Bootstrap` 以写入宝箱/签到奖池引用~~ —— 值已落盘（4/4 宝箱 `rewardConfigId`、7/7 签到 `upgradeCardPoolConfigId` 且第 7 天 = 2），且**这条指的菜单是错的**：`ShopConfigBootstrapMenu` 不写 `rewardConfigId`，重跑它反而会打回 `rewardAmount`。见 Fix-3。
 
 ---
 
 ## 任务 3：配置与联调
 
 ### 待完成
-- [ ] 确认 `GameSystems` 物体已挂载 `UpgradeCardManager`、`MetaRewardService`
-- [ ] 执行 `Upgrade Card → Create All Upgrade Cards & Reward Pools`
-- [ ] 执行 `Meta → Create Default Achievement & Daily Reward Assets`（若目录不存在）
-- [ ] 执行 `Shop → Create Default Shop Assets` 后再次执行升级卡菜单（更新宝箱 `rewardConfigId`）
-- [ ] 验证各来源发卡：
-  - 商城普通/高级宝箱单抽与十连
-  - 主场景在线 / 离线 / 通关奖励卡片
-  - 幸运抽奖按钮
-  - 七日签到（第 7 日应额外抽 2 张）
-  - 战斗结束结算
-- [ ] 旧存档迁移：确认 v2 → v3 后 `upgradeCardInventory` 字段正常初始化
+- [x] ~~确认 `GameSystems` 物体已挂载 `UpgradeCardManager`、`MetaRewardService`~~ → 功能上不阻塞：`GameBootstrapper` 的 `ResolveOrCreate` 在 prefab 没挂时会运行时 `AddComponent` 兜底，序列化字段回落 C# 默认值，而奖池 ID 默认值本就等于常量
+- [x] ~~执行 `Upgrade Card → Create All Upgrade Cards & Reward Pools`~~ → 资产已全部存在
+- [x] ~~执行 `Meta → Create Default Achievement & Daily Reward Assets`~~ → 7 条签到均已写入奖池
+- [ ] 执行 `Shop → Create Default Shop Assets` 后再次执行升级卡菜单 —— **不要照做**，见 Fix-3（会写成单抽发 800 张卡）
+- [ ] 验证各来源发卡（7 条通路目前只通 4 条）：
+  - [x] 商城普通/高级宝箱单抽与十连 —— 通，注意十连没有独立代码，等价于 `RewardAmount = 10`
+  - [x] 主场景在线 / 离线 / 通关奖励卡片 —— 发卡通，**无弹窗**
+  - [ ] 幸运抽奖按钮 —— 点了只亮红点，领不到（唯一调用点未入场景）→ Fix-1
+  - [ ] 七日签到（第 7 日应额外抽 2 张）—— 发放逻辑已配好，但面板未进场景，打不开 → Fix-5
+  - [ ] 战斗结束结算 —— 发卡通，无数据无展示 → Fix-5
+- [x] ~~旧存档迁移：确认 v2 → v3 后 `upgradeCardInventory` 字段正常初始化~~ → **版本号实际是 `SaveConstants.CurrentVersion = 4`**（v2→v3 与 v3→v4 两段迁移都有），两个字段在迁移里显式 `??=`，另有 `EnsureCollections` 在全链路与断链两条路径上兜底，正常。描述里的 v3 已过时。
+
+---
+
+## 已知缺陷（本轮复核挖到，TODO 之外）
+
+1. **`rewardAmount` 双语义，跑一次 Shop bootstrap 就炸发卡数** → Fix-3，优先级最高、改动最小。
+2. `GameOverPanelUI` 除标题外 7 个字段在 `BattleScene.unity` 里全未绑定，结算面板目前只显示标题（`BattleSceneUiBuilder` 的通用 overlay 工厂只写 `headerText`）→ Fix-5。
+3. `UIManager.dailyRewardPanel` 在 `BattleScene.unity` 里是 `{fileID: 0}`，`MainMenuPanelUI` 的签到入口 `ShowPanel("ui.sign_in")` 因未注册而无效 → Fix-5。
+4. `AchievementManager.GrantReward` 完全不发升级卡：`MapRewardToCurrency` 的 `_ => CurrencyType.Gold` 会把 `RewardType = UpgradeCard` 的成就**静默发成金币**，无警告无日志。
+5. `ShopManager.GrantRewardType` 对 `ShopRewardType.UpgradeCard` 恒 `return false`，任何绕过 `GrantReward` 直接调它的路径（如券兑换）都会静默不发卡；`TryClaimAdFreeSupply` 里靠 `granted |=` 才兜住，属可读性陷阱。
+6. `ShopSupplySectionPanel` 的 `previewPoolId` 形参在方法体内从未被使用，传进来的正确池 ID 被丢弃——奖励预览的正确性目前纯靠 builder 一次性写进场景的 `previewPoolConfigId`。
+7. `MetaRewardService.AccumulateOfflineTimeOnLoad` 写了 `accumulatedOfflineSeconds` 但未 `MarkDirty`，靠每次读档重算兜住。
 
 ---
 
 ## 奖励来源对照表
 
-| 来源 | 服务 / Manager | 奖池 configId | UI 入口 |
-|------|----------------|---------------|---------|
-| 商城开宝箱 | `ShopManager` | `upgrade_card_pool.shop_crate_common/premium` | `ShopSceneView` |
-| 离线奖励 | `MetaRewardService` | `upgrade_card_pool.offline_reward` | `MainSceneRewardPanel` |
-| 在线奖励 | `MetaRewardService` | `upgrade_card_pool.online_reward` | `MainSceneRewardPanel` |
-| 抽奖 | `MetaRewardService` | `upgrade_card_pool.lottery` | `MetaRewardPagePanel` / 侧边抽奖按钮 |
-| 七日签到 | `DailyRewardManager` | `upgrade_card_pool.daily_reward` | 签到按钮 / `DailyRewardPanelUI` |
-| 战斗结算 | `RunRewardSettlementService` | `upgrade_card_pool.run_settlement` | `GameOverPanelUI` |
-| 通关奖励 | `MetaRewardService` | `upgrade_card_pool.stage_reward` | `MainSceneRewardPanel` |
+| 来源 | 服务 / Manager | 奖池 configId | UI 入口 | 现状 |
+|------|----------------|---------------|---------|------|
+| 商城开宝箱 | `ShopManager` | `upgrade_card_pool.shop_crate_common/premium` | `ShopSceneView` | 通（单抽 1 / 十连 10，走 `ShopCrateRewardPopupPanel`） |
+| 广告免费宝箱 | `AdRewardService` → `ShopManager` | 硬编码二分，`ad_crate` 资产缺失 | `ShopSceneView` | 通但恒 1 张 |
+| 离线奖励 | `MetaRewardService` | `upgrade_card_pool.offline_reward` | `MainSceneRewardPanel` | 发卡通，无弹窗 |
+| 在线奖励 | `MetaRewardService` | `upgrade_card_pool.online_reward` | `MainSceneRewardPanel` | 发卡通，无弹窗；倒计时不自动走 |
+| 抽奖 | `MetaRewardService` | `upgrade_card_pool.lottery` | `MetaRewardPagePanel` / 侧边抽奖按钮 | **不可领取**（面板未入场景） |
+| 七日签到 | `DailyRewardManager` | `upgrade_card_pool.daily_reward` | 签到按钮 / `DailyRewardPanelUI` | 发放配好（第 7 日 2 张），面板打不开 |
+| 战斗结算 | `RunRewardSettlementService` | `upgrade_card_pool.run_settlement`（靠 C# 默认值，资产未写该键） | `GameOverPanelUI` | 发卡通，无展示 |
+| 通关奖励 | `MetaRewardService` | `upgrade_card_pool.stage_reward` | `MainSceneRewardPanel` | 发卡通，无弹窗 |
+
+奖池条目数与权重（53 条，全为正整数，`drawCount` 均为 1）：
+
+| 奖池 | 条目 | weight 区间 |
+|---|---|---|
+| `daily_reward` | 5 | 40–100 |
+| `lottery` | 8 | 50–80 |
+| `offline_reward` | 5 | 50–100 |
+| `online_reward` | 5 | 50–90 |
+| `run_settlement` | 6 | 50–90 |
+| `shop_crate_common` | 8 | 50–150 |
+| `shop_crate_premium` | 10 | 40–110 |
+| `stage_reward` | 6 | 60–70 |
+
+稀有度实际分布：11 张 `Common`，2 张通用卡（`attr_generic` / `skill_generic`）为 `Rare`。rarity 目前只影响 UI 星级与边框配色，**不参与抽取权重**——数值平衡目前靠策划手写的扁平权重表实现。
 
 ---
 
