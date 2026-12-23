@@ -26,9 +26,14 @@
 ### Fix-1 · 场景接线：把两个已写好的面板接进 MainScene
 
 - **现状**：[MetaRewardPagePanel.cs](Assets/Scripts/UI/Panels/MetaRewardPagePanel.cs) 与 [UpgradeCardRewardPopupPanel.cs](Assets/Scripts/UI/Panels/UpgradeCardRewardPopupPanel.cs) 类是完整的，但 `Assets/Editor/` 全域 grep 这两个类名 0 命中，两个场景 / 70 个 prefab 里也没有对应组件节点；`MainScene.unity:49239-49240` 的 `metaRewardPage` / `upgradeCardPopup` 均为 `{fileID: 0}`。运行时调用点全走 `?.`，所以**静默空转、不报错、也不生效**。
-- **改动点**：在 [MainSceneBuilder.cs](Assets/Editor/MainSceneBuilder.cs) 里补两个节点的生成，并在写回 `MainSceneBattlePageView` 序列化字段的那段 `SerializedObject` 里补上这两个字段（现在 13 个字段只写了 11 个，恰好跳过这两个）。
-- **验收**：`MainScene.unity` 里两行不再是 `{fileID: 0}`；重跑 builder 幂等；在线/离线/通关/签到/结算五种来源发卡后能弹升级卡弹窗；幸运抽奖按钮点下去能真的领到卡（`TryClaimLottery` 目前唯一调用点在未入场景的 `MetaRewardPagePanel` 里）。
-- **备注**：`UpgradeCardRewardPopupPanel` 是 `OnEnable` 订阅 `UpgradeCard.Granted` 的，组件一进场景即自动生效；`upgradeCardPopup` 字段本身在代码库里其实无人使用（纯死字段，可考虑直接删）。
+- **改动点**：新增 [MetaRewardPageBuilder.cs](Assets/Editor/MetaRewardPageBuilder.cs)（菜单 `Attack Barbarians → UI → Build Meta Reward Page And Card Popup In MainScene`），在 `BattlePagePanelRoot` 下生成两个面板的占位层级（`Image` + `TextMeshProUGUI` + `Button` 纯色块，沿用 MainSceneBuilder 的霓虹色板），并写回 `MainSceneBattlePageView` 的 `metaRewardPage` / `upgradeCardPopup`；[MainSceneBuilder.cs](Assets/Editor/MainSceneBuilder.cs) 的全量生成路径同步调用这两个 builder，两段 `SerializedObject` 各补齐缺的字段。**代码已落地，场景资产待跑一次菜单**（本仓无 Unity 可执行，`MainScene.unity` 仍是 `{fileID: 0}`）。
+- **验收**：`MainScene.unity` 里两行不再是 `{fileID: 0}`；重跑 builder 幂等（同名节点先 `DestroyImmediate` 再重建）；在线/离线/通关/签到四种来源发卡后能弹升级卡弹窗（战斗结算在 BattleScene，见 Fix-5）；幸运抽奖按钮点下去能真的领到卡（`TryClaimLottery` 目前唯一调用点在未入场景的 `MetaRewardPagePanel` 里）。
+- **备注**：
+  - `UpgradeCardRewardPopupPanel` 是 `OnEnable` 订阅 `UpgradeCard.Granted` 的，组件一进场景即自动生效；`upgradeCardPopup` 字段本身在代码库里其实无人使用（纯死字段，可考虑直接删）。
+  - **宿主/Root 必须分层**：组件挂在常驻激活的宿主节点上，显隐交给序列化的 `root` 子节点。两个 Presenter 的 `Awake` 都调用 `Hide()`，把组件直接挂在默认隐藏节点上（`ShopCratePopupBuilder` 的写法）会让 `Awake` 推迟到首次 `Show()` 时执行并立刻自我关闭——首次发卡不弹窗，且弹窗的 `OnEnable` 订阅永远不发生。
+  - 两个宿主放在 `BattlePagePanelRoot` 下而不是 Canvas 根：主城页 / 商城页由 `MainSceneView.ShowPage` 互斥激活，补给箱抽卡仍只由 `ShopPageRoot` 下的 `ShopCrateRewardPopupPanel` 弹窗，两条弹窗不会叠。
+  - `MetaRewardPagePanel.statusText` 绑到主城已有的底部 `StatusText`（与 `MainSceneBattlePageView.statusText` 同一节点）：接线前在线/离线/通关领取失败的提示走 `MainSceneBattlePageView.SetStatus`，接线后失败分支被 `metaRewardPage.TryHandleAction` 提前接管，复用同一节点才不掉这条提示。
+
 
 ### Fix-2 · 用卡出口 + `attributeBaseLevels` 读取端
 
@@ -106,8 +111,8 @@
 - [x] 离线收益与免费钻石逻辑拆分 — `TryClaimFreeDiamond` 现仅被 `ShopPanelUI` 的免费钻石按钮调用，离线走 `MetaRewardService.TryClaimOfflineReward`，误绑已不存在（原标 `[ ]`，实际已完成）
 
 ### 待完成
-- [ ] 在 `MainSceneBuilder` 中生成并绑定 `MetaRewardPagePanel`、`UpgradeCardRewardPopupPanel` 节点 → Fix-1
-- [ ] 在 `MainScene.unity` Inspector 中绑定 `metaRewardPage`、`upgradeCardPopup`（`:49239-49240` 均为 `{fileID: 0}`）→ Fix-1
+- [ ] 在 `MainSceneBuilder` 中生成并绑定 `MetaRewardPagePanel`、`UpgradeCardRewardPopupPanel` 节点 → Fix-1（builder 代码已落地，`MainScene.unity` 待跑菜单生成）
+- [ ] 在 `MainScene.unity` Inspector 中绑定 `metaRewardPage`、`upgradeCardPopup`（`:49239-49240` 均为 `{fileID: 0}`）→ Fix-1（同上，执行 `Attack Barbarians → UI → Build Meta Reward Page And Card Popup In MainScene` 即写入）
 - [ ] 为 13 张升级卡配置正式图标 → Fix-4
 - [ ] 战斗结算 `GameOverPanelUI` 展示本局获得的升级卡列表 → Fix-5
 - [ ] 七日签到 `DailyRewardPanelUI` 增加 7 日格子布局与卡奖励预览 → Fix-5
@@ -144,6 +149,9 @@
 5. `ShopManager.GrantRewardType` 对 `ShopRewardType.UpgradeCard` 恒 `return false`，任何绕过 `GrantReward` 直接调它的路径（如券兑换）都会静默不发卡；`TryClaimAdFreeSupply` 里靠 `granted |=` 才兜住，属可读性陷阱。
 6. `ShopSupplySectionPanel` 的 `previewPoolId` 形参在方法体内从未被使用，传进来的正确池 ID 被丢弃——奖励预览的正确性目前纯靠 builder 一次性写进场景的 `previewPoolConfigId`。
 7. `MetaRewardService.AccumulateOfflineTimeOnLoad` 写了 `accumulatedOfflineSeconds` 但未 `MarkDirty`，靠每次读档重算兜住。
+8. **`ShopCrateRewardPopup` 的 4 个字段在 `MainScene.unity` 里是 `{fileID: 0}`**（`rewardCountText` / `cardScrollRect` / `cardGridRoot` / `cardSlotPrefab`，见 `MainScene.unity:35231-35234`），与 Fix-1 是同一类「builder 少写字段」问题：抽到卡后 `PopulateRewardGrid` 直接 `LogError("奖励网格未就绪…")` 并跳过九宫格，弹窗只剩标题和按钮。`ShopCratePopupBuilder` 现在 13 个字段全写，跑一次 `Build Shop Crate Popups In MainScene` 即可补齐。
+9. **同一个节点上的 `root: {fileID: 1314022816}` 指向自己且 `m_IsActive: 0`**：`ShopCrateRewardPopupPanel` 组件挂在默认隐藏节点上，`Awake`（内含 `Hide()`）推迟到首次 `Show()` 才执行并立刻把弹窗关掉，**第一次抽卡不弹窗、第二次起才正常**。修法见 Fix-1 备注的宿主/Root 分层。
+10. MainScene 里的弹窗宿主（`ShopCrateRewardPopup` 与 Fix-1 新增的两个）都挂在页面根下、Canvas 同级 `BottomNav` 之前，遮罩盖不住底栏，弹窗打开时底栏仍可点穿。需要硬阻断时给宿主节点补 `Canvas` + `GraphicRaycaster` 并抬高 `sortingOrder`。
 
 ---
 

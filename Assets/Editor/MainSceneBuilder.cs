@@ -163,6 +163,13 @@ public static class MainSceneBuilder
         CreateBottomNavigation(bottomPanel);
         UiPageStructureEditorUtility.PinBottomNavToCanvas(root, bottomPanel.transform);
 
+        // Fix-1 场景接线：Meta 奖励页 + 升级卡发放弹窗（无正式 UI 资源，Image / TMP 纯色占位）
+        MetaRewardPagePanel metaRewardPage = MetaRewardPageBuilder.CreateMetaRewardPage(
+            battleRootGo.transform as RectTransform,
+            status);
+        UpgradeCardRewardPopupPanel upgradeCardPopup = MetaRewardPageBuilder.CreateUpgradeCardPopup(
+            battleRootGo.transform as RectTransform);
+
         SerializedObject battleSo = new SerializedObject(battlePage);
         battleSo.FindProperty("battleSceneName").stringValue = "BattleScene";
         battleSo.FindProperty("loadBattleSceneOnStart").boolValue = true;
@@ -176,6 +183,8 @@ public static class MainSceneBuilder
         battleSo.FindProperty("rightSideCardPanel").objectReferenceValue = rightPanel;
         battleSo.FindProperty("startBattleCard").objectReferenceValue = startBattle;
         battleSo.FindProperty("rewardPanel").objectReferenceValue = rewardPanel;
+        battleSo.FindProperty("metaRewardPage").objectReferenceValue = metaRewardPage;
+        battleSo.FindProperty("upgradeCardPopup").objectReferenceValue = upgradeCardPopup;
         battleSo.ApplyModifiedPropertiesWithoutUndo();
 
         MainSceneView view = canvasObject.GetComponent<MainSceneView>();
