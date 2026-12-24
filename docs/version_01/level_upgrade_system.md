@@ -4,7 +4,7 @@
 ```yaml
 ---
 description: "肉鸽（Roguelike）随机升级系统开发规范"
-globs: ["Assets/Scripts/Roguelike/**/*.cs", "Assets/Scripts/Data/RuneSO.cs", "Assets/Scripts/Core/UpgradeManager.cs"]
+globs: ["Assets/Scripts/Roguelike/**/*.cs", "Assets/Scripts/Data/RuneSO.cs", "Assets/Scripts/Upgrade/UpgradeManager.cs"]
 alwaysApply: false
 ---
 

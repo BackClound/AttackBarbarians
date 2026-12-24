@@ -18,6 +18,39 @@ related:
 > 全部结论取自**磁盘当前代码**(工作区含 23 个未提交的 P0 修复文件,与 12-18 那份对标报告的差异处已逐条标注)。
 > 行号是写作时的快照,代码改动后请以符号名检索。
 
+---
+
+> ## ⚠ 2026-12-24 复核更正(读本文前先看这段)
+>
+> ### ① 上面那行基线已过期
+>
+> 现况(分支 `UnityBranch` @ `a7c859c`):`Assets/` 下自有 .cs **447 个**(不含 Spine);`Assets/Scripts` + `Assets/Editor` **444 个 / 61,758 行**;**早已不是单程序集 `Assembly-CSharp`** —— 拆成了 **14 个 asmdef / 48 个 asmref / 9 个 `AB.*` 程序集**(`AB.App` `AB.Combat` `AB.Config` `AB.Core` `AB.Editor` `AB.Gameplay` `AB.MetaGame` `AB.Presentation` `AB.Skills`,目录在 `Assets/Scripts/_Assemblies/AB.*/`)。测试程序集仍为 **0**。
+>
+> ### ② 本文有 17 个文件名全仓不存在(共 18 处引用)
+>
+> 下列名字 `grep` 全仓 **0 命中**,且 `git log --all -S<名字>` 显示它们**只在本文所在的那一次提交里出现过**,从未进过任何 `.cs` 文件。读到这些名字时按「未确认」处理,不要拿它们当检索锚点。(按小节定位,不用行号 —— 行号会随本文改动漂移。)
+>
+> | 小节 | 文中写的 | 全仓实际 |
+> |---|---|---|
+> | §5.1 Boss | `Boss/BossPhaseEntry.cs:22-28` | 无此类型;阶段表逻辑在 `Boss/BossPhaseController.cs` |
+> | §5.1 Boss | `RushChargeAbility.cs` | 无此类型 |
+> | §5.2 SpecialEnemy | `SpecialEnemy/SpecialEnemyAbilityType.cs:4` | 无此类型,也无 `SpecialEnemy/` 目录;只有 `Contracts/EnemyAbilityTag.cs` **一份**(所以"两份重复枚举"这个说法也不成立) |
+> | §5.3 Wave | `WaveEnemyResolutionUtility.cs:201` | 无此类型 |
+> | §6.1 UpgradeManager | `Upgrade/Core/UpgradeCatalogUtility.cs:218` | 无此类型;`UpgradeCategory` 枚举也全仓 0 命中。选池逻辑实际在 `Upgrade/Core/UpgradeRunPoolRules.cs` 与 `Upgrade/UpgradeManager.cs` |
+> | §6.1 UpgradeManager | `Upgrade/Core/UpgradeRuleUtility.cs:74/130/141` | 无此类型;常量 `MAX_DIMENSION_STAT_LEVEL` 全仓 0 命中 |
+> | §6.2 UpgradeCard | `Meta/UpgradeCard/UpgradeCardDataSO.cs` | 无此类型,也无 `Meta/UpgradeCard/` 目录;`UpgradeCard/` 下只有 `UpgradeCardManager` / `MetaRewardService` / `UpgradeCardDisplayNames` 三个 |
+> | §6.2、§6.4 | `Upgrade/Core/UpgradeProgressionResolver.cs:27` | 无此类型;真正并存的是 `Upgrade/Core/MetaSkillBuffProgressResolver.cs` |
+> | §6.3 BuffUnlock | `Meta/BuffUnlock/Data/BuffUnlockTableSO.cs:23` | 无此类型,也无 `Meta/BuffUnlock/Data/` 目录 |
+> | §6.3 BuffUnlock | `BuffUnlockCatalog.cs:8`、`BuffUnlockCardLogicMap.cs:8`、`BuffUnlockCardIconCatalog.cs:8`、`Meta/SaveMetaProgressNormalizer.cs:15` | 四个全不存在。`Meta/BuffUnlock/` 下实际只有六个:`BuffUnlockCardConstants` / `BuffUnlockPathModels` / `BuffUnlockPresentationResolver` / `BuffUnlockProgressionCalculator` / `BuffUnlockService` / `BuffUnlockSkillDefinitions` |
+> | §6.4 | `UpgradeCardCatalogUtility.cs` | 无此类型 |
+> | §6.5 存档 | `Meta/SaveMetaProgressNormalizer.cs:92 TrimToExpectedIds` | 无此类型 |
+> | §6.6 Talent/Equipment | `TechPanelUI.cs:42` | 无此类型;科技页实际是 `UI/Panels/TechSceneView.cs` + `TechBuffUnlockCardBagPanel.cs` + `TechBuffUnlockPathPanel.cs`(`TalentManager` / `EquipmentManager` 两个 Manager 本身是存在的) |
+> | §6.6 Talent/Equipment | `PlayerEquipmentContent.cs:61` / `PlayerTalentContent.cs:57` | 两个都无此类型 |
+>
+> **这 14 处所在的整段结论本轮都没有复核**,行号更是对不存在的文件 —— 引用到时请自行回代码确认。已逐条复核并改正的只有 §5.3 的 WaveManager 推进段与 §5.3 末尾的精英模式段(两处都在正文里标了「2026-12-24 复核更正」)。
+>
+> 另有两类**不是**错的:`XxxPanelUI.cs` / `XxxAdSdk.cs` 是模板占位符;`Assets/Editor/Config/*BootstrapMenu.cs` 是通配写法。
+
 ## 0. 一页速览
 
 **怎么用这份文档**:每个模块五段 —— 职责 / 关键类型(带 `路径:行号`)/ 协作与数据流 / 核心代码 Demo(逐字摘自当前工作区)/ 扩展点与坑。行号以 `UnityBranch` @ `f361860` 为准,改过文件后请先复核行号再引用。
@@ -116,12 +149,12 @@ Editor 里的 SO
 **职责**:`GameBootstrapper` 在 Awake 一次性完成「解析 Manager → 注册 ServiceLocator → 顺序 Initialize → 触发后续流程」,是全项目**唯一**组合根;`ServiceLocator`(单 `Dictionary<Type, object>`)提供跨模块访问,`EventBus` 提供解耦通信。
 
 **关键类型**
-- `Assets/Scripts/Core/GameBootstrapper.cs:322` — `OnSingletonAwake` → `initializeOnAwake` 时立即 `Bootstrap()`
-- `Assets/Scripts/Core/GameBootstrapper.cs:402 / :449 / :506` — `ResolveManagers` / `RegisterServices` / `InitializeSystems` 三阶段
-- `Assets/Scripts/Core/GameBootstrapper.cs:331` — `Update` 逐个调 `systems[i].Tick(dt)`;`:346` 逆序 `Shutdown` 后 `ServiceLocator.Clear()`
-- `Assets/Scripts/Core/ServiceLocator.cs:13` — `Register<T>` 同类型后写覆盖、传 null 抛异常
-- `Assets/Scripts/Core/IGameSystem.cs:9` — `IsInitialized / Initialize / Tick / Shutdown` 四成员
-- `Assets/Scripts/Core/EventBus.cs:35` — `Dictionary<string, Action<GameEventContext>>` 多播委托表,非 MonoBehaviour
+- `Assets/Scripts/Core/App/GameBootstrapper.cs:322` — `OnSingletonAwake` → `initializeOnAwake` 时立即 `Bootstrap()`
+- `Assets/Scripts/Core/App/GameBootstrapper.cs:402 / :449 / :506` — `ResolveManagers` / `RegisterServices` / `InitializeSystems` 三阶段
+- `Assets/Scripts/Core/App/GameBootstrapper.cs:331` — `Update` 逐个调 `systems[i].Tick(dt)`;`:346` 逆序 `Shutdown` 后 `ServiceLocator.Clear()`
+- `Assets/Scripts/Core/L0/ServiceLocator.cs:13` — `Register<T>` 同类型后写覆盖、传 null 抛异常
+- `Assets/Scripts/Core/L0/IGameSystem.cs:9` — `IsInitialized / Initialize / Tick / Shutdown` 四成员
+- `Assets/Scripts/Core/L0/EventBus.cs:35` — `Dictionary<string, Action<GameEventContext>>` 多播委托表,非 MonoBehaviour
 
 **启动数据流**
 ```
@@ -214,13 +247,13 @@ public static bool TryClaim(T candidate, MonoBehaviour owner, SingletonOptions o
 **职责**:`GameStateMachine` 用静态跳转表约束游戏级状态流转并独占 `Time.timeScale` 写入;`GameRunSpeedSettings` 提供 1~5x 测试倍速。
 
 **关键类型**
-- `Assets/Scripts/Core/GameState.cs:9` — 10 个状态(Bootstrapping…Exiting)
-- `Assets/Scripts/Core/GameStateMachine.cs:123` — `IsTransitionAllowed` 静态跳转表
-- `Assets/Scripts/Core/GameStateMachine.cs:50` — `TryChangeState`:Exit 事件 → 写 timeScale → Enter 事件
+- `Assets/Scripts/Core/L0/GameState.cs:9` — 10 个状态(Bootstrapping…Exiting)
+- `Assets/Scripts/Core/L0/GameStateMachine.cs:123` — `IsTransitionAllowed` 静态跳转表
+- `Assets/Scripts/Core/L0/GameStateMachine.cs:50` — `TryChangeState`:Exit 事件 → 写 timeScale → Enter 事件
 - `Assets/Scripts/Core/GameRunSpeedSettings.cs:35` — `ResolveTimeScale`:Paused/UpgradeChoosing/GameOver → 0f,其余 → 倍速
 
 ```csharp
-// Assets/Scripts/Core/GameStateMachine.cs:125
+// Assets/Scripts/Core/L0/GameStateMachine.cs:125
 switch (from)
 {
     case GameState.Bootstrapping:
@@ -316,7 +349,7 @@ PlayerRuntimeStats.RebuildSnapshot(:196)
 - `Assets/Scripts/Save/SaveManager.cs:15` — `IGameSystem`;`Load`(:136)/`Save`(:169)/`MarkDirty`(:210)/`SaveImmediate`/`Import*`/`Export*`
 - `Assets/Scripts/Save/SaveData.cs:21` — 扁平 public 字段(JsonUtility 要求),配置引用一律存 configId
 - `Assets/Scripts/Save/SaveFileIO.cs:67` — `TryWriteText`,写前 `File.Copy` 出 `.bak`
-- `Assets/Scripts/Save/SaveConstants.cs:10` — `CurrentVersion = 4`
+- `Assets/Scripts/Config/SaveConstants.cs:10` — `CurrentVersion = 4`
 - `Assets/Scripts/Save/SaveVersionMigrator.cs:18` — `while + switch(case 0..3)` + `EnsureCollections`(:200)
 - `Assets/Scripts/Save/ConfigIdIntPair.cs:68` / `ConfigIdLongPair.cs:69` — 用 list 模拟字典,写 0 即删条目
 
@@ -381,22 +414,22 @@ public void Initialize()
 ### 1.8 Utils / Interface:几个收口点
 
 - `Utils/PlayerSceneAccess.cs:10` — 静态类,全部走 `Player.HasInstance/Instance`,是"从静态工具里拿局内 Player 组件"的唯一入口;`TryGetController`(:34) 额外要求 `controller.IsReady`。注意 `TryGetSkillSystem/TryGetHealth`(:72/:87) 每次 `player.GetComponent<T>()`,无缓存。
-- `Interface/IDamagable.cs:7` — 双重载 `TakeDamage(float)` + `TakeDamage(DamageInfo) : DamageResult`,实现者仅 `Entity`/`Enemy`,消费方是 `DamagePipeline.ApplyToDamagable` 与 `SkillObject_Base`。`IAttackable.DoDamage(Entity, float)` 只接受 float,与 `IDamagable` 的富上下文入口不对等。
-- `Core/GameDebug.cs:11` — 单一 `static bool runtimeLogsEnabled` 门控 Log/LogWarning,`LogError` 不门控。**但项目里有三把互不相通的日志开关**:`GameDebug.RuntimeLogsEnabled` / `ConfigManager.ShouldLog()` / `GameRunSpeedSettings.LogIfEnabled`,关掉 GameDebug 后仍会看到 `[ContentRegistry]`、`[GameRunSpeed]` 输出。`GameDebug.SyncFromConfig` 的 PerformanceManager 分支(:29-32)永不执行 —— 唯一调用点在 `ConfigManager.cs:82`,进入时前一分支必然已命中。
-- `Core/EventBus.cs:8` + `Core/GameConstants.cs:28` — 事件上下文与约 70 个 `EventKeys` 常量。
-- `Utils/DeviceInfoUtils.cs:7` — 空类占位,连 `static` 都没写。
+- `Contracts/IDamagable.cs:7` — 双重载 `TakeDamage(float)` + `TakeDamage(DamageInfo) : DamageResult`,实现者仅 `Entity`/`Enemy`,消费方是 `DamagePipeline.ApplyToDamagable` 与 `SkillObject_Base`。`IAttackable.DoDamage(Entity, float)` 只接受 float,与 `IDamagable` 的富上下文入口不对等。
+- `Core/L0/GameDebug.cs:11` — 单一 `static bool runtimeLogsEnabled` 门控 Log/LogWarning,`LogError` 不门控。**但项目里有三把互不相通的日志开关**:`GameDebug.RuntimeLogsEnabled` / `ConfigManager.ShouldLog()` / `GameRunSpeedSettings.LogIfEnabled`,关掉 GameDebug 后仍会看到 `[ContentRegistry]`、`[GameRunSpeed]` 输出。`GameDebug.SyncFromConfig` 的 PerformanceManager 分支(:29-32)永不执行 —— 唯一调用点在 `ConfigManager.cs:82`,进入时前一分支必然已命中。
+- `Core/L0/EventBus.cs:8` + `Core/L0/GameConstants.cs:28` — 事件上下文与约 70 个 `EventKeys` 常量。
+- `Utils/DeviceInfo/DeviceInfoUtils.cs:7` — 空类占位,连 `static` 都没写。
 
 ---
 
 ### 1.9 事件面:一层静态门面 + 一张委托表(13 个事件只发不收)
 
-`Events/` 只有 4 个运行时文件(`GameEvents.cs` 1111 行、`GameEventArgs.cs` 330 行、`BossEventArgs.cs` 137 行、`SpecialEnemyEventArgs.cs` 57 行)+ `GameEventSubscriberBase.cs`(70 行)。**只有一张总线**:`Core/EventBus.cs:35` 的 `sealed class EventBus : IGameSystem`,内部就是一张 `Dictionary<string, Action<GameEventContext>> listeners`(容量 64)。`GameEvents` 是它的静态门面,60 个 `RaiseXxx` 每个都是一行 `Publish(GameConstants.EventKeys.Xxx, sender, payload)` 的转发 —— 全文件 75% 是文档注释 + 样板。
+`Events/` 只有 4 个运行时文件(`GameEvents.cs` 1111 行、`GameEventArgs.cs` 330 行、`BossEventArgs.cs` 137 行、`SpecialEnemyEventArgs.cs` 57 行)+ `GameEventSubscriberBase.cs`(70 行)。**只有一张总线**:`Core/L0/EventBus.cs:35` 的 `sealed class EventBus : IGameSystem`,内部就是一张 `Dictionary<string, Action<GameEventContext>> listeners`(容量 64)。`GameEvents` 是它的静态门面,60 个 `RaiseXxx` 每个都是一行 `Publish(GameConstants.EventKeys.Xxx, sender, payload)` 的转发 —— 全文件 75% 是文档注释 + 样板。
 
 **关键类型**
-- `Core/EventBus.cs:8` — `public struct GameEventContext`(装 `object sender` + `object payload`)
-- `Core/EventBus.cs:63` — `Subscribe(string eventKey, Action<GameEventContext> handler)`,`:101` 用 `Delegate.Combine` 累积成多播
-- `Core/EventBus.cs:108` — `Publish`:命中 key 就 `handler.Invoke(new GameEventContext(sender, payload))`,**一次 Invoke 广播给全部订阅者**。**全文件没有任何 `try/catch`** —— 某个 handler 抛异常会同时做两件坏事:同事件里**后面的 handler 不再执行**(多播委托在此中断),异常继续**炸穿到发布方的调用栈**(发布点常常在 `WaveManager.Tick` / `DamageCalculator` 这类关键路径上)。想给某个订阅者加保护,只能自己包 `try/catch`
-- `Events/GameEvents.cs:23` — 门面样板起点;`Core/GameConstants.cs:28 EventKeys` 约 70 个字符串常量是唯一的 key 来源
+- `Core/L0/EventBus.cs:8` — `public struct GameEventContext`(装 `object sender` + `object payload`)
+- `Core/L0/EventBus.cs:63` — `Subscribe(string eventKey, Action<GameEventContext> handler)`,`:101` 用 `Delegate.Combine` 累积成多播
+- `Core/L0/EventBus.cs:108` — `Publish`:命中 key 就 `handler.Invoke(new GameEventContext(sender, payload))`,**一次 Invoke 广播给全部订阅者**。**全文件没有任何 `try/catch`** —— 某个 handler 抛异常会同时做两件坏事:同事件里**后面的 handler 不再执行**(多播委托在此中断),异常继续**炸穿到发布方的调用栈**(发布点常常在 `WaveManager.Tick` / `DamageCalculator` 这类关键路径上)。想给某个订阅者加保护,只能自己包 `try/catch`
+- `Events/GameEvents.cs:23` — 门面样板起点;`Core/L0/GameConstants.cs:28 EventKeys` 约 70 个字符串常量是唯一的 key 来源
 - `Events/GameEventSubscriberBase.cs:12` — 订阅配对基类(`OnEnable` + `Start` 双保险订阅,`OnDisable` 退订),全项目仅 **5 个**子类
 
 **扇入实测**(按 `GameEvents.SubscribeXxx(` 的调用点数,已排除门面自身):
@@ -429,7 +462,7 @@ public void Initialize()
 - `Common/Entity_Stats.cs:7` — 三组 `Stat`(Major/Offense/Defense)的读取门面
 - `Common/Entity_Health.cs:7` — 承接 `DamageResult`,派生 `ReduceHp/Die`
 - `Common/EntityCombat.cs:7` — **全仓零引用的死基类**
-- `Common/IEntityStateMachineHost.cs:5` — Controller 驱动状态机的约定
+- `Contracts/IEntityStateMachineHost.cs:5` — Controller 驱动状态机的约定
 
 `grep "partial class"` 全项目**无命中** —— 拆分不是 partial,是"三个 MonoBehaviour + 一条继承链":`Player`/`Enemy` 继承 `Entity`,`Entity_Health.cs:43` 用 `GetComponent` 绑兄弟组件。
 
@@ -705,7 +738,7 @@ for (int i = 0; i < count; i++)
 ```
 两个 `out` 全被丢弃、只用返回值 bool。调用点 `EnemyController.cs:187` 每敌人每帧一次,`wallDetectionResolved` 只在 `TryDetectWall`(每次 Scan 都重置为 false)中置位 —— 所以是**每敌人每帧最多两次最坏 O(depth) 的组件搜索**,实测 1200~3600 次/秒,且整段结果除 `currentWall` 外对 `EnemyController` 毫无作用。
 
-`CollisionDataSO`(`Collision/CollisionDataSO.cs:16`)被 `Wall/Enemy/Bullet/Hero/Special` **5 个 Manager 共用**,`IsInBounds`(受击方门)与 `AreRolesAllowed`(发起方门)语义重叠 —— 同一份数据里 bullet/hit 的 layerMask 与 roleMask 实际不被 `CollisionManager` 使用(那两门由 Query 与 Linecast 走);`CollisionManager.Initialize:42` 里字段覆盖 SO 时无条件 `LogInfo("已覆盖…")`,**值相同也打印**,开机日志每条碰撞配置都会出现一行"覆盖"。
+`CollisionDataSO`(`Config/Data/CollisionDataSO.cs:16`)被 `Wall/Enemy/Bullet/Hero/Special` **5 个 Manager 共用**,`IsInBounds`(受击方门)与 `AreRolesAllowed`(发起方门)语义重叠 —— 同一份数据里 bullet/hit 的 layerMask 与 roleMask 实际不被 `CollisionManager` 使用(那两门由 Query 与 Linecast 走);`CollisionManager.Initialize:42` 里字段覆盖 SO 时无条件 `LogInfo("已覆盖…")`,**值相同也打印**,开机日志每条碰撞配置都会出现一行"覆盖"。
 
 **新增一条伤害通路必须同步 `CollisionRole` 位图**,否则只在 `TryDetectWall` 生效、对 `DamageRequest` 路径完全失效。
 
@@ -760,7 +793,7 @@ PoolConfig.asset(11 条)              : Bullet,
 - `SkillSystem/Core/SkillManager.cs:13` — MonoBehaviour,挂在 Player;四张表 `runtimes` / `effects` / `buffStackCounts` / `autoCastOrder`(:23-26)
 - `SkillSystem/Core/SkillRuntime.cs:6` — 单技能运行时(非 Mono):Config + BaseData + BuffProfile + 冷却
 - `SkillSystem/Core/SkillContext.cs:7` — 施法上下文:目标扫描/链式/圆形查询/DamageInfo 构建,自带 scratch 缓冲
-- `SkillSystem/Data/SkillType.cs:43` — `SkillTypes.All`,**工作区新增**的枚举集中注册表
+- `Contracts/SkillType.cs:43` — `SkillTypes.All`,**工作区新增**的枚举集中注册表
 - `Config/Runtime/SkillRuntimeData.cs:4` — 等级表解析后的数值
 - `SkillSystem/PlayerSkillManager.cs:9` — Player 上的门面,负责补挂 SkillManager/ShootSkillController/BuffManager
 
@@ -810,7 +843,7 @@ for (int i = 0; i < autoCastOrder.Count; i++)
 **那三处硬编码枚举循环已经修掉了**。12-18 报告点名的 `for (t = 0; t <= (int)SkillType.Heal; t++)` 现在分别位于 `SkillManager.cs:187`、`Upgrade/Core/MetaSkillBuffProgressResolver.cs:32`、`Upgrade/Core/UpgradeRunPoolRules.cs:21`,全部改走 `SkillTypes.All`;全树 grep `<= (int)SkillType` / `Enum.GetValues(typeof(SkillType))` 仅命中 `SkillType.cs:56` 自身,无残留。
 
 ```csharp
-// Assets/Scripts/SkillSystem/Data/SkillType.cs:54
+// Assets/Scripts/Contracts/SkillType.cs:54
 private static SkillType[] BuildAll()
 {
     SkillType[] values = (SkillType[])Enum.GetValues(typeof(SkillType));
@@ -832,11 +865,11 @@ private static SkillType[] BuildAll()
 
 ### 4.2 效果实现(Effects/ + Shoot/ + SkillObject/ + Skills/ + Vfx/)
 
-- `Core/ISkillEffect.cs:5` — 仅 `SkillType` / `TryAutoCast` / `OnExternalCast` 三成员;所有实现的 `OnExternalCast` 都直接转发 `TryAutoCast`
-- `Effects/SkillEffectImplementations.cs:8` — `SkillEffectFactory`,一个 switch 建全部 7 个效果(纯 C# 类,非 SO 非 Mono);`:518` 的 `SkillAreaZone : MonoBehaviour` 是落雷持续圈
-- `Shoot/ShootProjectileCaster.cs:19` — 静态发弹工具:扇形 × 齐射 + `ProjectileRuntimeOverrides`
-- `Skills/SkillShoot.cs:11` 与 `SkillObject/SkillObject_Base.cs:7`、`SkillObject_BulletSpawn.cs:10` — 标注 Legacy;前者只做目标扫描 + Animator 不发弹,后者已改为委托 Caster
-- `Vfx/SkillCastVfxPlayer.cs:7` — 静态闪电链池(上限 24)+ `SkillLightningLinkVfx` Shader 四边形
+- `SkillSystem/Core/ISkillEffect.cs:5` — 仅 `SkillType` / `TryAutoCast` / `OnExternalCast` 三成员;所有实现的 `OnExternalCast` 都直接转发 `TryAutoCast`
+- `SkillSystem/Effects/SkillEffectImplementations.cs:8` — `SkillEffectFactory`,一个 switch 建全部 7 个效果(纯 C# 类,非 SO 非 Mono);`:518` 的 `SkillAreaZone : MonoBehaviour` 是落雷持续圈
+- `SkillSystem/Shoot/ShootProjectileCaster.cs:19` — 静态发弹工具:扇形 × 齐射 + `ProjectileRuntimeOverrides`
+- `SkillSystem/Skills/SkillShoot.cs:11` 与 `SkillSystem/SkillObject/SkillObject_Base.cs:7`、`SkillObject_BulletSpawn.cs:10` — 标注 Legacy;前者只做目标扫描 + Animator 不发弹,后者已改为委托 Caster
+- `SkillSystem/Vfx/SkillCastVfxPlayer.cs:7` — 静态闪电链池(上限 24)+ `SkillLightningLinkVfx` Shader 四边形
 
 ```csharp
 // Assets/Scripts/SkillSystem/Effects/SkillEffectImplementations.cs:17
@@ -891,7 +924,7 @@ SkillBuffCatalog.Apply(runtime.BuffProfile, kind, tier);
 
 ### 4.4 扩展点与坑
 
-**新增一个技能**:必改 5 处 —— `Data/SkillType.cs`(枚举)、`Effects/SkillEffectImplementations.cs`(实现类 + 工厂 case)、`Core/GameConstants.cs`(ConfigIds)、`SkillDataSO` 资产 + ConfigManager 注册、带 Buff 时 `Buff/SkillBuffCatalog.cs:GetTargetSkill`。
+**新增一个技能**:必改 5 处 —— `Contracts/SkillType.cs`(枚举)、`SkillSystem/Effects/SkillEffectImplementations.cs`(实现类 + 工厂 case)、`Core/L0/GameConstants.cs`(ConfigIds)、`SkillDataSO` 资产 + ConfigManager 注册、带 Buff 时 `SkillSystem/Buff/SkillBuffCatalog.cs:GetTargetSkill`。
 另有 **7 个文件各存一份 per-SkillType switch**,漏改不报错:`MetaSkillBuffProgressResolver.cs:78`、`UpgradeOptionPresentationResolver.cs:162`、`BuffUnlockCardConstants.cs:34`、`BuffUnlockPresentationResolver.cs:139`、`BuffUnlockSkillDefinitions.cs:84`、`SkillBuffFocusPlaytestSettings.cs:109/124`、`Save/SaveMetaProgressTestUtility.cs:240`,再加 `SkillUnlockService.cs:23` 的 FallbackRules。枚举循环修好了,**散落的 switch 才是剩下那半条债**。
 新增一种 Buff:4 个代码文件(`SkillBuffKind` / `SkillBuffProfile` 字段+`Reset` / `SkillBuffCatalog` 两个 case / 读取方)+ BuffDataSO 资产 + 卡池定义。
 
@@ -912,7 +945,7 @@ SkillBuffCatalog.Apply(runtime.BuffProfile, kind, tier);
 - `Boss/BossPhaseController.cs:57` — 阶段表**构建后不再重读 SO**,且只读 `entry.phaseIndex`
 - `Boss/BossPhaseEntry.cs:22-28` — `OnPhaseEntered` 里硬编码写血写速
 - `Boss/BossSkillRunner.cs:57` — 时间轴驱动 + `skillCooldowns`;`:158` 每帧无条件重读 SO
-- `Boss/BossSkillDataSO.cs:59` — 释放距离取**枚举名字典序**
+- `Config/Data/BossSkillDataSO.cs:59` — 释放距离取**枚举名字典序**
 - `Enemy/EnemySpawnerManager.cs:715` — 生成期唯一一次把 SO 灌进 runtime
 
 阶段切换三闸口:
@@ -937,7 +970,7 @@ EnterPhase(currentPhaseIndex + 1);
 
 ### 5.2 SpecialEnemy:能力按枚举位掩码创建,配置那行被注释掉了
 
-`EnemyAbilityTag`(`SpecialEnemy/EnemyAbilityTag.cs:6`)与 `SpecialEnemyAbilityType`(`SpecialEnemy/SpecialEnemyAbilityType.cs:4`)是**两份重复的 [Flags] 枚举**,值一对一。`EnemyController.SetupSpecialEnemyMechanics`(`EnemyController.cs:256-260`)只读 tag 位掩码建能力:
+`EnemyAbilityTag`(`Contracts/EnemyAbilityTag.cs:6`)与 `SpecialEnemyAbilityType`(`SpecialEnemy/SpecialEnemyAbilityType.cs:4`)是**两份重复的 [Flags] 枚举**,值一对一。`EnemyController.SetupSpecialEnemyMechanics`(`EnemyController.cs:256-260`)只读 tag 位掩码建能力:
 ```csharp
 // Assets/Scripts/Enemy/EnemyController.cs:239
 private void SetupSpecialEnemyMechanics(EnemyDataSO data, bool markAsSpecial)
@@ -969,29 +1002,28 @@ private void SetupSpecialEnemyMechanics(EnemyDataSO data, bool markAsSpecial)
 
 波次侧的关键事实:**没有 `WaveSpawnSelector` 这个类** —— 选怪策略分散在 `WaveManager` 私有方法 + `WaveProgressionConfigSO.GetXxx` + 一个 Editor-only `WaveProgressCurveUtility`。
 
-`Wave/WaveManager.cs:11` 的推进:`Tick:213` → 首波启动或超时 → `TickSpawnIntervals:315`(按 `spawnIntervals` 逐段批量生成)→ `TryCompleteWave:399`。完成判定是**先判超时、再判剩余**:
+`Managers/WaveManager.cs:11` 的推进:`Tick:82` 每帧依次调 `TrySpawnBoss():262` → `TrySpawnByInterval():205` → `TryCompleteWave():433`。完成判定**没有先后顺序**,三个条件是或运算;且现在带一整套 Boss 击败要求:
 ```csharp
-// Assets/Scripts/Wave/WaveManager.cs:438
-// 超时判定：无论是否有敌人存活，到时间就走
-bool timedOut = Time.time >= waveEndTime;
-
-bool noAlive = enemySpawner != null && enemySpawner.AliveEnemyCount <= 0;
-bool noPending = enemySpawner == null || enemySpawner.PendingSpawnCount <= 0;
-bool allCleared = noAlive && noPending;
-bool allEnemiesCleared = !spawnBossAfterWaveEnd && allCleared;
+// Assets/Scripts/Managers/WaveManager.cs:440-453
+bool allSpawned = spawnedThisWave >= GetEffectiveMaxSpawnCount();
+bool noAlive = spawner.AliveEnemyCount <= 0;
+bool timedOut = waveElapsed >= GetEffectiveWaveDuration();
+bool bossCleared = !currentWaveProfile.HasBoss || !currentWaveProfile.RequireBossDefeatToComplete ||
+                   (spawnedBossPlanCount >= expectedBossCount && bossDefeated &&
+                    spawner.AliveBossCount <= 0);
+bool bossOnlyComplete = currentWaveProfile.HasBoss && currentWaveProfile.RequireBossDefeatToComplete &&
+                        spawnedBossPlanCount >= expectedBossCount && bossDefeated &&
+                        spawner.AliveBossCount <= 0;
+bool allEnemiesCleared = allSpawned && noAlive && bossCleared;
 
 if (bossOnlyComplete || allEnemiesCleared || timedOut)
 {
-    RunPostClearHeal();
-    if (timedOut && !allEnemiesCleared)
-    {
-        enemySpawner?.StopAllCoroutines();
-        enemySpawner?.ClearAllEnemies();
-    }
-
-    CompleteWave();
+    CompleteCurrentWave();   // :458 广播 WaveCompleted 后直接 StartWave(下一波)
 }
 ```
+
+> **2026-12-24 复核更正**:本段旧版描述已失效,勿再引用。旧版称完成判定「先判超时、再判剩余」、生成侧方法为 `TickSpawnIntervals:315`、完成方法在 `TryCompleteWave:399`,代码块含 `waveEndTime` / `PendingSpawnCount` / `spawnBossAfterWaveEnd` / `RunPostClearHeal()` / `enemySpawner?.ClearAllEnemies()` / `CompleteWave()`。除 `TryCompleteWave` 外,**以上符号全仓 0 命中**,行号亦全部位移。
+
 三张配置表按 `wave <= Schedule.WaveCount` 二选一:**表驱动**(前 20 波,`WaveScheduleSO.Entries[i]` 直接给 enemyPoolConfigId + waveCountInterval + enemiesPerWave + bossEveryNWaves)或**程序生成**(第 21 波起,`WaveProceduralRulesSO` 的六条 AnimationCurve)。`maxWaves` 全代码零消费,是死配置。`WaveEnemyPoolSO` 的 `pool`/`elitePool` 运行时**完全不参与选种** —— 权重随机那套(`EnemySpawnerManager.GetRandomEnemyByWave:375`)是死代码,因为所有 `EnemyDataSO` 资产都没配 `wave`/`spawnWeight`(实测 24 个资产全为 0/1);精英同理,`IsElite = wave >= EliteStartWave` 是**唯一精英判据**,`elitePool` 里三个精英 prefab 从未进过任何生成路径。
 Boss 池同样不走权重,用 `((long)(wave / n) * 7919 + poolSize * 31 + wave) % poolSize`(`WaveEnemyResolutionUtility.cs:201`)做确定性轮转,同 n 段内不重复。
 
@@ -1000,7 +1032,11 @@ Boss 池同样不走权重,用 `((long)(wave / n) * 7919 + poolSize * 31 + wave)
 2. **`WaveProgressionConfigSO` 与 `WaveDataSO` 是两套并行的曲线真相源**:`WaveManager` 读前者,`EnemySpawnerManager:554` 读后者;而 `EnemyController` 的血量倍率**绕过两者**,改用 Editor-only 的 `WaveProgressCurveUtility` 按波次段写死(第 11 波起 `0.60 * (1 + 0.577*log2(w))` ≈ 9.7x)。资产曲线怎么改都不影响血量。`EnemySpawnerManager.TryCreateProceduralEntries:635` 注释声明"写入新 proceduralEntries 表而非修改 waveDataEntries"其实没发生 —— 它写的是临时 `temp`,原表不落地。
 3. **三张表用 `Debug.LogError` 做控制流**:`TryResolveBossConfig:480/487`、`TryGetProceduralRule:509/514`、`CreateDefaultProgressionConfig:206` 都是"打日志 + return false/Unity 默认值",配置表缺项只在开机日志出现红字,运行时正常玩法不产生日志 —— 缺项的波次会静默不刷 Boss、血量曲线退回 1.0x。
 
-顺带:`Enemy/Elite/EliteModeConfigSO.cs:28` 那个资产**不在 `Resources/` 下**(`Assets/Scripts/Enemy/Elite/`),两条加载路径都拿不到;它的 `enemyHpMultiplier` 与刚启用即被覆写的 `SetStat(StatType.MaxHp)` 使配置倍率失效,`attackSpeedMultiplier`/`projectileCountMultiplier` **从未被读**。当前实际精英规则在 `EnemyDataSO` 的六个 `Elite*` 字段上,语义是 per-enemy 而非全局模式 —— 也就是说"精英模式"这个抽象已经空了,留着一个会 NRE 的空壳(`EliteModeConfigSO.cs:47-49` 对 `snapshot.Set` 无 null 检查)。
+顺带精英模式这段(**2026-12-24 复核更正**,旧版四条结论里三条已失效)。配置类实际在 `Config/Data/EliteModeConfigSO.cs:11`,不存在 `Assets/Scripts/Enemy/Elite/` 这个目录;资产 `Resources/Config/Elite/EliteModeConfig_Default.asset` **是有的**,五个倍率字段都序列化齐全(hp 1.5 / atk 1.3 / move 1.1 / atkSpeed 1.15 / eliteEnemyBonus 1.25)。两条加载路径都通:`Elite/RunDifficultyBootstrap.cs:24` 先取 `gameConfig.EliteModeConfig`、:27 用 `Resources.Load` 兜底,`UI/Panels/MainSceneBattlePageView.cs:281` 走同一条 `Resources.Load`;因为 `GameConfig.asset:24` 的 `eliteModeConfig` 是 `{fileID: 0}`,实际生效的一直是兜底那条。消费点两处:`Enemy/EnemyController.cs:386` 的 `ApplyEliteScaling()`(在 `ApplyScaledStats` 里 :379 调用)与 `Boss/BossController.cs:197`。
+
+旧版那三条"配置失效"的判断都不成立:`ApplyToSnapshot` **有** null 检查(`EliteModeConfigSO.cs:36-39`),不会 NRE;`attackSpeedMultiplier` **被读**(:44 与 :45 各一次,精英加成分支 :52/:53 再叠一次);`projectileCountMultiplier` 全仓 0 命中(该字段从来不存在),`enemyHpMultiplier` 也已改名为 `hpMultiplier`(:14,只读包装 :23)。`hpMultiplier` 也没有被覆写 —— `ApplyScaledStats` 的顺序是 波次缩放(:364-377)→ `ApplyEliteScaling()`(:379)→ `ConfigStatBridge.ApplyToEntityStats`(:380 才写回 `Entity_Stats.majorStats.maxHp`),精英倍率排在最后。`EnemyDataSO` 上则**没有任何** `Elite*` 字段(grep 0 命中):精英标记走运行时 `Enemy.SetEliteFlag`(`EnemySpawnerManager.cs:264`、`EnemyController.cs:87`),组件由 `EnemySpawnerManager.cs:294` 在缺失时 `AddComponent<EliteController>`。
+
+真正的问题是**入口关着**,不是配置空着:`GameConfig.asset:25` 的 `startWithEliteMode: 0` 被 `RunDifficultyBootstrap.cs:31` 原样读进 `RunDifficultyContext.IsEliteMode`,`MainSceneBattlePageView.cs:278` 在进战场前又硬写一次 `IsEliteMode = false`,而 `UI/Panels/MainMenuPanelUI.cs:152` 的精英按钮只打一行 `Debug.Log("[MainMenuPanelUI] 精英模式入口待接 EliteController。")`。于是 `EnemyController.cs:393` 的 `if (RunDifficultyContext.IsEliteMode || eliteEnemy)` 只剩后半边为真 —— **全局精英模式当前根本开不起来,只有被标记的单个精英怪会吃到 `eliteEnemyBonusMultiplier`(默认 1.25x)那一层**。要打开得同时改两处:`GameConfig` 的 `startWithEliteMode`(或把 `eliteModeConfig` 槽位接上真实资产)+ 去掉 `MainSceneBattlePageView.cs:278` 的硬写。
 
 ---
 
@@ -1095,7 +1131,7 @@ int attributeSlots = skillSlot ? totalOptions - 1 : totalOptions;
 **坑**
 1. `TryGrantRepeatedSelection:155` 把"累计次数"与"已花点数"两份账耦合:若 `save.metaSkillBuffSelectionCount[configId]` 被外部改坏(小于 spendCount),条件成立后**只递增 spendCount、不加 selectionCount**,`remaining` 恒 `>=0`,该 configId 的 spendCount 被永久钉在 selectionCount 上。
 2. `SpendCount` 是 `Dictionary<string,int>` 实例字段且**无存档回读**:`GameBootstrapper.cs:516` 只 `new BuffUnlockService()` 后 `Initialize`(仅 TryGet 三个服务),重启后靠 `TryGrantRepeatedSelection` 里 `if (!SpendCount.ContainsKey(configId)) SpendCount[configId] = save.GetMetaSkillBuffSpendCount(configId)`(:144-147) 惰性回填 —— 只有 `GetBuffLevel` 路径不会回填,读出来恒 0。
-3. `BuffUnlockNodeLogic` 的 5 个参数(`perStackPercent`/`upgradePerTier`/`damageScalePercent`/`maxSummonCount`/…)运行时**基本无消费者**,`skillBuffTierSums` 全项目唯一消费方是 Editor 生成器 `Assets/Editor/Config/UpgradeCardCatalogBootstrapMenu.cs:237`;`BuffUnlockTableSO.BuildDefault`(:82) 里的 tier/perStack(33/50 等)与 `BuffUnlockCatalog` 的 `UpgradePerTier=3`/`PerStackPercent=25` **是两套数**,靠生成器对齐,手改任一侧就分叉。
+3. `BuffUnlockNodeLogic` 的 5 个参数(`perStackPercent`/`upgradePerTier`/`damageScalePercent`/`maxSummonCount`/…)运行时**基本无消费者**,`skillBuffTierSums` 全项目唯一消费方是 Editor 生成器 `Assets/Editor/Config/UpgradeCardConfigBootstrapMenu.cs:237`;`BuffUnlockTableSO.BuildDefault`(:82) 里的 tier/perStack(33/50 等)与 `BuffUnlockCatalog` 的 `UpgradePerTier=3`/`PerStackPercent=25` **是两套数**,靠生成器对齐,手改任一侧就分叉。
 
 ### 6.4 两套并行账本:UpgradeCatalogUtility vs UpgradeCardCatalogUtility
 
@@ -1269,7 +1305,7 @@ protected override void RegisterHandlers()
 
 **扩展点 —— 新增一个面板的真实清单(3 个文件)**
 1. `UI/Panels/XxxPanelUI.cs`:继承 `UiPanelBase`,重写 `OnShow/OnHide`,需要监听业务事件就继承 `GameEventSubscriberBase` 并实现两个 handler 方法;
-2. `Core/GameConstants.cs` 的 `UiPanelIds`:加一个 `const string`;
+2. `Core/L0/GameConstants.cs` 的 `UiPanelIds`:加一个 `const string`;
 3. `UIManager.cs`:加一个 `[SerializeField]` 字段 + 在 `BuildRegistry:160` 加一行 `RegisterPanel(...)`(第 4 处若需要状态驱动显隐,还要在 `SyncPanelsToCurrentState` 里加分支)。
    面板 GameObject 需要在场景里手工挂在 Canvas 下并把 `panelId` 填成同一个字符串 —— **没有注册表扫描,三处字符串必须手抄一致**。
 
@@ -1443,7 +1479,7 @@ Mock 回退有四道:config 为 null、`ShouldForceMock()`(编辑器默认 `useM
 | 预算 SO 不存在 | 三条解析路径全落空 → 一行 `LogWarning`,限流/降频/画质/限帧**四件事全部放开** | `Performance/PerformanceManager.cs:213` |
 | 面板 id 对不上 | `ShowPanel` 里 `TryGetValue` 失败就什么都不做 | `UI/UIManager.cs:135` |
 | 总线未就绪就订阅 | `TrySubscribe` 直接 `return`,订阅静默丢失(靠 `Start` 再试一次) | `Events/GameEventSubscriberBase.cs:41` |
-| 退订时 key/handler 为空 | **静默返回**(而订阅同情况 `throw`) | `Core/EventBus.cs:82` vs `:67/:72` |
+| 退订时 key/handler 为空 | **静默返回**(而订阅同情况 `throw`) | `Core/L0/EventBus.cs:82` vs `:67/:72` |
 | 配置校验失败 | `LogError` 打完整报告,**但 `IsInitialized = true` 照样置上,一条都不拦** | `Managers/ConfigManager.cs:79-83` |
 | 背景资源加载失败 | `ApplyBackground` 直接 `return`,旧槽保持空 | `Map/MapManager.cs:209` |
 | 池缺失但 Prefab 在(敌人) | `LogWarning` **每次刷怪一条** + `Instantiate` | `Enemy/EnemySpawnerManager.cs:318` |

@@ -22,8 +22,8 @@
 | `UpgradeManager` | `Upgrade/UpgradeManager.cs` |
 | `RandomRewardManager` | `Upgrade/RandomRewardManager.cs` |
 | `UpgradeApplicator` | `Upgrade/Core/UpgradeApplicator.cs` |
-| `RewardPoolSO` | `Upgrade/Data/RewardPoolSO.cs` |
-| `UpgradeOptionSO` | `Upgrade/Data/UpgradeOptionSO.cs` |
+| `RewardPoolSO` | `Config/Data/RewardPoolSO.cs` |
+| `UpgradeOptionSO` | `Config/Data/UpgradeOptionSO.cs` |
 | `BuffDataSO` | `Config/Data/BuffDataSO.cs` |
 | `UpgradePanelUI` | `UI/Panels/UpgradePanelUI.cs` |
 

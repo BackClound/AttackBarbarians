@@ -12,7 +12,7 @@
 ## 场景挂载
 1. `GameSystems` 上添加 `ProjectileManager`（或由 `GameBootstrapper` 自动 AddComponent）。
 2. `PoolManager` 中保留 Key `Bullet`，Prefab 为 `Assets/Prefabs/SkillObject/Bullet.prefab`（根节点挂 `ProjectileController`）。
-3. 可选：`Assets/Resources/Config/Projectile/Projectile_Default.asset` 拖入 `ProjectileManager.defaultProjectileData`。
+3. 可选：`Assets/Resources/Config/Projectile/Projectile_BulletData.asset` 拖入 `ProjectileManager.defaultProjectileData`。
 
 ## 测试步骤
 1. 进入 `BattleScene`，确认 `GameBootstrapper` 已引导。

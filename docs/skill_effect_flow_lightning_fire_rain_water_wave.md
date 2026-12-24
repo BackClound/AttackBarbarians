@@ -6,7 +6,7 @@
 
 ## 相关代码入口
 
-- 技能类型枚举：`Assets/Scripts/SkillSystem/Data/SkillType.cs`
+- 技能类型枚举：`Assets/Scripts/Contracts/SkillType.cs`
 - 技能配置资产：`Assets/Resources/Config/Skill/SkillData_Lightning.asset`、`SkillData_FireRain.asset`、`SkillData_WaterWave.asset`
 - 技能运行时管理：`Assets/Scripts/SkillSystem/Core/SkillManager.cs`
 - 技能上下文：`Assets/Scripts/SkillSystem/Core/SkillContext.cs`

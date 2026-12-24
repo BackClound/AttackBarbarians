@@ -31,12 +31,12 @@
 
 | 类 | 路径 | 职责 |
 |----|------|------|
-| `GameBootstrapper` | `Core/GameBootstrapper.cs` | 启动引导、Manager 注册、Tick |
-| `ServiceLocator` | `Core/ServiceLocator.cs` | 服务定位 |
+| `GameBootstrapper` | `Core/App/GameBootstrapper.cs` | 启动引导、Manager 注册、Tick |
+| `ServiceLocator` | `Core/L0/ServiceLocator.cs` | 服务定位 |
 | `GameManager` | `Managers/GameManager.cs` | 状态机门面 |
-| `GameStateMachine` | `Core/GameStateMachine.cs` | 状态转换、timeScale |
+| `GameStateMachine` | `Core/L0/GameStateMachine.cs` | 状态转换、timeScale |
 | `GameFlowManager` | `Managers/GameFlowManager.cs` | 波次→升级流程编排 |
-| `EventBus` | `Core/EventBus.cs` | 事件总线 |
+| `EventBus` | `Core/L0/EventBus.cs` | 事件总线 |
 | `GameEvents` | `Events/GameEvents.cs` | 类型化事件 API |
 | `MonoSingleton<T>` | `Core/Singleton/` | 单例基类 |
 

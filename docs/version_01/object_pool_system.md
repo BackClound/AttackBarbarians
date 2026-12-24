@@ -94,6 +94,6 @@ Despawn: OnDespawn → inactive
 
 ## 后续任务
 
-- 创建并版本管理 `Assets/Resources/Config/PoolConfig.asset`（可选）。
+- 创建并版本管理 `Assets/Resources/Config/Pool/PoolConfig.asset`（可选）。
 - Wave/Spawner 统一走配置表驱动池 Key。
 - 为 `SkillShoot` 的 bullet spawn 波次评估是否池化。

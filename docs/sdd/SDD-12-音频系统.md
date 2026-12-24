@@ -20,8 +20,8 @@ BGM/SFX 双通道、对象池播放、订阅 `GameEvents` 按状态切 BGM，读
 | 类 | 路径 |
 |----|------|
 | `AudioManager` | `Audio/AudioManager.cs` |
-| `AudioDatabaseSO` | `Audio/AudioDatabaseSO.cs` |
-| `AudioConfigSO` | `Audio/AudioConfigSO.cs` |
+| `AudioDatabaseSO` | `Config/Data/AudioDatabaseSO.cs` |
+| `AudioConfigSO` | `Config/Data/AudioConfigSO.cs` |
 | `AudioSourcePool` | `Audio/AudioSourcePool.cs` |
 
 ---

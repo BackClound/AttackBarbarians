@@ -382,7 +382,7 @@ public static class RunProgressionContext
 
 | 优先级 | 文件 | 改动 |
 |--------|------|------|
-| P0 | `EnemyStatScaling.cs` | `ApplyMultiplier` 改为 `ApplyWaveScaling(snapshot, wave, cfg)`，分属性调用 |
+| P0 | `Enemy/EnemyController.cs:515`（`EnemyStatScaling` 是声明在该文件内的 static class，**没有同名 .cs 文件**） | `ApplyMultiplier`（`:596`）改为 `ApplyWaveScaling(snapshot, wave, cfg)`，分属性调用 |
 | P0 | `PlayerController.cs` | `GetNeedExperienceForCurrentLevel` 使用 `GetNeedExperience(L, …)`（与波次无关） |
 | P0 | `EnemyController.cs` | `GetExperienceReward` 乘以 `GetKillExperience` 波次倍率 |
 | P0 | `WaveManager.cs` | `GetEffectiveSpawnInterval/MaxSpawnCount` 改用计算器；`StartWave` 更新 `RunProgressionContext` |

@@ -17,7 +17,7 @@ PlayerTargetScanner / ProjectileController / EnemyController
 
 ## 场景挂载
 1. **GameSystems** 添加 `CollisionManager`（`GameBootstrapper` 可自动 AddComponent）。
-2. 确认 `Assets/Resources/Config/Collision/Collision_Default.asset` 存在（Layer：Enemy=256，Wall=512，与 BattleScene 一致）。
+2. 确认 `Assets/Resources/Config/Collision/CollisionData_Default.asset` 存在（Layer：Enemy=256，Wall=512，与 BattleScene 一致）。
 3. 可选：敌人子节点挂 `CollisionProfile`（Role=WallSensor），覆盖 `attackCheck` 探测点。
 
 ## 状态机架构（Player / Enemy）

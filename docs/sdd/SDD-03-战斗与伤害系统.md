@@ -32,7 +32,7 @@
 |----|------|
 | `DamageSystem` | `Damage/DamageSystem.cs` |
 | `DamagePipeline` | `Damage/DamagePipeline.cs` |
-| `DamageCalculationSO` | `Damage/DamageCalculationSO.cs` |
+| `DamageCalculationSO` | `Config/Data/DamageCalculationSO.cs` |
 | `AutoAttackController` | `AutoAttack/AutoAttackController.cs` |
 | `ProjectileManager` | `Projectile/ProjectileManager.cs` |
 | `CollisionManager` | `Collision/CollisionManager.cs` |

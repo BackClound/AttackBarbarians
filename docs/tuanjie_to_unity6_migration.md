@@ -75,7 +75,7 @@ find Assets/Scripts/_Assemblies -maxdepth 1 -iname "AB.meta" -type f     # 有�
 
 凡是名字以 `.meta` 结尾的目录,都会被按后缀判断的工具(包括 Unity 自己的 meta 扫描)误认成 meta 文件,这次的两条报错就是这么来的——所以**必须改名,清 Library 没用来根治**。
 
-> 更正早先版本里的说法:「只改目录名、一行代码都不用改」是错的。[AssemblyMigrationCatalog.cs](../Assets/Scripts/Core/AssemblyMigrationCatalog.cs) 的 `GetAsmdefPath()` 按 `{AssembliesRoot}/{assemblyName}/{assemblyName}.asmdef` 拼路径,隐含了「目录名 == 程序集名」这条不变式;只改目录会让它指向不存在的路径。因此这次把**目录、asmdef 文件名、程序集名一起改成 `AB.MetaGame`**,不变式继续成立,不需要为此加特例。
+> 更正早先版本里的说法:「只改目录名、一行代码都不用改」是错的。[AssemblyMigrationCatalog.cs](../Assets/Scripts/Core/L0/AssemblyMigrationCatalog.cs) 的 `GetAsmdefPath()` 按 `{AssembliesRoot}/{assemblyName}/{assemblyName}.asmdef` 拼路径,隐含了「目录名 == 程序集名」这条不变式;只改目录会让它指向不存在的路径。因此这次把**目录、asmdef 文件名、程序集名一起改成 `AB.MetaGame`**,不变式继续成立,不需要为此加特例。
 
 ```bash
 git mv Assets/Scripts/_Assemblies/AB.Meta         Assets/Scripts/_Assemblies/AB.MetaGame

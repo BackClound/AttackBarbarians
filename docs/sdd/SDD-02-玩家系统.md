@@ -33,7 +33,7 @@
 | `PlayerController` | `Player/PlayerController.cs` | 配置、扫描、经验、属性刷新 |
 | `PlayerRuntimeStats` | `Player/PlayerRuntimeStats.cs` | 多源修正合并 |
 | `PlayerTargetScanner` | `Player/PlayerTargetScanner.cs` | 射程内索敌 |
-| `PlayerTargetPolicy` | `Player/PlayerTargetPolicy.cs` | 目标策略枚举 |
+| `PlayerTargetPolicy` | `Contracts/PlayerTargetPolicy.cs` | 目标策略枚举 |
 | `PlayerExperienceService` | `Player/PlayerExperienceService.cs` | 击杀经验 |
 | `PlayerDataSO` | `Config/Data/PlayerDataSO.cs` | 基础配置 |
 
@@ -41,7 +41,7 @@
 
 ## 4. 属性模型
 
-### StatType（`Stats/StatType.cs`）
+### StatType（`Contracts/StatType.cs`）
 
 MaxHp · MoveSpeed · AttackSpeed · Damage · CritChance · CritPower · Armor · ArmorReduce · 元素伤害 · AttackRadius（独立字段）
 
@@ -64,7 +64,7 @@ PlayerDataSO.baseStats
 | 状态 | 文件 | 行为 |
 |------|------|------|
 | Idle | `PlayerIdleState.cs` | 待机 |
-| Shoot | `PlayerShootState.cs` | 射击动画倍率 |
+| ~~Shoot~~ | ~~`PlayerShootState.cs`~~ | **2026-12-24 复核：该文件已在 `70efc91 重构Animation架构` 中删除，`Assets/Scripts/Player/` 下现存只有 `PlayerState.cs` / `PlayerIdleState.cs` / `PlayerDeadState.cs`。射击不再是一个状态。** |
 | Dead | `PlayerDeadState.cs` | 死亡锁定 |
 
 **注意**：实际射击由 `SkillShoot` 驱动，不依赖 `OnAnimAttackTrigger`。

@@ -9,7 +9,7 @@
 ```
 
 - **门面**：`Assets/Scripts/Events/GameEvents.cs`（唯一推荐发布入口）
-- **总线**：`Assets/Scripts/Core/EventBus.cs`（Bootstrap 注册，不挂载）
+- **总线**：`Assets/Scripts/Core/L0/EventBus.cs`（Bootstrap 注册，不挂载）
 - **负载**：`Assets/Scripts/Events/GameEventArgs.cs`、`GameStateChange`（GameManager）
 - **订阅模板**：`Assets/Scripts/Events/GameEventSubscriberBase.cs`
 
