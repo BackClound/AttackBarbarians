@@ -238,9 +238,9 @@ public static class MetaRewardPageBuilder
         button.targetGraphic = background;
 
         Image icon = CreatePlainImage(background.rectTransform, "IconImage", new Vector2(-360f, 8f), new Vector2(78f, 78f), accent, stretch: false);
-        TMP_Text titleText = CreateText(background.rectTransform, "TitleText", title, 26, TextWhite, TextAlignmentOptions.MiddleLeft, new Vector2(-150f, 28f), new Vector2(320f, 40f));
-        TMP_Text timerText = CreateText(background.rectTransform, "TimerText", "--:--:--", 22, NeonGreen, TextAlignmentOptions.MiddleLeft, new Vector2(-150f, -22f), new Vector2(320f, 34f));
-        TMP_Text statusText = CreateText(background.rectTransform, "StatusText", "累计中", 24, NeonGold, TextAlignmentOptions.MiddleRight, new Vector2(300f, 0f), new Vector2(240f, 44f));
+        TMP_Text titleText = CreateText(background.rectTransform, "TitleText", title, 26, TextWhite, TextAlignmentOptions.MidlineLeft, new Vector2(-150f, 28f), new Vector2(320f, 40f));
+        TMP_Text timerText = CreateText(background.rectTransform, "TimerText", "--:--:--", 22, NeonGreen, TextAlignmentOptions.MidlineLeft, new Vector2(-150f, -22f), new Vector2(320f, 34f));
+        TMP_Text statusText = CreateText(background.rectTransform, "StatusText", "累计中", 24, NeonGold, TextAlignmentOptions.MidlineRight, new Vector2(300f, 0f), new Vector2(240f, 44f));
         UI_RedDot redDot = CreateRedDot(background.rectTransform, new Vector2(420f, 50f));
 
         GeneralRewardCardPanel row = background.gameObject.AddComponent<GeneralRewardCardPanel>();
