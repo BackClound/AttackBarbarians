@@ -453,7 +453,11 @@ public static class UpgradeCardConfigBootstrapMenu
             1);
     }
 
-    /// <summary>更新单个商店商品的 rewardConfigId 与 rewardAmount。</summary>
+    /// <summary>
+    /// 更新单个商店商品的奖池引用（<c>rewardConfigId</c>）与抽取次数（<c>drawCount</c>）。
+    /// 只写这两个字段：<c>rewardAmount</c> 是货币数额，归 <c>Shop → Create Default Shop Assets</c> 管，
+    /// 在这里写回去就又回到「把 800 金币当成 800 次抽取」的双语义。
+    /// </summary>
     /// <param name="configId">商品 ID。</param>
     /// <param name="poolConfigId">奖池 ID。</param>
     /// <param name="drawCount">抽取次数。</param>
@@ -464,12 +468,21 @@ public static class UpgradeCardConfigBootstrapMenu
         ShopItemSO item = AssetDatabase.LoadAssetAtPath<ShopItemSO>(path);
         if (item == null)
         {
+            Debug.LogWarning($"[UpgradeCardConfigBootstrap] 未找到商品资产 {path}，奖池 {poolConfigId} 未写入。");
             return;
         }
 
         SerializedObject so = new SerializedObject(item);
-        so.FindProperty("rewardConfigId").stringValue = poolConfigId;
-        so.FindProperty("rewardAmount").longValue = drawCount;
+        SerializedProperty poolProp = so.FindProperty("rewardConfigId");
+        SerializedProperty drawProp = so.FindProperty("drawCount");
+        if (poolProp == null || drawProp == null)
+        {
+            Debug.LogError($"[UpgradeCardConfigBootstrap] {path} 缺少 rewardConfigId / drawCount 字段，未更新。");
+            return;
+        }
+
+        poolProp.stringValue = poolConfigId;
+        drawProp.intValue = drawCount;
         so.ApplyModifiedPropertiesWithoutUndo();
         EditorUtility.SetDirty(item);
     }

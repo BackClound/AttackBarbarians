@@ -21,4 +21,5 @@ MonoBehaviour:
   refreshPeriod: 0
   rewardType: 0
   rewardAmount: 1
+  drawCount: 1
   rewardConfigId: upgrade_card_pool.shop_crate_common

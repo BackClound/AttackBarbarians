@@ -29,7 +29,7 @@
 - ⇒ **严禁手改 `.unity` / `.prefab` 的 YAML**。场景接线类需求的交付形态是：builder 代码 + 菜单路径 + 验收步骤，由用户跑一次菜单后再提交场景资产。别承诺「场景已改好」。
 - 危险菜单：
   - `UI → Create MainScene` 全量重建，会覆盖商城页 / 科技页的既有增量。
-  - `Shop → Create Default Shop Assets` 会把宝箱 `rewardAmount` 写成金币数额 → 普通箱单抽发 800 张升级卡（TODO 已知缺陷 1 / Fix-3）。
+  - `Shop → Create Default Shop Assets` 会把宝箱 `rewardAmount` 无条件写成金币/钻石数额。Fix-3（2026-12-24）已把抽卡次数拆进 `ShopItemSO.drawCount`，重跑不再多发卡；但该菜单**不写** `rewardConfigId`，补奖池引用得跑 `Upgrade Card → Create All Upgrade Cards & Reward Pools`。
 - builder 三条规约：
   - 组件挂在**常驻激活的宿主节点**，显隐交给序列化的 `root` 子节点（多个 Presenter 的 `Awake` 里调 `Hide()`，挂默认隐藏节点会导致首次不弹窗且 `OnEnable` 订阅永不发生）。
   - 同名节点先 `DestroyImmediate` 再建，保证重跑幂等。
@@ -86,3 +86,4 @@
 2. **你要做什么** — 需要跑的菜单 / 需要看的场景，没有就写「无」。
 3. **怎么算通过** — 可验证的判据。
 4. **没做的** — 本轮故意留下的。
+5. **commit message** - 针对于该笔改动的提交信息

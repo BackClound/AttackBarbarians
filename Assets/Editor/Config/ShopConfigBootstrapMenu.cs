@@ -49,6 +49,9 @@ public static class ShopConfigBootstrapMenu
             purchaseLimit: 5,
             ShopRefreshPeriod.None);
 
+        // 补给箱的 rewardAmount 是货币数额（金币/水晶），不再兼任发卡次数；
+        // 发卡次数在 ShopItemSO.drawCount，由 Upgrade Card → Create All Upgrade Cards & Reward Pools 写入。
+        // 注意：ShopManager.GrantReward 的宝箱分支目前只发升级卡，这笔货币并未到账，是否附带货币待产品定（见 docs/TODO.md）。
         ShopItemSO crateCommonSingle = CreateOrUpdateItem(
             GameConstants.ConfigIds.ShopCrateCommonSingle,
             "普通补给箱·单抽",
@@ -173,7 +176,8 @@ public static class ShopConfigBootstrapMenu
     /// <param name="priceCurrency">价格货币。</param>
     /// <param name="priceAmount">价格数量。</param>
     /// <param name="rewardType">奖励类型。</param>
-    /// <param name="rewardAmount">奖励数量。</param>
+    /// <param name="rewardAmount">货币奖励数量；宝箱类商品的升级卡抽取次数不在这里写，
+    /// 由 <c>Upgrade Card → Create All Upgrade Cards &amp; Reward Pools</c> 写入 <c>drawCount</c>。</param>
     /// <param name="purchaseLimit">购买上限。</param>
     /// <param name="refreshPeriod">刷新周期。</param>
     private static ShopItemSO CreateOrUpdateItem(

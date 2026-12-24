@@ -141,9 +141,7 @@ public class ShopManager : MonoBehaviour, IGameSystem
             return false;
         }
 
-        bool hasUpgradeCardReward = item.RewardType == ShopRewardType.UpgradeCard ||
-            (!string.IsNullOrWhiteSpace(item.RewardConfigId) && IsCrateItem(item.ConfigId));
-        if (item.RewardAmount <= 0 && !hasUpgradeCardReward)
+        if (item.RewardAmount <= 0 && !GrantsUpgradeCard(item))
         {
             failureReason = "商品奖励配置无效";
             reason = ShopPurchaseFailedReason.InvalidConfiguration;
@@ -577,17 +575,40 @@ public class ShopManager : MonoBehaviour, IGameSystem
     /// <returns>发奖成功返回 true，否则 false。</returns>
     private bool GrantReward(ShopItemSO item)
     {
-        if (item.RewardType == ShopRewardType.UpgradeCard)
+        if (GrantsUpgradeCard(item))
         {
-            return GrantUpgradeCardReward(item.RewardConfigId, (int)item.RewardAmount);
-        }
-
-        if (!string.IsNullOrWhiteSpace(item.RewardConfigId) && IsCrateItem(item.ConfigId))
-        {
-            return GrantUpgradeCardReward(item.RewardConfigId, (int)Mathf.Max(1, item.RewardAmount));
+            return GrantUpgradeCardReward(item.RewardConfigId, ResolveDrawCount(item));
         }
 
         return GrantRewardType(item.RewardType, item.RewardAmount);
+    }
+
+    /// <summary>
+    /// 判断商品是否以升级卡作为奖励：奖励类型显式为升级卡，或宝箱类商品配了奖池引用。
+    /// </summary>
+    /// <param name="item">商品配置。</param>
+    /// <returns>发放升级卡时返回 true。</returns>
+    private static bool GrantsUpgradeCard(ShopItemSO item) =>
+        item.RewardType == ShopRewardType.UpgradeCard ||
+        (item.HasRewardConfig && IsCrateItem(item.ConfigId));
+
+    /// <summary>
+    /// 读取商品的升级卡抽取次数。只取 <see cref="ShopItemSO.DrawCount"/>，
+    /// 绝不回落到 <c>RewardAmount</c>（那是货币数额，历史缺陷即把 800 金币当成 800 次抽取）。
+    /// 未配置时按 1 次兜底并报错，避免静默发 0 张让已扣费的购买空转。
+    /// </summary>
+    /// <param name="item">商品配置。</param>
+    /// <returns>抽取次数，至少为 1。</returns>
+    private static int ResolveDrawCount(ShopItemSO item)
+    {
+        int drawCount = item.DrawCount;
+        if (drawCount <= 0)
+        {
+            Debug.LogError($"[ShopManager] {item.ConfigId} 未配置 drawCount，按 1 次抽取兜底，请在商品资产里补齐。");
+            drawCount = 1;
+        }
+
+        return drawCount;
     }
 
     /// <summary>

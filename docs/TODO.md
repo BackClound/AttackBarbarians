@@ -1,6 +1,6 @@
 # 升级卡系统 — 待办事项
 
-> 最后更新：2026-12-24（Fix-1 场景资产已落盘复核通过；Fix-2 用卡出口代码已落地，属性卡每级加成待跑菜单。上一版为 2026-12-23 的逐条复核）
+> 最后更新：2026-12-24（Fix-3 已完成：`rewardAmount` 与 `drawCount` 分字段，4 个宝箱资产已补 `drawCount`；同日 Fix-1 场景资产已落盘复核通过、Fix-2 用卡出口代码已落地，属性卡每级加成待跑菜单。上一版为 2026-12-23 的逐条复核）
 > 范围：升级卡数据、奖励发放、各场景领取页面
 
 ---
@@ -9,7 +9,7 @@
 
 系统此前的形态是「**只进不出的抽卡器**」：抽取、发放、爆率预览、展示全都通了，但没有任何消费端——卡用不掉、卡上的效果载荷没人读、配套的存档字段连写入方都不存在。
 
-2026-12-24 之后：**出口已经打通**（`UpgradeCardManager.TryUseCard` 扣卡并写 `skillLevels` / `attributeBaseLevels`，`PlayerRuntimeStats` 会读属性等级），剩下的缺口是**用卡的 UI 入口（Fix-6 背包）**与**属性卡每级加成数值待跑菜单写入**。
+2026-12-24 之后：**出口已经打通**（`UpgradeCardManager.TryUseCard` 扣卡并写 `skillLevels` / `attributeBaseLevels`，`PlayerRuntimeStats` 会读属性等级），**宝箱发卡数与金币数额已分字段**（Fix-3：`ShopItemSO.drawCount` 只管抽卡次数），剩下的缺口是**用卡的 UI 入口（Fix-6 背包）**与**属性卡每级加成数值待跑菜单写入**。
 
 下面的 23 项计数是 2026-12-23 的快照，未随本轮更新。
 
@@ -63,12 +63,16 @@
   4. 无 UI 入口时的自证路径：Play 模式选中 `GameSystems` 上的 `UpgradeCardManager` 组件 → 右键 `Debug/Use One Upgrade Card`（[UpgradeCardManager.cs:295](Assets/Scripts/UpgradeCard/UpgradeCardManager.cs#L295)）→ Console 打印两张卡的成功/失败文案与剩余库存。
 - **还剩**：用卡的 UI 入口没有（背包在 Fix-6），`UpgradeCard.Used` 目前零订阅者；属性等级无上限；`upgradeCardPopup` 仍是死字段（Fix-1 备注）。
 
-### Fix-3 · 拆开 `rewardAmount` 的双语义（防炸，改动很小可以提前做）
+### Fix-3 · 拆开 `rewardAmount` 的双语义 —— ✅ 代码 + 资产已落地（2026-12-24），剩 Play 模式验收
 
-- **现状**：[ShopManager.cs:585-587](Assets/Scripts/Shop/ShopManager.cs#L585-L587) 对宝箱类商品是 `GrantUpgradeCardReward(item.RewardConfigId, Mathf.Max(1, item.RewardAmount))`，即**把 `rewardAmount` 当抽卡次数消费**；而 [ShopConfigBootstrapMenu.cs:56-86](Assets/Editor/Config/ShopConfigBootstrapMenu.cs#L56-L86) 给同样这 4 个宝箱硬写的是金币/钻石数额 800 / 8000 / 10 / 100，并在 `:207` 无条件落盘。当前资产值恰好是 1/10/1/10（升级卡菜单跑得晚），**一旦有人跑一次 `Shop → Create Default Shop Assets`，普通箱单抽立刻发 800 张卡**。
-- **改动点**：`ShopItemSO` 新增 `drawCount` 字段；`GrantReward` 的两个宝箱分支改读 `drawCount`；两个 bootstrap 各自只写自己负责的字段。
-- **验收**：先跑 Shop bootstrap 再跑 Upgrade Card bootstrap，普通箱单抽仍发 1 张、十连仍 10 张；金币/钻石发放数值不受影响。
-- **同时纠正**：原任务 3「执行 `Shop → Create Default Shop Assets` 后再次执行升级卡菜单」这条**别再照做**——`ShopConfigBootstrapMenu` 里 grep `rewardConfigId` 0 命中，重跑它不会补上奖池引用，只会把 `rewardAmount` 打回金币数额。
+- **原现状**：修复前 `ShopManager.GrantReward` 的宝箱分支写作 `GrantUpgradeCardReward(item.RewardConfigId, Mathf.Max(1, item.RewardAmount))`（见 `88b8412` 版本的 ShopManager.cs），即**把 `rewardAmount` 当抽卡次数消费**；而 [ShopConfigBootstrapMenu.cs:55-90](Assets/Editor/Config/ShopConfigBootstrapMenu.cs#L55-L90) 给同样这 4 个宝箱硬写的是金币/钻石数额 800 / 8000 / 10 / 100，并在 `:211` 无条件落盘。修复前资产里 `rewardAmount` 恰好是 1/10/1/10（升级卡菜单跑得晚），**任何人跑一次 `Shop → Create Default Shop Assets`，普通箱单抽立刻发 800 张卡**。
+- **改动点**：
+  1. [ShopItemSO.cs:26](Assets/Scripts/Config/Data/ShopItemSO.cs#L26) 新增 `drawCount`（int，默认 1）+ `DrawCount` / `HasRewardConfig`（`:53` `:59`）；`rewardAmount` 的注释改为「只表示货币数额」。
+  2. [ShopManager.cs:576-612](Assets/Scripts/Shop/ShopManager.cs#L576-L612)：原来两个发卡分支合并成一个，判据抽成 `GrantsUpgradeCard(item)`（`rewardType == UpgradeCard` 或「宝箱 + 配了奖池引用」），次数只读 `ResolveDrawCount(item)` → `item.DrawCount`，**不再回落 `RewardAmount`**；`drawCount <= 0` 时 `LogError` 并按 1 次兜底（`TryGrantFromPool` 对 `drawCount <= 0` 直接 return false，会让已扣钻石的购买静默不发奖，所以不能返回 0）。`CanPurchase`（`:144`）复用同一判据。
+  3. 两个 bootstrap 各写各的字段：[UpgradeCardConfigBootstrapMenu.cs:464](Assets/Editor/Config/UpgradeCardConfigBootstrapMenu.cs#L464) `UpdateShopItem` 改写 `rewardConfigId` + `drawCount`，**不再写 `rewardAmount`**（两个 `FindProperty` 都加了空引用 `LogError`，商品资产缺失时改为 `LogWarning`——`ShopAdCrate*` 两个资产至今不存在，正好被这条日志暴露）；[ShopConfigBootstrapMenu.cs:52-54](Assets/Editor/Config/ShopConfigBootstrapMenu.cs#L52-L54) 继续只写 `rewardAmount`，并在注释里写明发卡数归 `drawCount`、`CreateOrUpdateItem` 的 param 注释同步（`:179`）。
+  4. 4 个宝箱资产已补 `drawCount: 1 / 10 / 1 / 10`（`Assets/Resources/Config/Shop/ShopItem_shop_crate_*.asset`），与菜单输出一致，不跑菜单也不会退化成 1 张。
+- **验收**：先跑 `Shop → Create Default Shop Assets` 再跑 `Upgrade Card → Create All Upgrade Cards & Reward Pools`，普通箱单抽仍发 1 张、十连仍 10 张；金币/钻石发放数值不受影响（宝箱路径本来就不发货币，见「已知缺陷」第 12 条）。反向顺序跑一遍，发卡数应完全相同。
+- **顺带纠正**：原任务 3「执行 `Shop → Create Default Shop Assets` 后再次执行升级卡菜单」这条现在**可以放心做**了——但重跑 Shop 菜单仍然不会补奖池引用（`ShopConfigBootstrapMenu` 里 grep `rewardConfigId` 0 命中），补引用只能靠升级卡菜单。
 
 ### Fix-4 · 13 张升级卡正式图标
 
@@ -86,7 +90,7 @@
 
 - 升级卡背包：库存查看 + 技能卡/属性卡筛选。数据源 `upgradeCardInventory` 已就绪，但 `GetCardCount` / `GetAllUpgradeCards` 在 UI 层零消费者。注意 `TechBuffUnlockCardBagPanel` 类型硬绑 `BuffUnlockInventorySlot`，**不能**当升级卡背包复用；可复用的只有 `UpgradeCardDisplayView`。
 - 在线奖励计时：`MetaRewardService.Tick` 每帧累加在线秒数但**不广播任何事件**，UI 只在别的事件（资源/商店/签到）顺带刷新，所以主城倒计时会停在原地。补一个 Coroutine 或在服务里按秒广播。
-- `ConfigValidator`：两个 SO 的 `CollectValidationErrors` override **已经写好了**，但 `ValidateDatabase` 的类别清单里没有升级卡，导致 override 是永不被调用的死代码。把它们接进 `ValidateEntries` 即完成本条；再补「卡是否被任何奖池引用」的反向孤儿检查与 `weight == 0` 检查（目前 `Mathf.Max(1, weight)` 静默钳制，不报错）。
+- `ConfigValidator`：两个 SO 的 `CollectValidationErrors` override **已经写好了**，但 `ValidateDatabase` 的类别清单里没有升级卡，导致 override 是永不被调用的死代码。把它们接进 `ValidateEntries` 即完成本条；再补「卡是否被任何奖池引用」的反向孤儿检查与 `weight == 0` 检查（目前 `Mathf.Max(1, weight)` 静默钳制，不报错）。接线时顺带把商店也带上——`ShopItemSO.CollectValidationErrors` 同样不在清单里，Fix-3 新加的 `drawCount` 校验现在不生效，见「已知缺陷」第 13 条。
 
 ---
 
@@ -116,7 +120,7 @@
 
 ### 已完成
 - [x] `MetaRewardService`：在线时长、离线巡逻、抽奖、通关奖励（四路发卡 + 红点查询接口都通）
-- [x] 商城宝箱：`ShopManager` 读取 `rewardConfigId` 奖池随机发卡（注意 `rewardAmount` 语义冲突，见 Fix-3）
+- [x] 商城宝箱：`ShopManager` 读取 `rewardConfigId` 奖池随机发卡（发卡次数改由 `ShopItemSO.drawCount` 决定，与 `rewardAmount` 无关，见 Fix-3）
 - [x] 七日签到：`DailyRewardEntrySO` 支持 `upgradeCardPoolConfigId`
 - [x] 战斗结算：`RunRewardSettlementSO` 支持 `upgradeCardDrawCount`
 - [x] `MainSceneRewardPanel` 接入真实计时与红点（只读不领，领取在 `MainSceneBattlePageView`；倒计时刷新问题见 Fix-6）
@@ -138,7 +142,7 @@
 - [ ] 在线奖励计时改为独立 Coroutine 实时刷新 → Fix-6
 - [ ] 抽奖系统扩展：多抽、保底、`SaveData.gachaPityCounter`（全项目 C# 0 命中，只在文档里出现过）→ 依赖经济数值方案，暂不进本轮
 - [ ] 广告免费宝箱发卡时同步触发升级卡弹窗 —— 半完成：发卡 + 弹 `ShopCrateRewardPopupPanel` 已通，但 drawCount 在 `ShopManager` 里硬编码 1，且 `ShopItem_shop_ad_crate_*.asset` 资产并不存在（靠 configId 字符串硬编码选池绕过）→ Fix-1 后顺手补
-- [x] ~~重新执行 `Shop Config Bootstrap` 与 `Achievement & Daily Reward Bootstrap` 以写入宝箱/签到奖池引用~~ —— 值已落盘（4/4 宝箱 `rewardConfigId`、7/7 签到 `upgradeCardPoolConfigId` 且第 7 天 = 2），且**这条指的菜单是错的**：`ShopConfigBootstrapMenu` 不写 `rewardConfigId`，重跑它反而会打回 `rewardAmount`。见 Fix-3。
+- [x] ~~重新执行 `Shop Config Bootstrap` 与 `Achievement & Daily Reward Bootstrap` 以写入宝箱/签到奖池引用~~ —— 值已落盘（4/4 宝箱 `rewardConfigId`、7/7 签到 `upgradeCardPoolConfigId` 且第 7 天 = 2），且**这条指的菜单是错的**：`ShopConfigBootstrapMenu` 不写 `rewardConfigId`，补引用得跑升级卡菜单。Fix-3 之后重跑 Shop 菜单只剩「把 `rewardAmount` 写成货币数额」这一件事，不再影响发卡数。
 
 ---
 
@@ -148,9 +152,9 @@
 - [x] ~~确认 `GameSystems` 物体已挂载 `UpgradeCardManager`、`MetaRewardService`~~ → 功能上不阻塞：`GameBootstrapper` 的 `ResolveOrCreate` 在 prefab 没挂时会运行时 `AddComponent` 兜底，序列化字段回落 C# 默认值，而奖池 ID 默认值本就等于常量
 - [x] ~~执行 `Upgrade Card → Create All Upgrade Cards & Reward Pools`~~ → 资产已全部存在
 - [x] ~~执行 `Meta → Create Default Achievement & Daily Reward Assets`~~ → 7 条签到均已写入奖池
-- [ ] 执行 `Shop → Create Default Shop Assets` 后再次执行升级卡菜单 —— **不要照做**，见 Fix-3（会写成单抽发 800 张卡）
+- [ ] 回归验证两个 bootstrap 的执行顺序：先 `Shop → Create Default Shop Assets` 再 `Upgrade Card → Create All Upgrade Cards & Reward Pools`，然后反序再跑一遍，两次结果里宝箱发卡数必须一致（Fix-3 之后这条不再危险，但也别照旧当作补引用的手段——Shop 菜单始终不写 `rewardConfigId`）
 - [ ] 验证各来源发卡（7 条通路目前只通 4 条）：
-  - [x] 商城普通/高级宝箱单抽与十连 —— 通，注意十连没有独立代码，等价于 `RewardAmount = 10`
+  - [x] 商城普通/高级宝箱单抽与十连 —— 通，注意十连没有独立代码，等价于 `drawCount = 10`
   - [x] 主场景在线 / 离线 / 通关奖励卡片 —— 发卡通，**无弹窗**
   - [ ] 幸运抽奖按钮 —— 点了只亮红点，领不到（唯一调用点未入场景）→ Fix-1
   - [ ] 七日签到（第 7 日应额外抽 2 张）—— 发放逻辑已配好，但面板未进场景，打不开 → Fix-5
@@ -161,7 +165,7 @@
 
 ## 已知缺陷（本轮复核挖到，TODO 之外）
 
-1. **`rewardAmount` 双语义，跑一次 Shop bootstrap 就炸发卡数** → Fix-3，优先级最高、改动最小。
+1. ~~**`rewardAmount` 双语义，跑一次 Shop bootstrap 就炸发卡数**~~ → **Fix-3 已修**（2026-12-24）：抽卡次数改读新增的 `ShopItemSO.drawCount`，`rewardAmount` 归还货币语义；拆完之后暴露出新问题，见第 12 条。
 2. `GameOverPanelUI` 除标题外 7 个字段在 `BattleScene.unity` 里全未绑定，结算面板目前只显示标题（`BattleSceneUiBuilder` 的通用 overlay 工厂只写 `headerText`）→ Fix-5。
 3. `UIManager.dailyRewardPanel` 在 `BattleScene.unity` 里是 `{fileID: 0}`，`MainMenuPanelUI` 的签到入口 `ShowPanel("ui.sign_in")` 因未注册而无效 → Fix-5。
 4. `AchievementManager.GrantReward` 完全不发升级卡：`MapRewardToCurrency` 的 `_ => CurrencyType.Gold` 会把 `RewardType = UpgradeCard` 的成就**静默发成金币**，无警告无日志。
@@ -172,6 +176,8 @@
 9. **同一个节点上的 `root: {fileID: 1314022816}` 指向自己且 `m_IsActive: 0`**：`ShopCrateRewardPopupPanel` 组件挂在默认隐藏节点上，`Awake`（内含 `Hide()`）推迟到首次 `Show()` 才执行并立刻把弹窗关掉，**第一次抽卡不弹窗、第二次起才正常**。修法见 Fix-1 备注的宿主/Root 分层。**2026-12-24 复核：仍在**（Fix-1 新增的两个宿主已按分层写法落盘，只有这个旧弹窗没改）。
 10. MainScene 里的弹窗宿主（`ShopCrateRewardPopup` 与 Fix-1 新增的两个）都挂在页面根下、Canvas 同级 `BottomNav` 之前，遮罩盖不住底栏，弹窗打开时底栏仍可点穿。需要硬阻断时给宿主节点补 `Canvas` + `GraphicRaycaster` 并抬高 `sortingOrder`。
 11. **`enumValueIndex = (int)StatType.X` 会写错成员**：`SerializedProperty.enumValueIndex` 是声明序号，而 `StatType` 带显式数值（`Damage = 10` 但声明序号是 5，[StatType.cs:8](Assets/Scripts/Contracts/StatType.cs#L8)），于是 `Damage` 被写成声明第 10 位的 `LightningDamage`（落盘值 15）。升级卡侧已在 Fix-2 修掉（builder 改按成员名写入 + `upgrade_card.attr.damage` 的 `targetStat` 校平为 10）；**同类坑在别处仍在**，已确认一处：[BuffConfigBootstrapMenu.cs:157](Assets/Editor/Config/BuffConfigBootstrapMenu.cs#L157) → `BuffData_AttackUp.asset:23` 的 `statType: 15`，即描述写着「+5 基础伤害」的 buff 实际加在 `LightningDamage` 上，`AttackUp` 目前不加攻击。其余 builder 里的 `enumValueIndex` 用法（`Assets/Editor` 全域共 43 处）**本轮未逐个审计枚举是否从 0 连续**，需要时可 sweep 一遍。
+12. **宝箱商品的 `rewardType` / `rewardAmount` 是死配置**（Fix-3 拆字段后暴露）：`ShopManager.GrantReward` 的宝箱分支（[ShopManager.cs:576-584](Assets/Scripts/Shop/ShopManager.cs#L576-L584)）只发升级卡，商店 bootstrap 配在 4 个宝箱上的货币（800 / 8000 金币、10 / 100 钻，[ShopConfigBootstrapMenu.cs:55-90](Assets/Editor/Config/ShopConfigBootstrapMenu.cs#L55-L90)）**一分钱都不到账**；资产里现存的 `rewardAmount: 1/10/1/10` 是拆分前的残留，现在没人读，也不影响发卡数（按 `Shop → Create Default Shop Assets` 跑一遍后会变成货币数额，同样不发放）。**要不要宝箱附带货币属产品决策，本轮没替它拍**：要 → 在该分支补 `GrantRewardType(item.RewardType, item.RewardAmount)` 并把资产里的 `rewardAmount` 校平成货币数额；不要 → 把 4 个宝箱的 `rewardType` 改成 `UpgradeCard`、`rewardAmount` 归 0，让资产和行为一致（改前先看第 5 条：`GrantRewardType` 对 `UpgradeCard` 恒 `return false`）。展示端已按 configId 屏蔽这条歧义：`ShopSceneView` 的购买成功回调对宝箱不发货币文案，只走升级卡弹窗（[ShopSceneView.cs:228-231](Assets/Scripts/UI/Panels/ShopSceneView.cs#L228-L231)）；旧面板 `ShopPanelUI` 会照直显示 `args.RewardAmount`，但它在 `Assets/Scenes/` 里按脚本 GUID grep 为 0 命中，运行时不参与。
+13. **`ConfigValidator.ValidateDatabase` 的类别清单里没有商店/升级卡/签到/成就**：`ConfigValidator.cs` 里 grep `ShopItems` / `UpgradeCards` / `RewardPools` / `DailyReward` / `Achievement` 均 0 命中，这几类 SO 的 `CollectValidationErrors` override 全是死代码（Fix-6 那条只提了升级卡两个 SO，商店侧同样中招，Fix-3 新加的 `drawCount` 校验也一起不生效）。
 
 ---
 
