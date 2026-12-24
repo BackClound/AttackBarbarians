@@ -192,7 +192,80 @@ public static class UpgradeCardConfigBootstrapMenu
 
     private static UpgradeCardSO CreateAttributeCard(string configId, string displayName, StatType statType)
     {
-        return CreateCard(configId, displayName, UpgradeCardCategory.Attribute, UpgradeRarity.Common, null, statType);
+        UpgradeCardSO card = CreateCard(
+            configId, displayName, UpgradeCardCategory.Attribute, UpgradeRarity.Common, null, statType);
+        WriteAttributeModifiersPerLevel(card, statType);
+        return card;
+    }
+
+    /// <summary>
+    /// 写入属性卡的每级属性修正（PercentAdd），运行时按 <see cref="SaveData.attributeBaseLevels"/>
+    /// 的累计等级放大；数值与 <c>Assets/Resources/Config/Talent/</c> 的天赋每级加成同量级，仍待策划平衡。
+    /// </summary>
+    /// <param name="card">属性升级卡资产。</param>
+    /// <param name="statType">目标属性类型。</param>
+    private static void WriteAttributeModifiersPerLevel(UpgradeCardSO card, StatType statType)
+    {
+        SerializedObject so = new SerializedObject(card);
+        SerializedProperty list = so.FindProperty("attributeModifiersPerLevel");
+        if (list == null)
+        {
+            Debug.LogError("[UpgradeCardConfigBootstrap] UpgradeCardSO 缺少 attributeModifiersPerLevel 字段。");
+            return;
+        }
+
+        list.ClearArray();
+        float perLevelValue = GetAttributeBonusPerLevel(statType);
+        if (perLevelValue > 0f)
+        {
+            list.InsertArrayElementAtIndex(0);
+            SerializedProperty modifier = list.GetArrayElementAtIndex(0);
+            SetEnumByName(modifier.FindPropertyRelative("statType"), statType);
+            SetEnumByName(modifier.FindPropertyRelative("modifierType"), ConfigModifierType.PercentAdd);
+            modifier.FindPropertyRelative("value").floatValue = perLevelValue;
+            modifier.FindPropertyRelative("order").intValue = 0;
+        }
+
+        so.ApplyModifiedPropertiesWithoutUndo();
+        EditorUtility.SetDirty(card);
+    }
+
+    /// <summary>属性卡每 1 级的百分比加成（0.02 = +2% 基础值）。</summary>
+    /// <param name="statType">目标属性类型。</param>
+    private static float GetAttributeBonusPerLevel(StatType statType)
+    {
+        switch (statType)
+        {
+            case StatType.MaxHp: return 0.03f;
+            case StatType.Damage: return 0.02f;
+            case StatType.MoveSpeed: return 0.01f;
+            case StatType.AttackSpeed: return 0.01f;
+            default: return 0f;
+        }
+    }
+
+    /// <summary>
+    /// 按枚举成员名写入枚举字段。
+    /// <c>SerializedProperty.enumValueIndex</c> 取的是声明序号，<see cref="StatType"/> 这类带显式数值
+    /// （<c>Damage = 10</c>，但声明序号是 5）的枚举用 <c>(int)value</c> 会写成别的成员，故统一按名字定位。
+    /// </summary>
+    /// <param name="property">目标枚举序列化字段。</param>
+    /// <param name="value">期望写入的枚举成员。</param>
+    private static void SetEnumByName(SerializedProperty property, System.Enum value)
+    {
+        if (property == null || value == null)
+        {
+            return;
+        }
+
+        int index = System.Array.IndexOf(property.enumDisplayNames, value.ToString());
+        if (index < 0)
+        {
+            Debug.LogError($"[UpgradeCardConfigBootstrap] {value.GetType().Name} 无成员 {value}，字段 {property.name} 未写入。");
+            return;
+        }
+
+        property.enumValueIndex = index;
     }
 
     /// <summary>创建通用技能升级卡。</summary>
@@ -255,7 +328,7 @@ public static class UpgradeCardConfigBootstrapMenu
         so.FindProperty("rarity").enumValueIndex = (int)rarity;
         so.FindProperty("levelsPerCard").intValue = 1;
         so.FindProperty("skillConfigId").stringValue = skillConfigId ?? string.Empty;
-        so.FindProperty("targetStat").enumValueIndex = (int)statType;
+        SetEnumByName(so.FindProperty("targetStat"), statType);
         so.FindProperty("description").stringValue = description ?? $"{displayName}：提升对应成长 1 级";
         so.ApplyModifiedPropertiesWithoutUndo();
         EditorUtility.SetDirty(card);

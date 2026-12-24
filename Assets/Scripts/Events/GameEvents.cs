@@ -917,6 +917,22 @@ public static class GameEvents
     public static void UnsubscribeUpgradeCardGranted(Action<GameEventContext> handler) =>
         Unsubscribe(GameConstants.EventKeys.UpgradeCardGranted, handler);
 
+    /// <summary>发布 Upgrade Card Used 事件（消耗升级卡并写入养成等级）。</summary>
+    /// <param name="sender">事件发送者，可为 null。</param>
+    /// <param name="args">事件负载。</param>
+    public static void RaiseUpgradeCardUsed(object sender, UpgradeCardUsedEventArgs args) =>
+        Publish(GameConstants.EventKeys.UpgradeCardUsed, sender, args);
+
+    /// <summary>订阅 Upgrade Card Used 事件。</summary>
+    /// <param name="handler">事件回调。</param>
+    public static void SubscribeUpgradeCardUsed(Action<GameEventContext> handler) =>
+        Subscribe(GameConstants.EventKeys.UpgradeCardUsed, handler);
+
+    /// <summary>取消订阅 Upgrade Card Used 事件。</summary>
+    /// <param name="handler">事件回调。</param>
+    public static void UnsubscribeUpgradeCardUsed(Action<GameEventContext> handler) =>
+        Unsubscribe(GameConstants.EventKeys.UpgradeCardUsed, handler);
+
     /// <summary>发布 Buff 解锁变更事件。</summary>
     public static void RaiseBuffUnlockChanged(object sender, BuffUnlockChangedEventArgs args) =>
         Publish(GameConstants.EventKeys.BuffUnlockChanged, sender, args);

@@ -71,6 +71,242 @@ public class UpgradeCardManager : MonoBehaviour, IGameSystem
         return true;
     }
 
+    /// <summary>读取指定属性的局外基础等级（属性卡累计值，战斗内由 <see cref="PlayerRuntimeStats"/> 折算成属性修正）。</summary>
+    /// <param name="statType">属性类型。</param>
+    /// <returns>基础等级；未记录时返回 0。</returns>
+    public int GetAttributeBaseLevel(StatType statType)
+    {
+        return saveManager?.Current != null ? saveManager.Current.GetAttributeBaseLevel(statType) : 0;
+    }
+
+    /// <summary>消耗一张升级卡并写入对应养成等级。</summary>
+    /// <param name="cardConfigId">卡片配置 ID。</param>
+    /// <param name="message">成功时为结果文案，失败时为失败原因。</param>
+    /// <returns>成功返回 <c>true</c>。</returns>
+    public bool TryUseCard(string cardConfigId, out string message) => TryUseCard(cardConfigId, 1, out message);
+
+    /// <summary>消耗一张升级卡并写入对应养成等级（忽略文案）。</summary>
+    /// <param name="cardConfigId">卡片配置 ID。</param>
+    /// <returns>成功返回 <c>true</c>。</returns>
+    public bool TryUseCard(string cardConfigId) => TryUseCard(cardConfigId, 1, out _);
+
+    /// <summary>
+    /// 消耗升级卡并写入对应养成等级：技能卡 → <see cref="SaveData.skillLevels"/>，
+    /// 属性卡 → <see cref="SaveData.attributeBaseLevels"/>。
+    /// </summary>
+    /// <remarks>
+    /// 技能卡把等级从 0 抬起即等于解锁该技能 ——
+    /// <see cref="SkillUnlockService.IsMetaUnlocked"/> 以 <c>skillLevels &gt; 0</c> 为解锁判据，会绕过时长门槛。
+    /// </remarks>
+    /// <param name="cardConfigId">卡片配置 ID（通用卡在发放时已展开为具体卡，此处不支持）。</param>
+    /// <param name="count">消耗张数。</param>
+    /// <param name="message">成功时为结果文案，失败时为失败原因。</param>
+    /// <returns>成功返回 <c>true</c>。</returns>
+    public bool TryUseCard(string cardConfigId, int count, out string message)
+    {
+        message = string.Empty;
+        if (!isInitialized || saveManager?.Current == null)
+        {
+            message = "升级卡系统未初始化";
+            return false;
+        }
+
+        if (string.IsNullOrWhiteSpace(cardConfigId) || count <= 0)
+        {
+            message = "用卡参数非法";
+            return false;
+        }
+
+        if (!TryResolveCard(cardConfigId, out UpgradeCardSO card) || card == null)
+        {
+            message = $"未找到升级卡配置：{cardConfigId}";
+            return false;
+        }
+
+        int owned = GetCardCount(cardConfigId);
+        if (owned < count)
+        {
+            message = $"升级卡不足（需要 {count} 张，当前 {owned} 张）";
+            return false;
+        }
+
+        // 先扣卡再结算效果，结算失败时原路退回，避免库存与等级出现半更新。
+        if (!TryConsumeCard(cardConfigId, count))
+        {
+            message = "扣除升级卡失败";
+            return false;
+        }
+
+        if (!TryApplyCardEffect(card, count, out int appliedLevels, out message))
+        {
+            TryAddCard(cardConfigId, count);
+            return false;
+        }
+
+        saveManager.MarkDirty();
+        saveManager.SaveImmediate();
+        GameEvents.RaiseUpgradeCardUsed(this, new UpgradeCardUsedEventArgs(
+            card.ConfigId, card.DisplayName, count, appliedLevels, message));
+
+        if (configManager != null && configManager.ShouldLog())
+        {
+            Debug.Log($"[UpgradeCardManager] 使用升级卡 card={card.ConfigId} count={count} levels=+{appliedLevels}");
+        }
+
+        return true;
+    }
+
+    /// <summary>从库存扣除指定数量的升级卡（扣到 0 时由 <see cref="ConfigIdIntPairListUtility"/> 移除条目）。</summary>
+    /// <param name="cardConfigId">卡片配置 ID。</param>
+    /// <param name="count">扣除张数。</param>
+    /// <returns>库存足够并扣除成功返回 <c>true</c>。</returns>
+    private bool TryConsumeCard(string cardConfigId, int count)
+    {
+        int current = GetCardCount(cardConfigId);
+        if (current < count)
+        {
+            return false;
+        }
+
+        ConfigIdIntPairListUtility.SetValue(
+            saveManager.Current.upgradeCardInventory, cardConfigId, current - count);
+        return true;
+    }
+
+    /// <summary>按卡片类别把效果写入存档。</summary>
+    /// <param name="card">升级卡配置。</param>
+    /// <param name="count">消耗张数。</param>
+    /// <param name="appliedLevels">实际生效的等级增量。</param>
+    /// <param name="message">结果文案或失败原因。</param>
+    /// <returns>写入成功返回 <c>true</c>。</returns>
+    private bool TryApplyCardEffect(
+        UpgradeCardSO card,
+        int count,
+        out int appliedLevels,
+        out string message)
+    {
+        appliedLevels = 0;
+        int wantedLevels = card.LevelsPerCard * count;
+
+        switch (card.Category)
+        {
+            case UpgradeCardCategory.Skill:
+                return TryApplySkillCard(card, wantedLevels, out appliedLevels, out message);
+
+            case UpgradeCardCategory.Attribute:
+                return TryApplyAttributeCard(card, wantedLevels, out appliedLevels, out message);
+
+            // 通用卡只在发放时随机展开（见 ResolveCardConfigId），库存里不应出现，用卡时直接拒绝。
+            case UpgradeCardCategory.GenericSkill:
+            case UpgradeCardCategory.GenericAttribute:
+                appliedLevels = 0;
+                message = "通用升级卡需在发放时解析为具体卡，无法直接使用";
+                return false;
+
+            default:
+                appliedLevels = 0;
+                message = $"未支持的升级卡类别：{card.Category}";
+                return false;
+        }
+    }
+
+    /// <summary>技能卡：目标技能等级 +<c>levelsPerCard × 张数</c>，受技能 <c>maxLevel</c> 截断。</summary>
+    /// <param name="card">升级卡配置。</param>
+    /// <param name="wantedLevels">期望提升的等级数。</param>
+    /// <param name="appliedLevels">实际生效的等级增量。</param>
+    /// <param name="message">结果文案或失败原因。</param>
+    /// <returns>写入成功返回 <c>true</c>。</returns>
+    private bool TryApplySkillCard(UpgradeCardSO card, int wantedLevels, out int appliedLevels, out string message)
+    {
+        appliedLevels = 0;
+        string skillConfigId = card.SkillConfigId;
+        if (string.IsNullOrWhiteSpace(skillConfigId))
+        {
+            message = $"技能卡 {card.ConfigId} 未配置 skillConfigId";
+            return false;
+        }
+
+        if (!configManager.TryGetSkill(skillConfigId, out SkillDataSO skill) || skill == null)
+        {
+            message = $"未找到技能配置：{skillConfigId}";
+            return false;
+        }
+
+        SaveData save = saveManager.Current;
+        int current = save.GetSkillLevel(skillConfigId);
+        int target = Mathf.Min(current + wantedLevels, skill.MaxLevel);
+        if (target <= current)
+        {
+            message = $"{skill.DisplayName} 已达最高等级 {skill.MaxLevel}";
+            return false;
+        }
+
+        save.SetSkillLevel(skillConfigId, target);
+        appliedLevels = target - current;
+
+        // 等级从 0 抬起即视为解锁，与 SkillUnlockService 的解锁判据保持一致。
+        if (current <= 0)
+        {
+            GameEvents.RaiseSkillUnlocked(this, skillConfigId);
+            message = $"{skill.DisplayName} 已解锁并升至 Lv.{target}";
+            return true;
+        }
+
+        message = $"{skill.DisplayName} Lv.{current} → Lv.{target}";
+        return true;
+    }
+
+    /// <summary>属性卡：目标属性基础等级 +<c>levelsPerCard × 张数</c>（当前无上限，见 docs/TODO Fix-2 备注）。</summary>
+    /// <param name="card">升级卡配置。</param>
+    /// <param name="wantedLevels">期望提升的等级数。</param>
+    /// <param name="appliedLevels">实际生效的等级增量。</param>
+    /// <param name="message">结果文案或失败原因。</param>
+    /// <returns>写入成功返回 <c>true</c>。</returns>
+    private bool TryApplyAttributeCard(UpgradeCardSO card, int wantedLevels, out int appliedLevels, out string message)
+    {
+        appliedLevels = 0;
+        StatType statType = card.TargetStat;
+        if (statType == StatType.None)
+        {
+            message = $"属性卡 {card.ConfigId} 未配置 targetStat";
+            return false;
+        }
+
+        if (card.AttributeModifiersPerLevel == null || card.AttributeModifiersPerLevel.Count == 0)
+        {
+            message = $"{card.DisplayName} 未配置 attributeModifiersPerLevel，用卡不产生加成";
+            return false;
+        }
+
+        SaveData save = saveManager.Current;
+        int current = save.GetAttributeBaseLevel(statType);
+        int target = current + wantedLevels;
+        save.SetAttributeBaseLevel(statType, target);
+        appliedLevels = target - current;
+        message = $"{card.DisplayName}：{statType} 基础等级 +{appliedLevels}（累计 {target} 级）";
+        return true;
+    }
+
+    /// <summary>
+    /// 调试：各消耗一张属性卡与技能卡并打印结果，用于背包 UI（TODO Fix-6）落地前自证用卡出口。
+    /// 需要库存里至少各有一张卡（商城十连即可），未初始化时只会打印失败原因。
+    /// </summary>
+    [ContextMenu("Debug/Use One Upgrade Card")]
+    private void DebugUseOneCard()
+    {
+        LogUseResult(UpgradeCardConstants.CardIds.AttrDamage, "属性卡");
+        LogUseResult(UpgradeCardConstants.CardIds.SkillLightning, "技能卡");
+    }
+
+    /// <summary>调试：用一张指定卡并把结论写进 Console。</summary>
+    /// <param name="cardConfigId">卡片配置 ID。</param>
+    /// <param name="label">日志标签。</param>
+    private void LogUseResult(string cardConfigId, string label)
+    {
+        bool ok = TryUseCard(cardConfigId, out string message);
+        Debug.Log($"[UpgradeCardManager][Debug] {label} {cardConfigId} 库存 {GetCardCount(cardConfigId)} → {(ok ? "成功" : "失败")}：{message}");
+    }
+
     /// <summary>从指定奖池随机抽取并发放升级卡。</summary>
     /// <param name="poolConfigId">奖池配置 ID。</param>
     /// <param name="drawCount">抽取次数。</param>

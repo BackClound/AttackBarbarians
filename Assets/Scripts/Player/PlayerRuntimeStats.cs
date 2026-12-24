@@ -2,7 +2,8 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// 玩家运行时属性：基础配置 + 局内 Buff + 永久成长修正，并同步到 <see cref="Entity_Stats"/>。
+/// 玩家运行时属性：基础配置 + 局内 Buff + 永久成长修正（天赋 / 装备 / permanentUpgrades / 属性卡），
+/// 并同步到 <see cref="Entity_Stats"/>。
 /// </summary>
 /// <remarks>
 /// <para><b>是否需要挂载：</b>否。由 <see cref="PlayerController"/> 创建并驱动。</para>
@@ -16,6 +17,7 @@ public sealed class PlayerRuntimeStats
     private readonly List<StatModifierConfig> extraModifiers = new List<StatModifierConfig>(16);
     private readonly List<StatModifierConfig> talentModifiers = new List<StatModifierConfig>(16);
     private readonly List<StatModifierConfig> equipmentModifiers = new List<StatModifierConfig>(16);
+    private readonly List<StatModifierConfig> attributeBaseModifiers = new List<StatModifierConfig>(8);
 
     private PlayerDataSO sourceData;
     private float configuredAttackRadius = 25f;
@@ -45,6 +47,7 @@ public sealed class PlayerRuntimeStats
         workingSnapshot.Set(StatType.AttackRadius, configuredAttackRadius);
 
         ApplyPermanentGrowthFromSave(save);
+        ApplyAttributeBaseLevelsFromSave(save);
         RebuildSnapshot();
         IsInitialized = true;
     }
@@ -116,7 +119,8 @@ public sealed class PlayerRuntimeStats
 
     /// <summary>
     /// 清除局内临时属性修正与 StatBuff（<see cref="ApplyBuff"/> 写入项），
-    /// 保留天赋、装备与 <see cref="SaveData.permanentUpgrades"/> 永久成长 Buff。
+    /// 保留天赋、装备、属性卡（<see cref="SaveData.attributeBaseLevels"/>）与
+    /// <see cref="SaveData.permanentUpgrades"/> 永久成长 Buff。
     /// </summary>
     public void ClearRunScopedModifiers()
     {
@@ -209,15 +213,17 @@ public sealed class PlayerRuntimeStats
         runtimeData.Stats.CopyFrom(workingSnapshot);
     }
 
-    /// <summary>汇总局内修正、天赋、装备与 Buff 修正列表。</summary>
+    /// <summary>汇总局内修正、天赋、装备、属性卡与 Buff 修正列表。</summary>
     /// <returns>合并后的修正列表。</returns>
     private List<StatModifierConfig> CollectAllModifiers()
     {
         var combined = new List<StatModifierConfig>(
-            extraModifiers.Count + talentModifiers.Count + equipmentModifiers.Count + 8);
+            extraModifiers.Count + talentModifiers.Count + equipmentModifiers.Count
+            + attributeBaseModifiers.Count + 8);
         combined.AddRange(extraModifiers);
         combined.AddRange(talentModifiers);
         combined.AddRange(equipmentModifiers);
+        combined.AddRange(attributeBaseModifiers);
 
         AppendBuffModifiers(combined, permanentActiveBuffs);
         AppendBuffModifiers(combined, runScopedActiveBuffs);
@@ -298,6 +304,78 @@ public sealed class PlayerRuntimeStats
             }
 
             permanentActiveBuffs.Add(ConfigRuntimeFactory.CreateBuff(buffData, entry.value));
+        }
+    }
+
+    /// <summary>
+    /// 从存档 <see cref="SaveData.attributeBaseLevels"/> 折算属性卡加成：
+    /// 四维各自的累计等级 × 对应属性卡的每级修正（<see cref="UpgradeCardSO.AttributeModifiersPerLevel"/>）。
+    /// </summary>
+    /// <remarks>
+    /// 只在 <see cref="Initialize"/> 读一次；用卡入口在主城（<c>UpgradeCardManager.TryUseCard</c>），
+    /// 进战斗场景时 <c>PlayerController</c> 重建运行时属性即可拿到最新等级。
+    /// </remarks>
+    /// <param name="save">存档数据。</param>
+    private void ApplyAttributeBaseLevelsFromSave(SaveData save)
+    {
+        attributeBaseModifiers.Clear();
+        if (save?.attributeBaseLevels == null || save.attributeBaseLevels.Count == 0)
+        {
+            return;
+        }
+
+        if (!ServiceLocator.TryGet(out ConfigManager configManager))
+        {
+            return;
+        }
+
+        for (int i = 0; i < UpgradeCardConstants.CoreAttributeStats.Length; i++)
+        {
+            StatType stat = UpgradeCardConstants.CoreAttributeStats[i];
+            int level = save.GetAttributeBaseLevel(stat);
+            if (level <= 0)
+            {
+                continue;
+            }
+
+            string cardConfigId = UpgradeCardConstants.GetAttributeConfigId(stat);
+            if (string.IsNullOrEmpty(cardConfigId) ||
+                !configManager.TryGetUpgradeCard(cardConfigId, out UpgradeCardSO card) ||
+                card == null)
+            {
+                Debug.LogWarning($"[PlayerRuntimeStats] 属性基础等级 {stat}={level} 无对应升级卡配置，加成未生效。");
+                continue;
+            }
+
+            AppendAttributeCardModifiers(card, level);
+        }
+    }
+
+    /// <summary>按累计等级放大属性卡的每级修正并追加到属性卡修正列表。</summary>
+    /// <param name="card">属性升级卡配置。</param>
+    /// <param name="level">该属性的局外基础等级。</param>
+    private void AppendAttributeCardModifiers(UpgradeCardSO card, int level)
+    {
+        IReadOnlyList<StatModifierConfig> perLevel = card.AttributeModifiersPerLevel;
+        if (perLevel == null || perLevel.Count == 0)
+        {
+            Debug.LogWarning($"[PlayerRuntimeStats] {card.ConfigId} 未配置 attributeModifiersPerLevel，属性卡加成未生效。");
+            return;
+        }
+
+        for (int i = 0; i < perLevel.Count; i++)
+        {
+            StatModifierConfig source = perLevel[i];
+            if (source == null)
+            {
+                continue;
+            }
+
+            attributeBaseModifiers.Add(new StatModifierConfig(
+                source.StatType,
+                source.ModifierType,
+                source.Value * level,
+                source.Order));
         }
     }
 }

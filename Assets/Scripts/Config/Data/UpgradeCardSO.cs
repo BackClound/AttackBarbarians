@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
@@ -5,6 +6,11 @@ using UnityEngine;
 /// </summary>
 /// <remarks>
 /// <para><b>路径：</b><c>Assets/Resources/Config/UpgradeCard/</c></para>
+/// <para>
+/// 属性卡的战力加成来自 <see cref="AttributeModifiersPerLevel"/>：
+/// 用卡时按 <see cref="LevelsPerCard"/> 累加到 <c>SaveData.attributeBaseLevels</c>，
+/// 战斗内由 <c>PlayerRuntimeStats</c> 按「每级修正 × 累计等级」折算成属性修正。
+/// </para>
 /// </remarks>
 [CreateAssetMenu(fileName = "UpgradeCard", menuName = "Attack Barbarians/Config/Upgrade Card")]
 public class UpgradeCardSO : ConfigDataBase
@@ -21,6 +27,9 @@ public class UpgradeCardSO : ConfigDataBase
     [Header("Target — Attribute")]
     [SerializeField] private StatType targetStat = StatType.None;
 
+    [Header("Attribute Growth")]
+    [SerializeField] private List<StatModifierConfig> attributeModifiersPerLevel = new List<StatModifierConfig>(1);
+
     /// <summary>卡片种类。</summary>
     public UpgradeCardCategory Category => category;
     /// <summary>卡片描述文本。</summary>
@@ -33,6 +42,11 @@ public class UpgradeCardSO : ConfigDataBase
     public string SkillConfigId => skillConfigId;
     /// <summary>目标属性类型（属性卡专用）。</summary>
     public StatType TargetStat => targetStat;
+    /// <summary>
+    /// 属性卡每 1 级对应的属性修正列表（属性卡专用），语义与
+    /// <see cref="TalentDataSO.ModifiersPerLevel"/> 一致：运行时按累计等级线性放大。
+    /// </summary>
+    public IReadOnlyList<StatModifierConfig> AttributeModifiersPerLevel => attributeModifiersPerLevel;
 
     /// <summary>收集升级卡配置校验错误。</summary>
     /// <param name="result">校验结果收集器。</param>
@@ -54,6 +68,11 @@ public class UpgradeCardSO : ConfigDataBase
                 if (targetStat == StatType.None)
                 {
                     result.AddError(name, "属性升级卡需配置 targetStat。");
+                }
+
+                if (attributeModifiersPerLevel == null || attributeModifiersPerLevel.Count == 0)
+                {
+                    result.AddWarning(name, "未配置 attributeModifiersPerLevel，用卡后无属性加成。");
                 }
 
                 break;

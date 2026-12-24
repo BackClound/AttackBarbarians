@@ -21,4 +21,4 @@ MonoBehaviour:
   rarity: 0
   levelsPerCard: 1
   skillConfigId: 
-  targetStat: 15
+  targetStat: 10

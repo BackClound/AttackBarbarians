@@ -132,6 +132,7 @@ public static class GameConstants
 
         // Upgrade Card
         public const string UpgradeCardGranted = "UpgradeCard.Granted";
+        public const string UpgradeCardUsed = "UpgradeCard.Used";
         public const string BuffUnlockChanged = "BuffUnlock.Changed";
 
         // Ad
