@@ -5,7 +5,7 @@ using UnityEditor;
 using UnityEngine;
 
 /// <summary>
-/// 生成全部升级卡、奖励池，并写入 ConfigDatabase；同时更新商店宝箱与七日签到奖励引用。
+/// 生成全部升级卡、奖励池，并写入 ConfigDatabase；同时更新商店宝箱与七日签到奖励引用、绑定图标（Fix-4）。
 /// </summary>
 public static class UpgradeCardConfigBootstrapMenu
 {
@@ -28,6 +28,10 @@ public static class UpgradeCardConfigBootstrapMenu
         RegisterInDatabase(cards, pools);
         UpdateShopCrates();
         UpdateDailyRewards();
+
+        // Fix-4：补/绑 13 张卡与 8 个奖池的 icon。已有 PNG 不覆盖，Figma 真图同名覆盖后
+        // 单独跑 Generate & Bind 菜单即可，这里只补缺失的。
+        UpgradeCardIconAssetMenu.BindIcons(false);
 
         AssetDatabase.SaveAssets();
         AssetDatabase.Refresh();

@@ -1,6 +1,6 @@
 # 升级卡系统 — 待办事项
 
-> 最后更新：2026-12-24（Fix-3 已完成：`rewardAmount` 与 `drawCount` 分字段，4 个宝箱资产已补 `drawCount`；同日 Fix-1 场景资产已落盘复核通过、Fix-2 用卡出口代码已落地，属性卡每级加成待跑菜单。上一版为 2026-12-23 的逐条复核）
+> 最后更新：2026-12-25（Fix-4 代码已落地：图标绘制器 + 绑定菜单 + 建卡菜单顺带补绑 + 清单 L 段规格；PNG 与 21 个 `icon` 绑定待跑菜单。上一版为 2026-12-24：Fix-3 已完成、Fix-1 场景资产已落盘复核通过、Fix-2 用卡出口代码已落地）
 > 范围：升级卡数据、奖励发放、各场景领取页面
 
 ---
@@ -74,11 +74,19 @@
 - **验收**：先跑 `Shop → Create Default Shop Assets` 再跑 `Upgrade Card → Create All Upgrade Cards & Reward Pools`，普通箱单抽仍发 1 张、十连仍 10 张；金币/钻石发放数值不受影响（宝箱路径本来就不发货币，见「已知缺陷」第 12 条）。反向顺序跑一遍，发卡数应完全相同。
 - **顺带纠正**：原任务 3「执行 `Shop → Create Default Shop Assets` 后再次执行升级卡菜单」这条现在**可以放心做**了——但重跑 Shop 菜单仍然不会补奖池引用（`ShopConfigBootstrapMenu` 里 grep `rewardConfigId` 0 命中），补引用只能靠升级卡菜单。
 
-### Fix-4 · 13 张升级卡正式图标
+### Fix-4 · 13 张升级卡正式图标 —— 代码已落地（2026-12-25），PNG 与绑定待跑菜单
 
-- **现状**：13 张卡 + 8 个奖池的 `icon` 字段全是 `{fileID: 0}`，UI 上目前是占位色块。
-- **改动点**：按 [ui_icon_export_manifest.md](docs/version_02/ui_icon_export_manifest.md) 出图并配到 `icon` 字段；顺带补 8 个奖池的 `icon`。
-- **验收**：商城预览 / 发放弹窗 / 结算里没有占位色块。
+- **原现状**：13 张卡 + 8 个奖池的 `icon` 字段全是 `{fileID: 0}`；`UpgradeCardDisplayView.Bind` 在 `card.Icon == null` 时把 `iconImage` 直接关掉，屏幕上剩下 builder 生成的纯色占位块（[MainSceneBuilder.cs:513](Assets/Editor/MainSceneBuilder.cs#L513)、[ShopCratePopupBuilder.cs:294](Assets/Editor/ShopCratePopupBuilder.cs#L294) 的 `CreatePanel(..., accent)`）。
+- **改动点**：
+  1. 新增 [UpgradeCardIconPainter.cs](Assets/Editor/Config/UpgradeCardIconPainter.cs)：纯像素数学（不碰 Texture2D / 文件 / AssetDatabase），按 21 个文件名出 128×128 RGBA；色值手抄 `UiTechWastelandPalette`，13 个 token 已逐一对过 [UiTechWastelandPalette.cs:11-30](Assets/Scripts/UI/Core/UiTechWastelandPalette.cs#L11-L30)。
+  2. 新增 [UpgradeCardIconAssetMenu.cs](Assets/Editor/Config/UpgradeCardIconAssetMenu.cs)：菜单 `Attack Barbarians → Upgrade Card → Generate & Bind Upgrade Card Icons`（只补缺失 PNG + 绑定，已有 PNG 不覆盖）与 `Regenerate Upgrade Card Icons (Overwrite)`（重画）；把 sprite 写进 13 张卡与 8 个奖池的 `icon`（字段在基类 `ConfigDataBase` 上）。导入设置只改全仓有现例的成员（`alphaSource` / `spriteImportMode` / `textureType` / `filterMode` / `alphaIsTransparency`，现例在 Spine 的 `AssetUtility.cs:965-975`、`SkeletonGraphicInspector.cs:710`），落盘用 `SetDirty + ImportAsset` 同款写法。
+  3. [UpgradeCardConfigBootstrapMenu.cs:32](Assets/Editor/Config/UpgradeCardConfigBootstrapMenu.cs#L32) 的 `CreateAllUpgradeCardAssets` 末尾调 `BindIcons(false)`：建卡 / 奖池流程顺带补绑图标，老用户只跑这一个菜单也能拿到图标。
+  4. 规格补进 [ui_icon_export_manifest.md](docs/version_02/ui_icon_export_manifest.md) 新增的 **L 段**：21 个文件名 × 尺寸 × 绑定目标 configId + 造型约定。Figma 真图按同名 PNG 覆盖 `Assets/UI/Sprites/Icons/card/` 后再跑一次 Generate & Bind 即可换图，不用改代码、不用重绑资产。
+- **你要做什么**：跑 `Attack Barbarians → Upgrade Card → Create All Upgrade Cards & Reward Pools`（或单跑 Generate & Bind 菜单）。本机无 Unity，PNG 一个都还没生成。
+- **验收**：跑完菜单后 `grep -c "icon: {fileID: 0}" Assets/Resources/Config/UpgradeCard/ -r` 应为 0；Play 模式开商城补给箱预览 / 抽卡弹窗，卡面是图标不是纯色块；Console 无 `[UpgradeCardIconAsset]` 报错。
+- **没做的 / 残留**：
+  - 奖池的 `icon` 补了也**没有运行时消费者**：UI 只读 `UpgradeCardSO.Icon`（[UpgradeCardDisplayView.cs:49](Assets/Scripts/UI/Widgets/UpgradeCardDisplayView.cs#L49)），奖池 icon 属数据层就位，显示端等消费它的页面。
+  - `TextureImporterType.Sprite` / `SpriteImportMode.Single` / `FilterMode.Bilinear` / `Texture2D.SetPixels32` 全仓无代码现例（Roslyn 纯语法检查查不出成员名错）；若 Unity 报 CS0117 / CS1061，按报错改成员名即可，**别回退成凭记忆猜的 meshType / PPU / wrapMode 那批**。
 
 ### Fix-5 · 结算与签到 UI 补全（含 2 个既有未绑字段 bug）
 
@@ -107,7 +115,7 @@
 - [x] **生成 `Assets/Resources/Config/UpgradeCard/` 资产** — 13 张卡 + `Pools/` 下 8 个奖池全部落盘，`m_Script` 指向的 SO 脚本 guid 全部可解析（原标 `[ ]`，实际已完成）
 
 ### 待完成
-- [ ] 为 13 张升级卡配置图标（`icon` 字段全部 `{fileID: 0}`）→ Fix-4
+- [ ] 为 13 张升级卡配置图标（`icon` 字段全部 `{fileID: 0}`）→ Fix-4（绘制器 + 绑定菜单代码已落地 2026-12-25；PNG 与绑定待跑菜单）
 - [ ] 实现升级卡**使用/消耗**逻辑 → Fix-2（代码已落地：`UpgradeCardManager.TryUseCard` + `UpgradeCard.Used` 事件；只剩用卡的 UI 入口，归 Fix-6）
 - [ ] `attributeBaseLevels` 对战力的实际加成（接入 `PlayerRuntimeStats` 属性管线）→ Fix-2（读取端已落地；每级加成数值需先跑 `Upgrade Card → Create All Upgrade Cards & Reward Pools` 写入 `attributeModifiersPerLevel` 才生效）
 - [ ] 升级卡背包 UI：查看库存、筛选技能卡/属性卡 → Fix-6
@@ -136,7 +144,7 @@
 ### 待完成
 - [x] ~~在 `MainSceneBuilder` 中生成并绑定 `MetaRewardPagePanel`、`UpgradeCardRewardPopupPanel` 节点~~ → Fix-1 已完成：builder 代码在 `MainSceneBuilder.cs:167-170` / `:186-187`，菜单已跑过，资产于 `c241e49` 落盘
 - [x] ~~在 `MainScene.unity` Inspector 中绑定 `metaRewardPage`、`upgradeCardPopup`~~ → Fix-1 已完成：`MainScene.unity:53277-53278` 已指向两个组件（原先是 `{fileID: 0}`）
-- [ ] 为 13 张升级卡配置正式图标 → Fix-4
+- [ ] 为 13 张升级卡配置正式图标 → Fix-4（代码已落地，待跑菜单）
 - [ ] 战斗结算 `GameOverPanelUI` 展示本局获得的升级卡列表 → Fix-5
 - [ ] 七日签到 `DailyRewardPanelUI` 增加 7 日格子布局与卡奖励预览 → Fix-5
 - [ ] 在线奖励计时改为独立 Coroutine 实时刷新 → Fix-6

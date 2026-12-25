@@ -215,6 +215,44 @@ Unity：Sprite Editor → Border 填入；Image Type **Sliced**。
 4. 复制到 `Assets/UI/Sprites/Icons/{category}/`。
 5. Unity：**Texture Type = Sprite (2D and UI)**，**Compression**：ASTC/ETC2（移动端）。
 
+## L. 升级卡 / 奖池图标（Fix-4，2026-12-25 补）
+
+> 13 张升级卡与 8 个奖池的 `icon` 字段（基类 `ConfigDataBase.icon`）用图。
+> 目录 `Assets/UI/Sprites/Icons/card/`；文件名与 [UpgradeCardIconAssetMenu.cs](../../Assets/Editor/Config/UpgradeCardIconAssetMenu.cs) 的 configId → 文件名映射表逐字一致。
+> 本仓已有一套程序化占位图按同名落盘（菜单 `Attack Barbarians → Upgrade Card → Generate & Bind Upgrade Card Icons`）；
+> Figma 真图**按同名 PNG 覆盖**后再跑一次该菜单即可换图，不需要改代码、也不需要重绑资产。
+
+| 文件名 | 尺寸（@1x） | 绑定目标 configId |
+|--------|------------|-------------------|
+| `ui_card_skill_shoot` | 128×128 | `upgrade_card.skill.shoot` |
+| `ui_card_skill_fire_rain` | 128×128 | `upgrade_card.skill.fire_rain` |
+| `ui_card_skill_ice` | 128×128 | `upgrade_card.skill.ice` |
+| `ui_card_skill_lightning` | 128×128 | `upgrade_card.skill.lightning` |
+| `ui_card_skill_thunder` | 128×128 | `upgrade_card.skill.thunder` |
+| `ui_card_skill_water_wave` | 128×128 | `upgrade_card.skill.water_wave` |
+| `ui_card_skill_heal` | 128×128 | `upgrade_card.skill.heal` |
+| `ui_card_skill_generic` | 128×128 | `upgrade_card.skill.generic` |
+| `ui_card_attr_max_hp` | 128×128 | `upgrade_card.attr.max_hp` |
+| `ui_card_attr_damage` | 128×128 | `upgrade_card.attr.damage` |
+| `ui_card_attr_move_speed` | 128×128 | `upgrade_card.attr.move_speed` |
+| `ui_card_attr_attack_speed` | 128×128 | `upgrade_card.attr.attack_speed` |
+| `ui_card_attr_generic` | 128×128 | `upgrade_card.attr.generic` |
+| `ui_card_pool_shop_crate_common` | 128×128 | `upgrade_card_pool.shop_crate_common` |
+| `ui_card_pool_shop_crate_premium` | 128×128 | `upgrade_card_pool.shop_crate_premium` |
+| `ui_card_pool_offline_reward` | 128×128 | `upgrade_card_pool.offline_reward` |
+| `ui_card_pool_online_reward` | 128×128 | `upgrade_card_pool.online_reward` |
+| `ui_card_pool_lottery` | 128×128 | `upgrade_card_pool.lottery` |
+| `ui_card_pool_daily_reward` | 128×128 | `upgrade_card_pool.daily_reward` |
+| `ui_card_pool_run_settlement` | 128×128 | `upgrade_card_pool.run_settlement` |
+| `ui_card_pool_stage_reward` | 128×128 | `upgrade_card_pool.stage_reward` |
+
+造型约定（占位图已按此实现，Figma 出图可沿用或替换造型、**文件名不变**）：
+
+- 技能卡按元素分族：射击=曳光子弹、火雨=下落火团、冰冻=六角冰晶、闪电=单道电芒、雷鸣=同心震波弧、水波=正弦波条、治疗=十字；通用技能卡=八角星。
+- 属性卡：生命=心形、攻击=剑、移速=右向箭头组、攻速=双弧+箭头；通用属性卡=菱形+四点。
+- 奖池=圆牌徽记，外圈刻度点数等于奖池条目数（条目增减后需重跑 Regenerate 菜单才会跟着变）。
+- 卡边框色取稀有度（Common 灰 `#5C6670` / Rare 青 `#4CC9F0`），奖池边框与主色同色；色值抄 [UiTechWastelandPalette.cs](../../Assets/Scripts/UI/Core/UiTechWastelandPalette.cs)。
+
 ---
 
 ## 统计
