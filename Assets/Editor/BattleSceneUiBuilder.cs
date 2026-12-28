@@ -96,7 +96,7 @@ public static class BattleSceneUiBuilder
         GameplayHudPresenter hud = CreateGameplayHud(canvasRoot);
         UpgradePanelUI upgradePanel = CreateUpgradePanel(canvasRoot);
         PausePanelUI pausePanel = CreateSimpleOverlayPanel<PausePanelUI>(canvasRoot, "PausePanel", GameConstants.UiPanelIds.Pause, "战术暂停");
-        GameOverPanelUI gameOverPanel = CreateSimpleOverlayPanel<GameOverPanelUI>(canvasRoot, "GameOverPanel", GameConstants.UiPanelIds.GameOver, "作战结束");
+        GameOverPanelUI gameOverPanel = CreateGameOverPanel(canvasRoot);
         WaveTransitionPanelUI wavePanel = CreateWaveTransitionPanel(canvasRoot);
 
         UIManager uiManager = canvasObject.GetComponent<UIManager>();
@@ -417,6 +417,72 @@ public static class BattleSceneUiBuilder
         return panel;
     }
 
+    /// <summary>
+    /// 创建战斗结算面板：时长 / 波次 / 击杀 / 金币 / 钻石 / 升级卡清单 + 再次部署与返回基地按钮。
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// 原先走 <see cref="CreateSimpleOverlayPanel{T}"/>，通用工厂只写 <c>headerText</c>，
+    /// 其余 7 个序列化字段在 <c>BattleScene.unity</c> 里全落成 <c>{fileID: 0}</c>
+    /// （docs/TODO.md 已知缺陷第 2 条）：结算面板只剩一行标题，
+    /// 且 <c>redeployButton</c> / <c>baseButton</c> 未绑导致两个出口按钮都点不动。
+    /// </para>
+    /// <para>
+    /// 这里逐个 <c>FindProperty</c> 写全，字段名与 <see cref="GameOverPanelUI"/> 的
+    /// <c>[SerializeField]</c> 逐字一致。<c>root</c> 仍指向面板自身（与其他 overlay 面板同形），
+    /// 由 <see cref="UIManager"/> 在 GameOver 状态下 <c>Show()</c> 时激活。
+    /// </para>
+    /// </remarks>
+    /// <param name="canvasRoot">Canvas 根节点。</param>
+    private static GameOverPanelUI CreateGameOverPanel(RectTransform canvasRoot)
+    {
+        GameObject panelRoot = new GameObject("GameOverPanel", typeof(RectTransform), typeof(GameOverPanelUI), typeof(UiPanelTransition));
+        panelRoot.transform.SetParent(canvasRoot, false);
+        StretchFull(panelRoot.GetComponent<RectTransform>());
+
+        Image scrim = CreatePanel(panelRoot.transform as RectTransform, "Scrim", Vector2.zero, ReferenceResolution, Scrim);
+        StretchFull(scrim.rectTransform);
+
+        RectTransform content = new GameObject("Content", typeof(RectTransform)).GetComponent<RectTransform>();
+        content.SetParent(panelRoot.transform, false);
+        content.anchorMin = content.anchorMax = new Vector2(0.5f, 0.5f);
+        content.anchoredPosition = Vector2.zero;
+        content.sizeDelta = new Vector2(860f, 1020f);
+
+        CreatePanel(content, "PanelBg", Vector2.zero, new Vector2(860f, 1020f), PanelSteel);
+        TMP_Text headerText = CreateText(content, "HeaderText", "任务终止 // REPORT", 42, TextWhite, TextAlignmentOptions.Center, new Vector2(0f, 430f), new Vector2(720f, 64f));
+        TMP_Text durationText = CreateText(content, "DurationText", "存活时长 00:00", 30, TextWhite, TextAlignmentOptions.MidlineLeft, new Vector2(-160f, 320f), new Vector2(460f, 48f));
+        TMP_Text waveText = CreateText(content, "WaveText", "最高波次 WAVE-1", 30, TextWhite, TextAlignmentOptions.MidlineLeft, new Vector2(-160f, 252f), new Vector2(460f, 48f));
+        TMP_Text killText = CreateText(content, "KillText", "击杀数 0", 28, TextSecondary, TextAlignmentOptions.MidlineLeft, new Vector2(-160f, 184f), new Vector2(460f, 48f));
+        TMP_Text goldRewardText = CreateText(content, "GoldRewardText", "+0 废料金", 28, AccentAmber, TextAlignmentOptions.MidlineLeft, new Vector2(-160f, 112f), new Vector2(460f, 48f));
+        TMP_Text diamondRewardText = CreateText(content, "DiamondRewardText", "+0 量子钻", 28, PrimaryCyan, TextAlignmentOptions.MidlineLeft, new Vector2(-160f, 44f), new Vector2(460f, 48f));
+
+        CreatePanel(content, "CardDivider", new Vector2(0f, -10f), new Vector2(720f, 4f), PanelDeep);
+        TMP_Text cardListText = CreateText(content, "CardListText", "本局未获得升级卡", 26, TextSecondary, TextAlignmentOptions.TopLeft, new Vector2(0f, -130f), new Vector2(720f, 240f));
+
+        Button redeployButton = CreateButton(content, "RedeployButton", new Vector2(-185f, -420f), new Vector2(330f, 100f), "再次部署", PrimaryCyan);
+        Button baseButton = CreateButton(content, "BaseButton", new Vector2(185f, -420f), new Vector2(330f, 100f), "返回基地", AccentAmber);
+
+        GameOverPanelUI panel = panelRoot.GetComponent<GameOverPanelUI>();
+        SerializedObject so = new SerializedObject(panel);
+        so.FindProperty("panelId").stringValue = GameConstants.UiPanelIds.GameOver;
+        so.FindProperty("root").objectReferenceValue = panelRoot;
+        so.FindProperty("transition").objectReferenceValue = panelRoot.GetComponent<UiPanelTransition>();
+        so.FindProperty("headerText").objectReferenceValue = headerText;
+        so.FindProperty("durationText").objectReferenceValue = durationText;
+        so.FindProperty("waveText").objectReferenceValue = waveText;
+        so.FindProperty("killText").objectReferenceValue = killText;
+        so.FindProperty("goldRewardText").objectReferenceValue = goldRewardText;
+        so.FindProperty("diamondRewardText").objectReferenceValue = diamondRewardText;
+        so.FindProperty("cardListText").objectReferenceValue = cardListText;
+        so.FindProperty("redeployButton").objectReferenceValue = redeployButton;
+        so.FindProperty("baseButton").objectReferenceValue = baseButton;
+        so.FindProperty("mainSceneName").stringValue = "MainScene";
+        so.ApplyModifiedPropertiesWithoutUndo();
+        panelRoot.SetActive(false);
+        return panel;
+    }
+
     private static T CreateSimpleOverlayPanel<T>(RectTransform canvasRoot, string name, string panelId, string title)
         where T : UiPanelBase
     {
@@ -441,13 +507,11 @@ public static class BattleSceneUiBuilder
         SerializedObject so = new SerializedObject(panel);
         so.FindProperty("panelId").stringValue = panelId;
         so.FindProperty("root").objectReferenceValue = panelRoot;
+
+        // 仅 PausePanelUI 需要标题接线；GameOverPanelUI 已改由 CreateGameOverPanel 逐字段生成。
         if (panel is PausePanelUI)
         {
             so.FindProperty("titleText").objectReferenceValue = bannerText;
-        }
-        else if (panel is GameOverPanelUI)
-        {
-            so.FindProperty("headerText").objectReferenceValue = bannerText;
         }
 
         so.ApplyModifiedPropertiesWithoutUndo();

@@ -170,6 +170,10 @@ public static class MainSceneBuilder
         UpgradeCardRewardPopupPanel upgradeCardPopup = MetaRewardPageBuilder.CreateUpgradeCardPopup(
             battleRootGo.transform as RectTransform);
 
+        // Fix-5 场景接线：七日签到面板（7 个单日格子），由签到入口 Show()
+        DailyRewardPanelUI dailyRewardPanel = DailyRewardPanelBuilder.CreateDailyRewardPanel(
+            battleRootGo.transform as RectTransform);
+
         SerializedObject battleSo = new SerializedObject(battlePage);
         battleSo.FindProperty("battleSceneName").stringValue = "BattleScene";
         battleSo.FindProperty("loadBattleSceneOnStart").boolValue = true;
@@ -185,6 +189,7 @@ public static class MainSceneBuilder
         battleSo.FindProperty("rewardPanel").objectReferenceValue = rewardPanel;
         battleSo.FindProperty("metaRewardPage").objectReferenceValue = metaRewardPage;
         battleSo.FindProperty("upgradeCardPopup").objectReferenceValue = upgradeCardPopup;
+        battleSo.FindProperty("dailyRewardPanel").objectReferenceValue = dailyRewardPanel;
         battleSo.ApplyModifiedPropertiesWithoutUndo();
 
         MainSceneView view = canvasObject.GetComponent<MainSceneView>();

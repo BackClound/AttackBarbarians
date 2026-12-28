@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
@@ -144,6 +145,8 @@ public readonly struct RunRewardSettledEventArgs
     public long GoldGranted { get; }
     /// <summary>结算授予的钻石。</summary>
     public long DiamondsGranted { get; }
+    /// <summary>结算发放的升级卡列表；未发放（含 <c>default</c> 结构体）时为空列表。</summary>
+    public IReadOnlyList<UpgradeCardGrantEntry> CardsGranted { get; }
 
     /// <summary>构造 <see cref="RunRewardSettledEventArgs"/>。</summary>
     /// <param name="sessionDurationSeconds">本局游玩时长（秒）。</param>
@@ -151,19 +154,25 @@ public readonly struct RunRewardSettledEventArgs
     /// <param name="difficultyLevel">难度等级。</param>
     /// <param name="goldGranted">结算授予的金币。</param>
     /// <param name="diamondsGranted">结算授予的钻石。</param>
+    /// <param name="cardsGranted">结算发放的升级卡，可为 <c>null</c>（视作未发放）。</param>
     public RunRewardSettledEventArgs(
         float sessionDurationSeconds,
         int rewardTier,
         int difficultyLevel,
         long goldGranted,
-        long diamondsGranted)
+        long diamondsGranted,
+        IReadOnlyList<UpgradeCardGrantEntry> cardsGranted = null)
     {
         SessionDurationSeconds = sessionDurationSeconds;
         RewardTier = rewardTier;
         DifficultyLevel = difficultyLevel;
         GoldGranted = goldGranted;
         DiamondsGranted = diamondsGranted;
+        CardsGranted = cardsGranted ?? System.Array.Empty<UpgradeCardGrantEntry>();
     }
+
+    /// <summary>本局是否发放了升级卡（<c>default</c> 结构体与空列表均返回 <c>false</c>）。</summary>
+    public bool HasCardRewards => CardsGranted != null && CardsGranted.Count > 0;
 }
 
 /// <summary>

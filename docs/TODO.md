@@ -1,6 +1,6 @@
 # 升级卡系统 — 待办事项
 
-> 最后更新：2026-12-25（Fix-4 代码已落地：图标绘制器 + 绑定菜单 + 建卡菜单顺带补绑 + 清单 L 段规格；PNG 与 21 个 `icon` 绑定待跑菜单。上一版为 2026-12-24：Fix-3 已完成、Fix-1 场景资产已落盘复核通过、Fix-2 用卡出口代码已落地）
+> 最后更新：2026-12-25（Fix-5 代码已落地：结算带卡列表 + 七日签到 7 格面板 + 修掉结算面板 +0 的时序 bug；**两个菜单待跑**，BattleScene 那份暂停面板挖出新缺陷第 14 条。上一版为同日 Fix-4：图标绘制器 + 绑定菜单 + 清单 L 段规格，PNG 与 21 个 `icon` 绑定同样待跑菜单）
 > 范围：升级卡数据、奖励发放、各场景领取页面
 
 ---
@@ -9,7 +9,7 @@
 
 系统此前的形态是「**只进不出的抽卡器**」：抽取、发放、爆率预览、展示全都通了，但没有任何消费端——卡用不掉、卡上的效果载荷没人读、配套的存档字段连写入方都不存在。
 
-2026-12-24 之后：**出口已经打通**（`UpgradeCardManager.TryUseCard` 扣卡并写 `skillLevels` / `attributeBaseLevels`，`PlayerRuntimeStats` 会读属性等级），**宝箱发卡数与金币数额已分字段**（Fix-3：`ShopItemSO.drawCount` 只管抽卡次数），剩下的缺口是**用卡的 UI 入口（Fix-6 背包）**与**属性卡每级加成数值待跑菜单写入**。
+2026-12-24 之后：**出口已经打通**（`UpgradeCardManager.TryUseCard` 扣卡并写 `skillLevels` / `attributeBaseLevels`，`PlayerRuntimeStats` 会读属性等级），**宝箱发卡数与金币数额已分字段**（Fix-3：`ShopItemSO.drawCount` 只管抽卡次数），**结算与签到两条展示链路代码已接通**（Fix-5：结算事件带卡列表、签到改成 7 格面板，均待跑菜单进场景）。剩下的缺口是**用卡的 UI 入口（Fix-6 背包）**、**属性卡每级加成数值待跑菜单写入**，以及一堆「builder 少写字段」留下的场景资产债（`ShopCrateRewardPopup` 4 字段、BattleScene 暂停面板三个按钮 —— 后者见已知缺陷第 14 条）。
 
 下面的 23 项计数是 2026-12-23 的快照，未随本轮更新。
 
@@ -88,11 +88,36 @@
   - 奖池的 `icon` 补了也**没有运行时消费者**：UI 只读 `UpgradeCardSO.Icon`（[UpgradeCardDisplayView.cs:49](Assets/Scripts/UI/Widgets/UpgradeCardDisplayView.cs#L49)），奖池 icon 属数据层就位，显示端等消费它的页面。
   - `TextureImporterType.Sprite` / `SpriteImportMode.Single` / `FilterMode.Bilinear` / `Texture2D.SetPixels32` 全仓无代码现例（Roslyn 纯语法检查查不出成员名错）；若 Unity 报 CS0117 / CS1061，按报错改成员名即可，**别回退成凭记忆猜的 meshType / PPU / wrapMode 那批**。
 
-### Fix-5 · 结算与签到 UI 补全（含 2 个既有未绑字段 bug）
+### Fix-5 · 结算与签到 UI 补全（含 2 个既有未绑字段 bug）—— 代码已落地（2026-12-25），场景资产待跑菜单
 
-- **战斗结算**：`GameOverPanelUI` 字段只有时长/波次/击杀/金币/钻石，无卡列表；且上游 `RunRewardSettledEventArgs` 压根不带升级卡发放结果，得先扩 args 再扩 UI（发放本身已在 `RunRewardSettlementService` 通了）。
-- **七日签到**：`DailyRewardPanelUI` 既不是动态格子也不是 Inspector 数组，只有单行文案；数据侧 `upgradeCardPoolConfigId` 7/7 已配好（第 7 天 `drawCount = 2`），面板把卡包部分整块漏了。
-- **顺带修两个既有 bug**：`GameOverPanelUI` 除 `headerText` 外 7 个字段在 `BattleScene.unity` 里全是 `{fileID: 0}`（`BattleSceneUiBuilder` 的通用工厂只写标题）；`UIManager.dailyRewardPanel` 同样未绑，导致签到入口 `ShowPanel("ui.sign_in")` 打不开。
+- **原现状**：
+  - 战斗结算：`GameOverPanelUI` 只有时长/波次/击杀/金币/钻石，无卡列表；上游 `RunRewardSettledEventArgs` 不带升级卡发放结果——发放本身早已通了，`UpgradeCardManager.TryGrantFromPool` 的 `out grants` 一直**有人给、没人接**。
+  - 七日签到：`DailyRewardPanelUI` 只有单行文案，既不是动态格子也不是 Inspector 数组；数据侧 `upgradeCardPoolConfigId` 7/7 已配好（第 7 天 `drawCount = 2`），面板把卡包部分整块漏了。
+  - 结算面板除 `headerText` 外的字段在 `BattleScene.unity` 里全是 `{fileID: 0}`（通用 overlay 工厂只写标题），两个出口按钮也点不动。
+- **改动点**：
+  1. 事件负载扩一项：[GameEventArgs.cs:149](Assets/Scripts/Events/GameEventArgs.cs#L149) `CardsGranted`（`IReadOnlyList<UpgradeCardGrantEntry>`，`default` 结构体上归空列表）+ `:175` `HasCardRewards`；构造函数加的是**可选参数**，唯一调用点无需改。
+  2. [RunRewardSettlementService.cs:109-132](Assets/Scripts/Managers/RunRewardSettlementService.cs#L109-L132)：发卡分支接住 `out grants` 并随 `RaiseRunRewardSettled`（`:137`）一起广播；配了 `upgradeCardDrawCount > 0` 但发放失败时打 `LogWarning`，不再静默；调试日志补 `cards+=`。奖池仍按「资产 → C# 默认 `upgrade_card_pool.run_settlement`」回落。
+  3. [GameOverPanelUI.cs:20](Assets/Scripts/UI/Panels/GameOverPanelUI.cs#L20) 新增 `cardListText`，`:163-169` 渲染**文字清单**（`获得升级卡 N 张` + `• 名称 xN`；无卡时「本局未获得升级卡」，有卡琥珀色、无卡次级灰）。
+  4. **顺带挖到一个没记录过的时序 bug**：[GameManager.cs:131](Assets/Scripts/Managers/GameManager.cs#L131) 先 `TryChange(GameState.GameOver)`（→ `UIManager.ApplyState` → `gameOverPanel.Show()` → `RefreshDisplay`），`:136` 才 `RaiseGameOver`（→ 结算 → `RaiseRunRewardSettled`）。也就是说结算面板**历来显示的金币/钻石恒为 +0**。修法是 `OnRunRewardSettled` 里若面板已可见就补刷一次（[GameOverPanelUI.cs:88-100](Assets/Scripts/UI/Panels/GameOverPanelUI.cs#L88-L100)）。
+  5. 新增 [DailyRewardDayCellView.cs](Assets/Scripts/UI/Widgets/DailyRewardDayCellView.cs)：单日格子（天数 / 货币行 / 升级卡行 / 状态行 / 红点），三态 `DailyRewardCellState`（Upcoming / Claimable / Claimed），点击只向上回发天数。
+  6. [DailyRewardPanelUI.cs:25](Assets/Scripts/UI/Panels/DailyRewardPanelUI.cs#L25) 新增 `dayCells` 数组，`RefreshDayCells` 按 `ResolveNextClaimDay()` + `CanClaimToday()` 推每格状态；数组未接线时 `LogError` 一次并写清菜单路径（不 `?.` 静默空转）；点格子只允许领「下一可领日」，其余情况给提示文案。
+  7. 新增 [DailyRewardPanelBuilder.cs](Assets/Editor/DailyRewardPanelBuilder.cs)：菜单 `Attack Barbarians → UI → Build Daily Reward Panel In MainScene`，在 `BattlePagePanelRoot` 下生成 `DailyRewardPanel`（宿主常驻激活 + `Root` 默认隐藏）——7 个格子（上排第 1～4、下排第 5～7，第 7 日金色强调）+ 连续签到 / 今日奖励 / 状态三行 + 签到与关闭按钮，并把面板写回 `MainSceneBattlePageView.dailyRewardPanel`；[MainSceneBuilder.cs:174](Assets/Editor/MainSceneBuilder.cs#L174) / `:192` 在全量重建路径里同步调用与绑定。
+  8. [MainSceneBattlePageView.cs:34](Assets/Scripts/UI/Panels/MainSceneBattlePageView.cs#L34) 新增 `dailyRewardPanel`，`:91-104` 把 `MainSceneAction.DailySignIn` 从「直接领取」改成「开面板」；**未绑定时 `LogWarning` 并退回原来的直接领取**，保证没跑菜单也不会把签到入口做没了。
+- **签到面板为什么建在 MainScene 而不是 BattleScene**（原「已知缺陷」第 3 条的前提是错的）：按脚本 GUID grep `Assets/Scenes/*.unity` 与全部 prefab，`DailyRewardPanelUI` / `MainMenuPanelUI` / `ShopPanelUI` / `AchievementPanelUI` **均 0 命中**——`UIManager.dailyRewardPanel → ShowPanel("ui.sign_in")` 这条链路的宿主面板根本不在场景里，是死路；`BattleSceneUiBuilder` 也只写 `UIManager` 的 5 个字段。活着的入口是 MainScene 的 `SignInBannerButton` / `DailySignInButton`（[MainSceneBuilder.cs:254](Assets/Editor/MainSceneBuilder.cs#L254)、[:288](Assets/Editor/MainSceneBuilder.cs#L288)），所以走 `MainSceneBattlePageView` 直连，`UIManager.dailyRewardPanel` 继续留空。
+- **你要做什么**：
+  1. `Attack Barbarians → UI → Build BattleScene UI` —— **会 `DestroyImmediate` 整个 `UICanvas` 再全量重建**，且只 `MarkSceneDirty` 不 `SaveScene`：跑完要在 BattleScene 里**手动 Ctrl+S**；场景里若有手改过的局内 UI 节点会在这一步丢失。
+  2. `Attack Barbarians → UI → Build Daily Reward Panel In MainScene` —— 只新增/替换 `DailyRewardPanel` 一个节点，自动 `SaveScene`。
+- **怎么算通过**：
+  1. 静态判据（跑完菜单并保存后）：`grep -A 15 "guid: 0fe5d737a30904ccfb6fc2e9f37f779b" Assets/Scenes/BattleScene.unity | grep -c "fileID: 0}"` 从 **8 → 0**（修复前是 `transition` + 7 个字段）。
+  2. Play · BattleScene：打到 GameOver → 面板 5 行数值都有值（**金币/钻石不是 +0**，这条同时验时序修复）；卡列表那一行出现「获得升级卡 N 张 · 卡名」，没发到卡时显示「本局未获得升级卡」并在 Console 留一条 `配置了 … 张升级卡 … 但发放未成功` 的 `LogWarning`。日志里的 `cards+=` 需 `ConfigManager.ShouldLog()` 开着才有。点「再次部署」重开、点「返回基地」回 MainScene——修复前这两个按钮节点根本没被 builder 创建，结算屏没有任何可点的出口。
+  3. Play · MainScene：首页点「七日登录」横幅或「签到奖励」→ 弹出面板，7 个格子中恰好 1 个显示「可领取」+ 红点、之前的显示「已领取」、之后的显示「未解锁」；每格同时显示货币与「升级卡 x1」（第 7 日 `x2`，且 `rewardType` 是量子钻 5 个）；点签到 → 状态文案变「签到成功：第 N 天 +…」，格子推进到下一天；再点一次应提示「今日已签到」。
+  4. 兜底：把 `dailyRewardPanel` 手动清空后点签到，Console 出现 `dailyRewardPanel 未绑定…` 的 `LogWarning` 且奖励仍到账（退回旧的直接领取）。
+- **没做的**：
+  - 结算面板只做文字清单，不做卡面九宫格（`UpgradeCardDisplayView` 复用留给后续）。
+  - BattleScene 那份签到面板 / `UIManager.dailyRewardPanel` 不补——链路无入口。
+  - 补签（`DailyRewardManager.TryMakeupClaim`）不接 UI：存档只存连续天数 + 上次领取时间，**无法区分「已领」与「已错过」**，所以早于下一可领日的格子统一显示「已领取」。
+  - 新建的签到面板宿主同样在页面根下、`BottomNav` 之前，遮罩盖不住底栏（已知缺陷第 10 条），本轮没顺手改。
+
 
 ### Fix-6 · 背包 UI + 计时 + 校验（收尾杂项）
 
@@ -145,8 +170,8 @@
 - [x] ~~在 `MainSceneBuilder` 中生成并绑定 `MetaRewardPagePanel`、`UpgradeCardRewardPopupPanel` 节点~~ → Fix-1 已完成：builder 代码在 `MainSceneBuilder.cs:167-170` / `:186-187`，菜单已跑过，资产于 `c241e49` 落盘
 - [x] ~~在 `MainScene.unity` Inspector 中绑定 `metaRewardPage`、`upgradeCardPopup`~~ → Fix-1 已完成：`MainScene.unity:53277-53278` 已指向两个组件（原先是 `{fileID: 0}`）
 - [ ] 为 13 张升级卡配置正式图标 → Fix-4（代码已落地，待跑菜单）
-- [ ] 战斗结算 `GameOverPanelUI` 展示本局获得的升级卡列表 → Fix-5
-- [ ] 七日签到 `DailyRewardPanelUI` 增加 7 日格子布局与卡奖励预览 → Fix-5
+- [ ] 战斗结算 `GameOverPanelUI` 展示本局获得的升级卡列表 → Fix-5（代码已落地 2026-12-25：args 扩 `CardsGranted` + 面板文字清单 + 顺带修「先切状态后广播结算」导致的 +0 时序 bug；**资产待跑** `UI → Build BattleScene UI`）
+- [ ] 七日签到 `DailyRewardPanelUI` 增加 7 日格子布局与卡奖励预览 → Fix-5（代码已落地 2026-12-25：新增 `DailyRewardDayCellView` + `dayCells` 数组 + `DailyRewardPanelBuilder`；**资产待跑** `UI → Build Daily Reward Panel In MainScene`）
 - [ ] 在线奖励计时改为独立 Coroutine 实时刷新 → Fix-6
 - [ ] 抽奖系统扩展：多抽、保底、`SaveData.gachaPityCounter`（全项目 C# 0 命中，只在文档里出现过）→ 依赖经济数值方案，暂不进本轮
 - [ ] 广告免费宝箱发卡时同步触发升级卡弹窗 —— 半完成：发卡 + 弹 `ShopCrateRewardPopupPanel` 已通，但 drawCount 在 `ShopManager` 里硬编码 1，且 `ShopItem_shop_ad_crate_*.asset` 资产并不存在（靠 configId 字符串硬编码选池绕过）→ Fix-1 后顺手补
@@ -165,8 +190,8 @@
   - [x] 商城普通/高级宝箱单抽与十连 —— 通，注意十连没有独立代码，等价于 `drawCount = 10`
   - [x] 主场景在线 / 离线 / 通关奖励卡片 —— 发卡通，**无弹窗**
   - [ ] 幸运抽奖按钮 —— 点了只亮红点，领不到（唯一调用点未入场景）→ Fix-1
-  - [ ] 七日签到（第 7 日应额外抽 2 张）—— 发放逻辑已配好，但面板未进场景，打不开 → Fix-5
-  - [ ] 战斗结束结算 —— 发卡通，无数据无展示 → Fix-5
+  - [ ] 七日签到（第 7 日应额外抽 2 张）—— 发放逻辑与格子展示都已落地，**面板待跑菜单进 MainScene** → Fix-5
+  - [ ] 战斗结束结算 —— 发卡通、结算数据现在会带卡列表并展示，**BattleScene UI 待跑菜单** → Fix-5
 - [x] ~~旧存档迁移：确认 v2 → v3 后 `upgradeCardInventory` 字段正常初始化~~ → **版本号实际是 `SaveConstants.CurrentVersion = 4`**（v2→v3 与 v3→v4 两段迁移都有），两个字段在迁移里显式 `??=`，另有 `EnsureCollections` 在全链路与断链两条路径上兜底，正常。描述里的 v3 已过时。
 
 ---
@@ -174,8 +199,8 @@
 ## 已知缺陷（本轮复核挖到，TODO 之外）
 
 1. ~~**`rewardAmount` 双语义，跑一次 Shop bootstrap 就炸发卡数**~~ → **Fix-3 已修**（2026-12-24）：抽卡次数改读新增的 `ShopItemSO.drawCount`，`rewardAmount` 归还货币语义；拆完之后暴露出新问题，见第 12 条。
-2. `GameOverPanelUI` 除标题外 7 个字段在 `BattleScene.unity` 里全未绑定，结算面板目前只显示标题（`BattleSceneUiBuilder` 的通用 overlay 工厂只写 `headerText`）→ Fix-5。
-3. `UIManager.dailyRewardPanel` 在 `BattleScene.unity` 里是 `{fileID: 0}`，`MainMenuPanelUI` 的签到入口 `ShowPanel("ui.sign_in")` 因未注册而无效 → Fix-5。
+2. ~~`GameOverPanelUI` 除标题外 7 个字段在 `BattleScene.unity` 里全未绑定，结算面板目前只显示标题（`BattleSceneUiBuilder` 的通用 overlay 工厂只写 `headerText`）~~ → **Fix-5 已改 builder**（新增 `CreateGameOverPanel` 逐字段写入，`BattleSceneUiBuilder.cs:437`），**资产待跑菜单**：`UI → Build BattleScene UI` 后该组件块内 `{fileID: 0}` 应为 0（修复前实测 8 处，含 `transition`）。同类问题在走通用工厂的另两个面板上仍在（2026-12-25 实测 `PausePanelUI` 块内 4 处 `{fileID: 0}`：`transition` + `resumeButton` / `restartButton` / `mainMenuButton`；`UpgradePanelUI` 只有 `pausedHintText` 一处，只是少一行提示文案），暂停面板的后果见第 14 条。
+3. ~~`UIManager.dailyRewardPanel` 在 `BattleScene.unity` 里是 `{fileID: 0}`，`MainMenuPanelUI` 的签到入口 `ShowPanel("ui.sign_in")` 因未注册而无效~~ → **本条前提有误，2026-12-25 更正**：`MainMenuPanelUI` / `DailyRewardPanelUI` 在两个场景与全部 prefab 里按脚本 GUID grep 均 0 命中，这条链路根本没有入口，`UIManager.dailyRewardPanel` 属死字段。活着的签到入口在 MainScene，Fix-5 已把面板建到 MainScene 并由 `MainSceneBattlePageView` 打开；`UIManager.dailyRewardPanel` 继续留空，不补。
 4. `AchievementManager.GrantReward` 完全不发升级卡：`MapRewardToCurrency` 的 `_ => CurrencyType.Gold` 会把 `RewardType = UpgradeCard` 的成就**静默发成金币**，无警告无日志。
 5. `ShopManager.GrantRewardType` 对 `ShopRewardType.UpgradeCard` 恒 `return false`，任何绕过 `GrantReward` 直接调它的路径（如券兑换）都会静默不发卡；`TryClaimAdFreeSupply` 里靠 `granted |=` 才兜住，属可读性陷阱。
 6. `ShopSupplySectionPanel` 的 `previewPoolId` 形参在方法体内从未被使用，传进来的正确池 ID 被丢弃——奖励预览的正确性目前纯靠 builder 一次性写进场景的 `previewPoolConfigId`。
@@ -186,6 +211,7 @@
 11. **`enumValueIndex = (int)StatType.X` 会写错成员**：`SerializedProperty.enumValueIndex` 是声明序号，而 `StatType` 带显式数值（`Damage = 10` 但声明序号是 5，[StatType.cs:8](Assets/Scripts/Contracts/StatType.cs#L8)），于是 `Damage` 被写成声明第 10 位的 `LightningDamage`（落盘值 15）。升级卡侧已在 Fix-2 修掉（builder 改按成员名写入 + `upgrade_card.attr.damage` 的 `targetStat` 校平为 10）；**同类坑在别处仍在**，已确认一处：[BuffConfigBootstrapMenu.cs:157](Assets/Editor/Config/BuffConfigBootstrapMenu.cs#L157) → `BuffData_AttackUp.asset:23` 的 `statType: 15`，即描述写着「+5 基础伤害」的 buff 实际加在 `LightningDamage` 上，`AttackUp` 目前不加攻击。其余 builder 里的 `enumValueIndex` 用法（`Assets/Editor` 全域共 43 处）**本轮未逐个审计枚举是否从 0 连续**，需要时可 sweep 一遍。
 12. **宝箱商品的 `rewardType` / `rewardAmount` 是死配置**（Fix-3 拆字段后暴露）：`ShopManager.GrantReward` 的宝箱分支（[ShopManager.cs:576-584](Assets/Scripts/Shop/ShopManager.cs#L576-L584)）只发升级卡，商店 bootstrap 配在 4 个宝箱上的货币（800 / 8000 金币、10 / 100 钻，[ShopConfigBootstrapMenu.cs:55-90](Assets/Editor/Config/ShopConfigBootstrapMenu.cs#L55-L90)）**一分钱都不到账**；资产里现存的 `rewardAmount: 1/10/1/10` 是拆分前的残留，现在没人读，也不影响发卡数（按 `Shop → Create Default Shop Assets` 跑一遍后会变成货币数额，同样不发放）。**要不要宝箱附带货币属产品决策，本轮没替它拍**：要 → 在该分支补 `GrantRewardType(item.RewardType, item.RewardAmount)` 并把资产里的 `rewardAmount` 校平成货币数额；不要 → 把 4 个宝箱的 `rewardType` 改成 `UpgradeCard`、`rewardAmount` 归 0，让资产和行为一致（改前先看第 5 条：`GrantRewardType` 对 `UpgradeCard` 恒 `return false`）。展示端已按 configId 屏蔽这条歧义：`ShopSceneView` 的购买成功回调对宝箱不发货币文案，只走升级卡弹窗（[ShopSceneView.cs:228-231](Assets/Scripts/UI/Panels/ShopSceneView.cs#L228-L231)）；旧面板 `ShopPanelUI` 会照直显示 `args.RewardAmount`，但它在 `Assets/Scenes/` 里按脚本 GUID grep 为 0 命中，运行时不参与。
 13. **`ConfigValidator.ValidateDatabase` 的类别清单里没有商店/升级卡/签到/成就**：`ConfigValidator.cs` 里 grep `ShopItems` / `UpgradeCards` / `RewardPools` / `DailyReward` / `Achievement` 均 0 命中，这几类 SO 的 `CollectValidationErrors` override 全是死代码（Fix-6 那条只提了升级卡两个 SO，商店侧同样中招，Fix-3 新加的 `drawCount` 校验也一起不生效）。
+14. **BattleScene 的暂停面板进得去出不来**（Fix-5 扫同一个通用工厂时挖到，本轮没修）：`PausePanelUI` 的 `resumeButton` / `restartButton` / `mainMenuButton` 在 `BattleScene.unity` 里全是 `{fileID: 0}`（通用工厂只写 `panelId` / `root` / `titleText`，连按钮节点都没建），而全仓唯一的恢复入口是 `PausePanelUI.OnResume` → `GameManager.ResumeGame()`（`GameplayHudTopPanel.cs:152` 只调 `PauseGame()`，`KeyCode.Escape` 全仓 0 命中）。⇒ 战斗中点一次暂停键（HUD 顶栏）就永久卡在暂停屏，只能重启场景。修法同 Fix-5：像 `CreateGameOverPanel`（`BattleSceneUiBuilder.cs:437`）那样给暂停面板单独写一个 builder，把三个按钮建出来并写全字段——现在它走通用工厂 `CreateSimpleOverlayPanel<PausePanelUI>`（`BattleSceneUiBuilder.cs:98`）。
 
 ---
 
@@ -198,8 +224,8 @@
 | 离线奖励 | `MetaRewardService` | `upgrade_card_pool.offline_reward` | `MainSceneRewardPanel` | 发卡通，无弹窗 |
 | 在线奖励 | `MetaRewardService` | `upgrade_card_pool.online_reward` | `MainSceneRewardPanel` | 发卡通，无弹窗；倒计时不自动走 |
 | 抽奖 | `MetaRewardService` | `upgrade_card_pool.lottery` | `MetaRewardPagePanel` / 侧边抽奖按钮 | **不可领取**（面板未入场景） |
-| 七日签到 | `DailyRewardManager` | `upgrade_card_pool.daily_reward` | 签到按钮 / `DailyRewardPanelUI` | 发放配好（第 7 日 2 张），面板打不开 |
-| 战斗结算 | `RunRewardSettlementService` | `upgrade_card_pool.run_settlement`（靠 C# 默认值，资产未写该键） | `GameOverPanelUI` | 发卡通，无展示 |
+| 七日签到 | `DailyRewardManager` | `upgrade_card_pool.daily_reward`（7/7 已配，第 7 日 2 张） | MainScene 签到横幅 / 签到按钮 → `DailyRewardPanelUI` | 发卡通 + 7 格展示已落地，**面板待跑菜单进 MainScene**（Fix-5） |
+| 战斗结算 | `RunRewardSettlementService` | `upgrade_card_pool.run_settlement`（资产未写该键，走 `RunRewardSettlementSO.cs:42-43` 的 C# 默认值） | `GameOverPanelUI` | 发卡通，文字清单展示已落地，**BattleScene UI 待跑菜单**（Fix-5） |
 | 通关奖励 | `MetaRewardService` | `upgrade_card_pool.stage_reward` | `MainSceneRewardPanel` | 发卡通，无弹窗 |
 
 奖池条目数与权重（53 条，全为正整数，`drawCount` 均为 1）：

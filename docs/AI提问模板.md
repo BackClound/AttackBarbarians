@@ -111,16 +111,16 @@
 
 ### T2 同名节点先删后建（页级增量，重跑幂等但会丢手工挂载）
 
-`UI/Build Shop Page In MainScene`（`ShopPageBuilder.cs:39`）、`UI/Build Tech Buff Unlock Page In MainScene`（`TechPageBuilder.cs:31`）、`UI/Build Meta Reward Page And Card Popup In MainScene`（`MetaRewardPageBuilder.cs:68`）、`UI/Sync Top Resource Bars In MainScene`（`TopResourceBarEditorUtility.cs:52`）、`UI/Apply Chinese Font To MainScene`（`UiChineseTmpFontBuilder.cs:33`，L222-235 遍历覆盖场景全部 TMP_Text 的 font）。
+`UI/Build Shop Page In MainScene`（`ShopPageBuilder.cs:39`）、`UI/Build Tech Buff Unlock Page In MainScene`（`TechPageBuilder.cs:31`）、`UI/Build Meta Reward Page And Card Popup In MainScene`（`MetaRewardPageBuilder.cs:68`）、`UI/Build Daily Reward Panel In MainScene`（`DailyRewardPanelBuilder.cs:60`，Fix-5 新增，只影响 `BattlePagePanelRoot/DailyRewardPanel` 一个节点并回写 `MainSceneBattlePageView.dailyRewardPanel`）、`UI/Sync Top Resource Bars In MainScene`（`TopResourceBarEditorUtility.cs:52`）、`UI/Apply Chinese Font To MainScene`（`UiChineseTmpFontBuilder.cs:33`，L222-235 遍历覆盖场景全部 TMP_Text 的 font）。
 
-⚠ `UI/Build Shop Crate Popups In MainScene`（`ShopCratePopupBuilder.cs:13`）同属本档，且**同样只 `MarkSceneDirty`（L24）无 `SaveScene`**，跑完不手动存就白跑。
+⚠ 同档里 `UI/Build Shop Crate Popups In MainScene`（`ShopCratePopupBuilder.cs:13`）**只 `MarkSceneDirty` 无 `SaveScene`**，跑完不手动存就白跑；`Build Daily Reward Panel In MainScene` 自己会 `SaveScene`，不用补存。
 
 ### T3 ClearArray 后按脚本硬编码重灌 —— 手工加进 Catalog 的条目会丢
 
 | 菜单 | 出处 | 被清的列表 |
 | --- | --- | --- |
-| `Shop/Create Default Shop Assets` | `ShopConfigBootstrapMenu.cs:17` | L135 `items` 清空重灌 11 条；L200-207 无条件覆盖每个 ShopItem 的全部字段。`rewardAmount` 按金币数写（L57-58 等）→ 即 TODO 已知缺陷 1 |
-| `Upgrade Card/Create All Upgrade Cards & Reward Pools` | `UpgradeCardConfigBootstrapMenu.cs:19` | L399-400 对 `upgradeCards` / `upgradeCardRewardPools` 先清后写；L217 重写 `attributeModifiersPerLevel`；L472 把 ShopItem 的 `rewardAmount` 覆写为 drawCount |
+| `Shop/Create Default Shop Assets` | `ShopConfigBootstrapMenu.cs:17` | L135 `items` 清空重灌 11 条；L200-207 无条件覆盖每个 ShopItem 的全部字段。`rewardAmount` 按金币/钻石数写（L57-58 等）——Fix-3 之后它**不再等于发卡数**（发卡数归 `drawCount`，本菜单不写），但 4 个宝箱的货币值仍是死配置，见已知缺陷 12 |
+| `Upgrade Card/Create All Upgrade Cards & Reward Pools` | `UpgradeCardConfigBootstrapMenu.cs:19` | L399-400 对 `upgradeCards` / `upgradeCardRewardPools` 先清后写；L217 重写 `attributeModifiersPerLevel`；L480-489 只写 ShopItem 的 `rewardConfigId` / `drawCount`，**不碰 `rewardAmount`**（Fix-3 拆字段后的口径） |
 | `Meta/Create Default Achievement & Daily Reward Assets` | `AchievementDailyConfigBootstrapMenu.cs:19` | L64 / L76 清空成就与签到目录，只重填 4 + 7 条硬编码 |
 | `Audio/Create Default Audio Assets` | `AudioConfigBootstrapMenu.cs:37` | L52 清空 `AudioDatabase.entries` 重填 17 条；**clip 全程不写**（L64 日志要求手动分配 AudioClip） |
 | `Config/Create All Buff Assets` | `BuffConfigBootstrapMenu.cs:45` | L206 把每个 skill buff 的 `modifiers` 数组清零后逐字段覆盖 |

@@ -31,6 +31,7 @@ public class MainSceneBattlePageView : MonoBehaviour
     [SerializeField] private MainSceneRewardPanel rewardPanel;
     [SerializeField] private MetaRewardPagePanel metaRewardPage;
     [SerializeField] private UpgradeCardRewardPopupPanel upgradeCardPopup;
+    [SerializeField] private DailyRewardPanelUI dailyRewardPanel;
 
     /// <summary>战斗页内容区入口被点击时向上层抛出。</summary>
     public event Action<MainSceneAction> ContentActionClicked;
@@ -90,6 +91,15 @@ public class MainSceneBattlePageView : MonoBehaviour
 
             case MainSceneAction.DailySignIn:
                 PlayUiSfx(GameConstants.AudioIds.SfxUiClick);
+                if (dailyRewardPanel != null)
+                {
+                    dailyRewardPanel.Show();
+                    return true;
+                }
+
+                // 面板未进场景时退回旧的「点一下直接领取」，同时把要跑的菜单报出来，别静默。
+                Debug.LogWarning("[MainSceneBattlePageView] dailyRewardPanel 未绑定，签到入口退回直接领取。" +
+                                 "请执行 Attack Barbarians → UI → Build Daily Reward Panel In MainScene。");
                 TryClaimDailyReward();
                 return true;
 

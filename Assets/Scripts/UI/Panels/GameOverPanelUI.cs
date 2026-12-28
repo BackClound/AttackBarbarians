@@ -1,4 +1,6 @@
 using System.Collections;
+using System.Collections.Generic;
+using System.Text;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -15,6 +17,7 @@ public class GameOverPanelUI : UiPanelBase
     [SerializeField] private TMP_Text killText;
     [SerializeField] private TMP_Text goldRewardText;
     [SerializeField] private TMP_Text diamondRewardText;
+    [SerializeField] private TMP_Text cardListText;
     [SerializeField] private Button redeployButton;
     [SerializeField] private Button baseButton;
     [SerializeField] private string mainSceneName = "MainScene";
@@ -80,12 +83,19 @@ public class GameOverPanelUI : UiPanelBase
         sessionKills++;
     }
 
-    /// <summary>缓存 Run 结算奖励数据。</summary>
+    /// <summary>缓存结算数据；面板已显示时补刷一次（<c>GameManager.GameOver()</c> 先切状态后广播结算，
+    /// 首次 <c>OnShow</c> 只能拿到空数据）。</summary>
     private void OnRunRewardSettled(GameEventContext ctx)
     {
-        if (ctx.Payload is RunRewardSettledEventArgs args)
+        if (ctx.Payload is not RunRewardSettledEventArgs args)
         {
-            lastSettlement = args;
+            return;
+        }
+
+        lastSettlement = args;
+        if (IsVisible)
+        {
+            RefreshDisplay();
         }
     }
 
@@ -149,6 +159,44 @@ public class GameOverPanelUI : UiPanelBase
             diamondRewardText.text = $"+{lastSettlement.DiamondsGranted} 量子钻";
             diamondRewardText.color = UiTechWastelandPalette.PrimaryCyan;
         }
+
+        if (cardListText != null)
+        {
+            cardListText.text = BuildCardListText(lastSettlement);
+            cardListText.color = lastSettlement.HasCardRewards
+                ? UiTechWastelandPalette.AccentAmber
+                : UiTechWastelandPalette.TextSecondary;
+        }
+    }
+
+    /// <summary>把结算发放的升级卡格式化为多行清单，无卡时给出占位文案。</summary>
+    /// <param name="settlement">结算事件负载（可能为 <c>default</c>）。</param>
+    private static string BuildCardListText(RunRewardSettledEventArgs settlement)
+    {
+        if (!settlement.HasCardRewards)
+        {
+            return "本局未获得升级卡";
+        }
+
+        IReadOnlyList<UpgradeCardGrantEntry> grants = settlement.CardsGranted;
+        var builder = new StringBuilder(grants.Count * 24);
+        builder.Append("获得升级卡 ").Append(grants.Count).AppendLine(" 张");
+        for (int i = 0; i < grants.Count; i++)
+        {
+            UpgradeCardGrantEntry entry = grants[i];
+            builder.Append('•').Append(' ').Append(entry.DisplayName);
+            if (entry.Count > 1)
+            {
+                builder.Append(" x").Append(entry.Count);
+            }
+
+            if (i < grants.Count - 1)
+            {
+                builder.AppendLine();
+            }
+        }
+
+        return builder.ToString();
     }
 
     /// <summary>再次部署按钮回调，重启战斗。</summary>

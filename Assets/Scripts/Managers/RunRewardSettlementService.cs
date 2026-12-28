@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
@@ -104,9 +105,9 @@ public class RunRewardSettlementService : MonoBehaviour, IGameSystem
             saveManager.Current.statistics.totalPlayTimeSeconds += Mathf.RoundToInt(duration);
         }
 
-        int cardDrawCount = settlementConfig != null ? settlementConfig.UpgradeCardDrawCount : 0;
-        if (cardDrawCount > 0 &&
-            ServiceLocator.TryGet(out UpgradeCardManager upgradeCardManager))
+        int cardDrawCount = settlementConfig.UpgradeCardDrawCount;
+        List<UpgradeCardGrantEntry> cardGrants = null;
+        if (cardDrawCount > 0)
         {
             string poolId = settlementConfig.UpgradeCardPoolConfigId;
             if (string.IsNullOrWhiteSpace(poolId))
@@ -114,11 +115,23 @@ public class RunRewardSettlementService : MonoBehaviour, IGameSystem
                 poolId = UpgradeCardConstants.PoolIds.RunSettlement;
             }
 
-            upgradeCardManager.TryGrantFromPool(
-                poolId,
-                cardDrawCount,
-                UpgradeCardRewardSource.RunSettlement,
-                out _);
+            List<UpgradeCardGrantEntry> grants = null;
+            bool cardsGranted = ServiceLocator.TryGet(out UpgradeCardManager upgradeCardManager) &&
+                                upgradeCardManager.TryGrantFromPool(
+                                    poolId,
+                                    cardDrawCount,
+                                    UpgradeCardRewardSource.RunSettlement,
+                                    out grants);
+            if (cardsGranted)
+            {
+                cardGrants = grants;
+            }
+            else
+            {
+                Debug.LogWarning(
+                    $"[RunRewardSettlement] 配置了 {cardDrawCount} 张升级卡（pool={poolId}），" +
+                    "但发放未成功，本局无卡奖励。");
+            }
         }
 
         GameEvents.RaiseRunRewardSettled(this, new RunRewardSettledEventArgs(
@@ -126,7 +139,8 @@ public class RunRewardSettlementService : MonoBehaviour, IGameSystem
             result.Tier,
             difficulty,
             goldGranted,
-            diamondsGranted));
+            diamondsGranted,
+            cardGrants));
 
         if (ServiceLocator.TryGet(out MetaRewardService metaRewardService))
         {
@@ -146,7 +160,8 @@ public class RunRewardSettlementService : MonoBehaviour, IGameSystem
             Debug.Log(
                 $"[RunRewardSettlement] tier={result.Tier} duration={duration:F1}s " +
                 $"difficulty={difficulty} eventRewardMult={rewardMultiplier:F2} " +
-                $"gold+={goldGranted} diamonds+={diamondsGranted}");
+                $"gold+={goldGranted} diamonds+={diamondsGranted} " +
+                $"cards+={cardGrants?.Count ?? 0}");
         }
     }
 
