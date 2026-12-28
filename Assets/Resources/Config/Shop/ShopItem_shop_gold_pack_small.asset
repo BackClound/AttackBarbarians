@@ -21,4 +21,5 @@ MonoBehaviour:
   refreshPeriod: 1
   rewardType: 0
   rewardAmount: 500
+  drawCount: 1
   rewardConfigId: 

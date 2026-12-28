@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   configId: upgrade_card_pool.shop_crate_common
   displayName: "\u666E\u901A\u8865\u7ED9\u7BB1\u5956\u6C60"
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: a1daccbbd4b1f754a9649f7378d7b43b, type: 3}
   drawCount: 1
   entries:
   - card: {fileID: 11400000, guid: d07f4612ee1fa4d4e99dfe22740cb916, type: 2}

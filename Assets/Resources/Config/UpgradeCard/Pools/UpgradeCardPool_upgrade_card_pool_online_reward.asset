@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   configId: upgrade_card_pool.online_reward
   displayName: "\u5728\u7EBF\u5956\u52B1\u5956\u6C60"
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 92e83909252009b4baec95d9754503f5, type: 3}
   drawCount: 1
   entries:
   - card: {fileID: 11400000, guid: 8727bc44658d94f46a60316532440886, type: 2}

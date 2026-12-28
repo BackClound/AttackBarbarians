@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   configId: upgrade_card_pool.run_settlement
   displayName: "\u6218\u6597\u7ED3\u7B97\u5956\u6C60"
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 4ed480f5c367c374d8c56fb2f8fffb46, type: 3}
   drawCount: 1
   entries:
   - card: {fileID: 11400000, guid: d07f4612ee1fa4d4e99dfe22740cb916, type: 2}

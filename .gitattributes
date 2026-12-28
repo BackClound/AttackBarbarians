@@ -1,0 +1,134 @@
+# 换行符统一规则
+#
+# 目标：仓库内所有文本文件以 LF 存储，检出来也是 LF。
+# 本机会命中 core.autocrlf=true（Git for Windows 系统级 + ~/.gitconfig 都设了），
+# 属性里的 eol=lf 优先级高于 autocrlf，所以不需要改任何人的全局 git 配置。
+# 判读口径见 CLAUDE.md §6；要一次性归一历史 blob，跑 `git add --renormalize .`。
+
+# ---- 默认：自动探测文本，一律 LF ----
+* text=auto eol=lf
+
+# ---- 二进制：既不转换，也不进 diff ----
+# binary 是 git 内置宏，等价于 -text -diff -merge；上面 * 那条带来的 eol:lf 对它们是空转
+# （text 未置位就不做任何转换），check-attr 看到 eol: lf 不用奇怪。
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.gif   binary
+*.bmp   binary
+*.tga   binary
+*.psd   binary
+*.psb   binary
+*.tif   binary
+*.ico   binary
+*.exr   binary
+*.hdr   binary
+*.ktx   binary
+*.webp  binary
+*.fbx   binary
+*.blend binary
+*.max   binary
+*.ma    binary
+*.wav   binary
+*.mp3   binary
+*.ogg   binary
+*.aif   binary
+*.mp4   binary
+*.mov   binary
+*.webm  binary
+*.ttf   binary
+*.otf   binary
+*.woff  binary
+*.woff2 binary
+*.pdf   binary
+*.dll   binary
+*.so    binary
+*.dylib binary
+*.a     binary
+*.lib   binary
+*.pdb   binary
+*.zip   binary
+*.gz    binary
+*.bz2   binary
+*.7z    binary
+*.rar   binary
+*.unitypackage binary
+*.bytes binary
+
+# ---- Unity 序列化资产：显式按文本走，别交给自动探测 ----
+# 探测一旦判成 binary，换行符就没人管了，会成片出现"整文件改动"的假 diff。
+# 只列 Unity 真会产出的类型；没在这儿的靠上面 * 那条兜底。
+*.unity             text eol=lf
+*.prefab            text eol=lf
+*.asset             text eol=lf
+*.meta              text eol=lf
+*.mat               text eol=lf
+*.anim              text eol=lf
+*.controller        text eol=lf
+*.preset            text eol=lf
+*.mask              text eol=lf
+*.playable          text eol=lf
+*.physicMaterial    text eol=lf
+*.physicsMaterial2D text eol=lf
+*.renderTexture     text eol=lf
+*.guiskin           text eol=lf
+*.spriteatlas       text eol=lf
+*.lighting          text eol=lf
+*.mixer             text eol=lf
+*.scenetemplate     text eol=lf
+*.uss               text eol=lf
+*.uxml              text eol=lf
+
+# ---- 着色器 / 配置 / 工程文件 ----
+*.shader      text eol=lf
+*.cginc       text eol=lf
+*.hlsl        text eol=lf
+*.cg          text eol=lf
+*.glsl        text eol=lf
+*.compute     text eol=lf
+*.shadergraph text eol=lf
+*.shadervariantcollection text eol=lf
+*.asmdef      text eol=lf
+*.asmref      text eol=lf
+*.asm         text eol=lf
+*.cfg         text eol=lf
+*.config      text eol=lf
+*.ini         text eol=lf
+*.inputactions text eol=lf
+*.json        text eol=lf
+*.xml         text eol=lf
+*.xaml        text eol=lf
+*.yaml        text eol=lf
+*.yml         text eol=lf
+*.props       text eol=lf
+*.targets     text eol=lf
+*.sln         text eol=lf
+*.csproj      text eol=lf
+*.editorconfig text eol=lf
+
+# ---- 代码 / 文档 / 工具脚本 ----
+*.cs    text eol=lf
+*.py    text eol=lf
+*.sh    text eol=lf
+*.ps1   text eol=lf
+*.sql   text eol=lf
+*.ts    text eol=lf
+*.js    text eol=lf
+*.html  text eol=lf
+*.css   text eol=lf
+*.md    text eol=lf
+*.txt   text eol=lf
+*.csv   text eol=lf
+*.tab   text eol=lf
+*.mermaid text eol=lf
+*.mdc   text eol=lf
+*.gitignore text eol=lf
+*.gitattributes text eol=lf
+# Spine 工程源文件：仓库现存 5 个 .scml；.atlas / .skel 当前 0 个，规则留着以备后续导入
+*.atlas text eol=lf
+*.scml  text eol=lf
+*.skel  binary
+
+# ---- Windows 批处理：必须是 CRLF，否则 cmd 解析会出错 ----
+*.bat text eol=crlf
+*.cmd text eol=crlf

@@ -20,6 +20,6 @@ MonoBehaviour:
   purchaseLimit: 0
   refreshPeriod: 0
   rewardType: 1
-  rewardAmount: 1
+  rewardAmount: 10
   drawCount: 1
   rewardConfigId: upgrade_card_pool.shop_crate_premium

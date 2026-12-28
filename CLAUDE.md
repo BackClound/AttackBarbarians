@@ -8,7 +8,7 @@
 ## 1. 沟通口径
 
 - 中文，结论先行，答完就停。5 行能说清就别写 20 行，分点只在条目真并列时用。
-- 明确区分三种话：**已验证**（跑过命令 / grep 到过）、**推断**（按代码读出来的）、**做不到的**（本机无引擎所以未运行）。不要混在一句里。
+- 明确区分三种话：**已验证**（跑过命令 / grep 到过）、**推断**（按代码读出来的）、**做不到的**（需 GUI 手操 / Play 模式，命令行给不出）。不要混在一句里。
 - 带路径或行号的引用，写之前先自己 grep 复核。本仓出现过 AI 整份编造文件名与行号。
 - 不确定就写「未确认 + 怎么才能确认」，别用流畅的句子盖住空白。
 
@@ -24,7 +24,10 @@
 
 ## 3. 这台机器的硬约束（最容易踩）
 
-- **本机没装 Unity / 团结引擎，也没有 `Library/`** → 不能开场景、不能编译验证、不能跑 Play 模式。
+- **装了 Unity 6000.3.6f1**：`E:/Tools/Unity/Hub/Editor/6000.3.6f1/Editor/Unity.exe`，`Library/` 也在（`Library/EditorInstance.json` 记着 exe 路径与 pid）。
+  - ⇒ **编译期结论现在能自己拿到**（§5 的 rsp 重放）；但**开场景、跑 Play、点菜单仍需人在 GUI 里操作**，所以场景接线的交付形态不变。
+  - 编辑器很可能正开着这个项目。**别用 `-batchmode -executeMethod` 二次打开同一项目抢锁**，也别让任何命令往 `Library/Bee/artifacts/` 里写产物。
+  - 报错路径指向 `Library/PackageCache/**` 时，先翻 `%LOCALAPPDATA%/Unity/Editor/Editor.log` 再动手：包解析赶上网络抖动（`upm.log` 里 `packages.unity.com` ECONNRESET，包会在会话中途补下载）时，第一轮增量编译会成片报 `CS0538` / `CS0246` / `CS0234`，其中 `CS0538` 只是 `CS0246` 的连带噪音；后面出现 `Tundra build success` 就说明是残留。2026-12-28 白追过一次。
 - `Assets/Scenes/*.unity` 与 `Assets/Resources/Config/**` 是 `Assets/Editor/` 下 builder 生成后提交的（菜单前缀 `Attack Barbarians/`，按 UI / Scene / Config / Shop / Meta / Upgrade Card 等分类，条目散在 `Assets/Editor/` 各文件里）。
 - ⇒ **严禁手改 `.unity` / `.prefab` 的 YAML**。场景接线类需求的交付形态是：builder 代码 + 菜单路径 + 验收步骤，由用户跑一次菜单后再提交场景资产。别承诺「场景已改好」。
 - 危险菜单：
@@ -37,7 +40,8 @@
 
 ## 4. 代码约定（要点，细节看 rules）
 
-- 分层单向依赖 L0→L5；程序集定义在 `Assets/Scripts/_Assemblies/AB.*/`（8 个）+ `Assets/Editor/_Assemblies/AB.Editor/`，各代码目录靠同级 `AttackBarbarians.asmref` 挂进去（共 48 个）。代码已不在 `Assembly-CSharp` 里，改完记得确认新文件落在哪套程序集的引用范围内。
+- 分层单向依赖 L0→L5。程序集定义 `Assets/Scripts/_Assemblies/AB.*/`（8 个）+ `Assets/Editor/_Assemblies/AB.Editor/`、以及 48 个同级 `AttackBarbarians.asmref`：**文件都在，但当前全部没生效** — asmref 的 `"reference"` 填的是 32 位 guid，Unity 6 要的是程序集名（对照 `Library/PackageCache/com.unity.burst@*/Runtime/Editor/Unity.Burst.ForEditor.asmref` 的 `"reference": "Unity.Burst"`），于是编辑器打 `Assembly reference ... has no target assembly definition`，8 个 `AB.*` 全部 `will not be compiled, because it has no scripts associated with it`。代码实际落在 `Assembly-CSharp` / `Assembly-CSharp-Editor`（2026-12-28 验证：`Library/ScriptAssemblies/` 下无 `AB.*.dll`；`Assembly-CSharp.rsp` 列了 410 个源文件）。
+  - 所以当前**别指望程序集边界帮你抓反向依赖**，L0→L5 的单向靠 grep 自查。guid 是不是当年团结引擎留下的：未确认。真要修是独立一笔：asmref 一旦生效，各 `AB.*` 得自己声明 TMP / URP / spine 等引用，会一次性冒出一批 `CS0246`。
 - UI 是 Presenter：只刷显示 + 红点 + 按钮回调；业务逻辑在服务 / Manager；跨模块走 `GameEvents`（[Assets/Scripts/Events/GameEvents.cs](Assets/Scripts/Events/GameEvents.cs)），禁止反向引用高层 Manager。
 - 平衡数值进 ScriptableObject，不进逻辑代码；高频生成的对象走 `PoolManager`。
 - 新增 `.cs` 不手造 `.meta`。
@@ -45,15 +49,29 @@
 
 ## 5. 交付前自证
 
-- 唯一能跑的校验（Roslyn 纯语法，无 Unity 时）：
+- 首选：全量语义校验 — 用编辑器自带的 csc + Bee 生成的 rsp 重放一次 Unity 自己的编译（Git Bash，在仓库根目录跑；`<dag>` 用 `ls Library/Bee/artifacts` 取，当前是 `1900b0aE.dag`）：
+
+  ```
+  P=$(cygpath -m "$TEMP")/ab_check && mkdir -p "$P"
+  sed -e 's#-out:"Library/Bee/artifacts/<dag>/Assembly-CSharp.dll"#-out:"'"$P"'/Assembly-CSharp.dll"#' \
+      -e 's#-refout:"Library/Bee/artifacts/<dag>/Assembly-CSharp.ref.dll"#-refout:"'"$P"'/Assembly-CSharp.ref.dll"#' \
+      "Library/Bee/artifacts/<dag>/Assembly-CSharp.rsp" > "$P/ac.rsp"
+  "E:/Tools/Unity/Hub/Editor/6000.3.6f1/Editor/Data/NetCoreRuntime/dotnet.exe" exec \
+    "E:/Tools/Unity/Hub/Editor/6000.3.6f1/Editor/Data/DotNetSdkRoslyn/csc.dll" "@$P/ac.rsp"
+  ```
+
+  - 判据：输出里没有 `error CS` 行。builder / editor 代码换 `Assembly-CSharp-Editor.rsp`，其余 asmdef 程序集同理换同名 rsp。
+  - `-out` / `-refout` 必须重定向到 temp，否则覆盖正在跑的编辑器的产物。
+  - rsp 里的源文件清单是**上次编译的快照**：新增或删除 `.cs` 后，先在编辑器里触发一次编译（改存任意脚本），或手工往 `$P/ac.rsp` 里补那一行文件路径。
+  - 能抓到：引擎 / TMP / URP 的枚举成员名、方法签名、重载歧义 —— 就是旧法漏掉的 `TextAlignmentOptions.MiddleLeft` 那类 `CS0117`（正确名 `MidlineLeft`，2026-12-23 被 Unity 打出来过）。2026-12-28 实测：Assembly-CSharp（410 源）与 Assembly-CSharp-Editor 各编一次，0 error。
+  - 抓不到：`FindProperty("...")` 里的字段名字符串、`enumValueIndex = (int)value` 的连续性、以及任何运行时行为 —— 仍走下面几条 + 交给人跑 Play 模式。
+- 兜底（没有 `Library/Bee`，或编辑器版本 / dag 对不上时）：纯语法校验，Roslyn 单编文件。只剩 `CS0246` / `CS0518`（引用缺失，预期）算通过；出现任何 `CS1xxx` 是语法错。**它只保证语法**，`SomeEnum.Member` 对不对一概查不出。
 
   ```
   dotnet "C:/Program Files/dotnet/sdk/10.0.405/Roslyn/bincore/csc.dll" -nologo -noconfig -nostdlib -target:library -define:UNITY_EDITOR <files>
   ```
 
-  只剩 `CS0246` / `CS0518`（引用缺失，预期）算通过；出现任何 `CS1xxx` 是语法错。
-  **注意这条只保证语法**：因为不引 TMP / UnityEngine.dll，`SomeEnum.Member` 的成员名对不对它一律查不出（2026-12-23 就在 `TextAlignmentOptions.MiddleLeft` 上被 Unity 打出 `CS0117`，正确名是 `MidlineLeft`）。
-- 所以：**所有 Unity / TMP 枚举值、方法签名必须先 grep 仓库现例照抄**，不要凭记忆写。可 sweep：把新文件里的 `X.Y` 成员引用逐个 grep 全仓，凡是全仓独一份的就是可疑点。
+- 所以：**所有 Unity / TMP 枚举值、方法签名必须先 grep 仓库现例照抄**，不要凭记忆写（首选校验能兜住一部分，但 rsp 过期时它会一起漏）。可 sweep：把新文件里的 `X.Y` 成员引用逐个 grep 全仓，凡是全仓独一份的就是可疑点。
 - 同理确认序列化字段名与目标组件的 `[SerializeField]` 字段逐字一致、枚举是否从 0 连续（`enumValueIndex = (int)value` 只在连续时成立）。
 - 运行时结论给不出就写「需 Play 模式验证」，并把验证步骤写成可点清单（进哪个页面、点哪个按钮、期望哪条状态文案）。
 
