@@ -77,6 +77,24 @@ public static class UpgradeCardConstants
         StatType.AttackSpeed,
     };
 
+    /// <summary>
+    /// 稀有度 → 抽取权重乘数。数值口径与局内升级选项的
+    /// <c>UpgradeManager.GetEffectiveWeight</c>（<c>UpgradeManager.cs:737</c>）一致：
+    /// 越稀有抽得越少，<see cref="UpgradeRarity.Common"/> 走默认 1。
+    /// 两套系统各留一份表（跨模块调用会破 L0→L5 单向依赖），改数两处要一起改。
+    /// </summary>
+    /// <param name="rarity">升级卡稀有度。</param>
+    /// <returns>作用于奖池条目基础权重的乘数。</returns>
+    public static float GetRarityWeightMultiplier(UpgradeRarity rarity) =>
+        rarity switch
+        {
+            UpgradeRarity.Uncommon => 0.75f,
+            UpgradeRarity.Rare => 0.5f,
+            UpgradeRarity.Epic => 0.3f,
+            UpgradeRarity.Legendary => 0.15f,
+            _ => 1f,
+        };
+
     /// <summary>根据属性类型获取对应的升级卡配置 ID。</summary>
     /// <param name="statType">属性类型。</param>
     /// <returns>升级卡配置 ID；不支持时返回空字符串。</returns>

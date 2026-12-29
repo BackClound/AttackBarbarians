@@ -365,19 +365,72 @@ public static class UpgradeCardConfigBootstrapMenu
         so.FindProperty("displayName").stringValue = displayName;
         so.FindProperty("drawCount").intValue = drawCount;
 
+        // weightMultiplier 是策划在奖池资产上手调的条目级覆写：ClearArray 会连它一起抹掉，
+        // 而 InsertArrayElementAtIndex 追加到末尾时 Unity 会复制上一个元素，于是第 0 格的覆写会被
+        // 粘到后面每一格。先按卡 ConfigId 存一份，重建时逐格回填，没配过的格写 1（不覆写）。
+        Dictionary<string, float> keptMultipliers = CollectEntryMultipliers(pool);
+
         SerializedProperty entriesProp = so.FindProperty("entries");
         entriesProp.ClearArray();
         for (int i = 0; i < entries.Count; i++)
         {
             entriesProp.InsertArrayElementAtIndex(i);
             SerializedProperty entryProp = entriesProp.GetArrayElementAtIndex(i);
-            entryProp.FindPropertyRelative("card").objectReferenceValue = entries[i].card;
-            entryProp.FindPropertyRelative("weight").intValue = entries[i].weight;
+            SerializedProperty cardProp = entryProp.FindPropertyRelative("card");
+            SerializedProperty weightProp = entryProp.FindPropertyRelative("weight");
+            SerializedProperty multiplierProp = entryProp.FindPropertyRelative("weightMultiplier");
+            if (cardProp == null || weightProp == null || multiplierProp == null)
+            {
+                Debug.LogError($"[UpgradeCardConfigBootstrap] {configId} 的 entries 缺少 card / weight / weightMultiplier " +
+                               "字段，条目重建中断，请核对 UpgradeCardPoolEntryConfig。");
+                break;
+            }
+
+            cardProp.objectReferenceValue = entries[i].card;
+            weightProp.intValue = entries[i].weight;
+            multiplierProp.floatValue = keptMultipliers.TryGetValue(GetCardKey(entries[i].card), out float kept)
+                ? kept
+                : 1f;
         }
 
         so.ApplyModifiedPropertiesWithoutUndo();
         EditorUtility.SetDirty(pool);
         return pool;
+    }
+
+    /// <summary>收集奖池现有条目的 <c>weightMultiplier</c>，供重建时保留手调覆写。</summary>
+    /// <param name="pool">奖池资产（可能为刚创建的空资产）。</param>
+    /// <returns>卡片键到覆写值的映射。</returns>
+    private static Dictionary<string, float> CollectEntryMultipliers(UpgradeCardRewardPoolSO pool)
+    {
+        var multipliers = new Dictionary<string, float>(16);
+        IReadOnlyList<UpgradeCardPoolEntryConfig> entries = pool?.Entries;
+        for (int i = 0; entries != null && i < entries.Count; i++)
+        {
+            UpgradeCardPoolEntryConfig entry = entries[i];
+            string key = GetCardKey(entry?.Card);
+            if (entry == null || string.IsNullOrEmpty(key))
+            {
+                continue;
+            }
+
+            multipliers[key] = entry.RawWeightMultiplier;
+        }
+
+        return multipliers;
+    }
+
+    /// <summary>条目覆写的键：优先 configId，缺失时退回资产路径。</summary>
+    /// <param name="card">升级卡资产，可为 null。</param>
+    /// <returns>稳定的键；取不到时返回空字符串。</returns>
+    private static string GetCardKey(UpgradeCardSO card)
+    {
+        if (card == null)
+        {
+            return string.Empty;
+        }
+
+        return string.IsNullOrWhiteSpace(card.ConfigId) ? AssetDatabase.GetAssetPath(card) : card.ConfigId;
     }
 
     private static List<(UpgradeCardSO card, int weight)> Weighted(params (UpgradeCardSO card, int weight)[] entries)

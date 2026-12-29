@@ -506,6 +506,10 @@ public class UpgradeCardManager : MonoBehaviour, IGameSystem
     /// <param name="pool">奖池配置。</param>
     /// <param name="card">抽中的升级卡。</param>
     /// <returns>抽取成功返回 <c>true</c>。</returns>
+    /// <remarks>
+    /// 权重取 <see cref="UpgradeCardPoolEntryConfig.EffectiveWeight"/>（基础权重 × 条目覆写 × 稀有度乘数），
+    /// 与 <see cref="GetPoolPreviewEntries"/> 同源；改成各自乘一次就会让玩家看到的爆率与真实爆率分叉。
+    /// </remarks>
     private bool TryDrawCard(UpgradeCardRewardPoolSO pool, out UpgradeCardSO card)
     {
         card = null;
@@ -520,7 +524,7 @@ public class UpgradeCardManager : MonoBehaviour, IGameSystem
             UpgradeCardPoolEntryConfig entry = pool.Entries[i];
             if (entry?.Card != null)
             {
-                totalWeight += entry.Weight;
+                totalWeight += entry.EffectiveWeight;
             }
         }
 
@@ -539,7 +543,7 @@ public class UpgradeCardManager : MonoBehaviour, IGameSystem
                 continue;
             }
 
-            cumulative += entry.Weight;
+            cumulative += entry.EffectiveWeight;
             if (roll < cumulative)
             {
                 card = entry.Card;
@@ -608,6 +612,11 @@ public class UpgradeCardManager : MonoBehaviour, IGameSystem
     /// <summary>累加奖池中各卡片（含通用卡展开）的有效权重。</summary>
     /// <param name="pool">奖池配置。</param>
     /// <param name="weightByCardId">卡片 ID 到权重的映射。</param>
+    /// <remarks>
+    /// 通用卡条目按 <b>通用卡自身</b>的 <see cref="UpgradeCardPoolEntryConfig.EffectiveWeight"/>
+    /// 均分给具体卡，不再按目标卡的稀有度二次打折——抽取时也是先按条目权重抽中通用卡、再等概率展开，
+    /// 乘两遍会让预览比真实爆率更低估通用卡。
+    /// </remarks>
     private static void AccumulateExpandedPoolWeights(
         UpgradeCardRewardPoolSO pool,
         Dictionary<string, int> weightByCardId)
@@ -621,7 +630,7 @@ public class UpgradeCardManager : MonoBehaviour, IGameSystem
         {
             UpgradeCardPoolEntryConfig entry = pool.Entries[i];
             UpgradeCardSO card = entry?.Card;
-            if (card == null || entry.Weight <= 0)
+            if (card == null || entry.EffectiveWeight <= 0)
             {
                 continue;
             }
@@ -632,18 +641,18 @@ public class UpgradeCardManager : MonoBehaviour, IGameSystem
                     DistributeWeight(
                         weightByCardId,
                         BuildSkillCardIds(),
-                        entry.Weight);
+                        entry.EffectiveWeight);
                     break;
 
                 case UpgradeCardCategory.GenericAttribute:
                     DistributeWeight(
                         weightByCardId,
                         BuildAttributeCardIds(),
-                        entry.Weight);
+                        entry.EffectiveWeight);
                     break;
 
                 default:
-                    AddWeight(weightByCardId, card.ConfigId, entry.Weight);
+                    AddWeight(weightByCardId, card.ConfigId, entry.EffectiveWeight);
                     break;
             }
         }

@@ -1,6 +1,6 @@
 # 升级卡系统 — 待办事项
 
-> 最后更新：2026-12-29（同日第三轮：**Fix-6 代码全部落地并按评审补了 6 处** —— 升级卡背包面板 + 格子组件 + 主城「卡包」入口、四条 Meta 倒计时改 UI 侧每秒轮询、`ConfigValidator` 五类进清单并补双向引用 / 权重 / 奖池消费端校验；补修的是背包随页面切换不收口（新记为缺陷 15）、奖池消费端检查被空池守卫误屏蔽、商店校验口径与 `ShopManager` 不一致、通用卡展开导致的孤儿误报、点一次「使用」重建两遍格子列表。背包的场景资产**待跑** `Attack Barbarians → UI → Build Upgrade Card Bag Panel In MainScene`。上一轮的 Fix-1 ~ Fix-5 资产状态不变：`7ef779e 创建UI资源` 重建并入库了两个场景，`8774e4d` 带进 21 张图标 PNG 与 21 处 `icon` 绑定、4 张属性卡的 `attributeModifiersPerLevel`。仍未跑的两个旧菜单：`ShopCrateRewardPopup` 4 字段（缺陷 8/9）与 BattleScene 暂停面板三个按钮（缺陷 14））
+> 最后更新：2026-12-29（同日第四轮：**Fix-7 稀有度权重乘数代码落地** —— 抽取与爆率预览改读新属性 `UpgradeCardPoolEntryConfig.EffectiveWeight`（基础权重 × 条目覆写 × 稀有度乘数），乘数表在 `UpgradeCardConstants.GetRarityWeightMultiplier`，取值照抄局内 `UpgradeManager.GetEffectiveWeight`；条目上新增可覆写字段 `weightMultiplier`（默认 1，老资产不用重跑菜单）。至此**任务 1 的代码项全部收口**，只剩三处场景资产债（见下）。同日第三轮的 **Fix-6 代码全部落地并按评审补了 6 处** —— 升级卡背包面板 + 格子组件 + 主城「卡包」入口、四条 Meta 倒计时改 UI 侧每秒轮询、`ConfigValidator` 五类进清单并补双向引用 / 权重 / 奖池消费端校验；补修的是背包随页面切换不收口（新记为缺陷 15）、奖池消费端检查被空池守卫误屏蔽、商店校验口径与 `ShopManager` 不一致、通用卡展开导致的孤儿误报、点一次「使用」重建两遍格子列表。背包的场景资产**待跑** `Attack Barbarians → UI → Build Upgrade Card Bag Panel In MainScene`。上一轮的 Fix-1 ~ Fix-5 资产状态不变：`7ef779e 创建UI资源` 重建并入库了两个场景，`8774e4d` 带进 21 张图标 PNG 与 21 处 `icon` 绑定、4 张属性卡的 `attributeModifiersPerLevel`。仍未跑的两个旧菜单：`ShopCrateRewardPopup` 4 字段（缺陷 8/9）与 BattleScene 暂停面板三个按钮（缺陷 14））
 
 > 范围：升级卡数据、奖励发放、各场景领取页面
 
@@ -10,7 +10,7 @@
 
 系统此前的形态是「**只进不出的抽卡器**」：抽取、发放、爆率预览、展示全都通了，但没有任何消费端——卡用不掉、卡上的效果载荷没人读、配套的存档字段连写入方都不存在。
 
-2026-12-24 之后：**出口已经打通**（`UpgradeCardManager.TryUseCard` 扣卡并写 `skillLevels` / `attributeBaseLevels`，`PlayerRuntimeStats` 会读属性等级），**宝箱发卡数与金币数额已分字段**（Fix-3：`ShopItemSO.drawCount` 只管抽卡次数），**结算与签到两条展示链路已接通并入场景**（Fix-5）。到 2026-12-29 复核，Fix-1 ~ Fix-5 的代码与资产**都已落地**，用卡的数值出口不再悬空。同日第二轮 **Fix-6 代码落地**：背包面板 / 格子 / 主城入口、倒计时自刷新、配置校验接线都写完了（`GetCardCount` / `GetAllUpgradeCards` 首次有了 UI 消费者），但背包的场景资产还没跑菜单 ⇒ **现在点主城入口打不开背包，得先跑 `UI → Build Upgrade Card Bag Panel In MainScene`**。剩下的场景资产债共三处：背包面板（Fix-6）、`ShopCrateRewardPopup` 4 字段 + 宿主挂错节点（缺陷 8 / 9）、BattleScene 暂停面板三个按钮（缺陷 14）。
+2026-12-24 之后：**出口已经打通**（`UpgradeCardManager.TryUseCard` 扣卡并写 `skillLevels` / `attributeBaseLevels`，`PlayerRuntimeStats` 会读属性等级），**宝箱发卡数与金币数额已分字段**（Fix-3：`ShopItemSO.drawCount` 只管抽卡次数），**结算与签到两条展示链路已接通并入场景**（Fix-5）。到 2026-12-29 复核，Fix-1 ~ Fix-5 的代码与资产**都已落地**，用卡的数值出口不再悬空。同日第二轮 **Fix-6 代码落地**：背包面板 / 格子 / 主城入口、倒计时自刷新、配置校验接线都写完了（`GetCardCount` / `GetAllUpgradeCards` 首次有了 UI 消费者），但背包的场景资产还没跑菜单 ⇒ **现在点主城入口打不开背包，得先跑 `UI → Build Upgrade Card Bag Panel In MainScene`**。同日第四轮 **Fix-7 代码落地**：稀有度开始参与抽取权重（详见 Fix-7 小节），**任务 1「构建所有升级卡」的代码项至此全部收口**。剩下的场景资产债共三处：背包面板（Fix-6）、`ShopCrateRewardPopup` 4 字段 + 宿主挂错节点（缺陷 8 / 9）、BattleScene 暂停面板三个按钮（缺陷 14）。
 
 下面的 23 项计数是 2026-12-23 的快照，未随本轮更新。
 
@@ -150,6 +150,41 @@
 **验收**：跑 `Attack Barbarians → UI → Build Upgrade Card Bag Panel In MainScene` 后，Play 进主城 → 左侧应多出「升级卡\n背包」按钮（第 6 个，y=-440）→ 点开背包：页签切「技能卡 / 属性卡」列表随之变化，张数为 0 的格子置灰并带半透明遮罩，点「使用」后状态文案给出等级变化、张数 -1；库存清空后入口红点消失。开著背包切到「商城」再切回「主城」，背包应当是关着的（不是带旧数据自己弹回来），再点入口要能再打开。倒计时：停在主城不动，在线奖励卡的 `00:xx:xx` 应每秒减一。编译侧已用 rsp 重放自证：`Assembly-CSharp`（412 源）与 `Assembly-CSharp-Editor`（44 源，含新 builder）各 0 `error CS`。
 
 
+### Fix-7 · 稀有度权重乘数 —— ✅ 代码已落地（2026-12-29 同日第四轮），**不需要跑任何菜单**
+
+- **原现状**：`UpgradeRarity` 的类注释写着「影响权重乘数与 UI 展示」，但乘数从来没有实现过——抽取走 [`UpgradeCardManager.TryDrawCard`](Assets/Scripts/UpgradeCard/UpgradeCardManager.cs) 只加 `entry.Weight`，爆率预览走 `AccumulateExpandedPoolWeights` 同样只加 `entry.Weight`，`rarity` 实际只影响 UI 星级与边框配色。
+- **改动点**：
+  1. 新增 [`UpgradeCardConstants.GetRarityWeightMultiplier(UpgradeRarity)`](Assets/Scripts/Contracts/UpgradeCardConstants.cs)：`Common 1 / Uncommon 0.75 / Rare 0.5 / Epic 0.3 / Legendary 0.15` —— 取值与局内升级选项 [`UpgradeManager.GetEffectiveWeight`](Assets/Scripts/Upgrade/UpgradeManager.cs)（`UpgradeManager.cs:737-762`）一致，避免玩家在同一款游戏里感受到两套稀有度手感。两张表各留一份（`UpgradeCard` 反向调 `Upgrade` 模块会破 L0→L5 单向依赖，且 asmdef 未生效抓不到，见 CLAUDE.md §4），**改数要改两处**。
+  2. [`UpgradeCardPoolEntryConfig`](Assets/Scripts/Config/Data/UpgradeCardRewardPoolSO.cs) 新增：条目级覆写 `weightMultiplier`（默认 1；`<= 0` 运行按「不覆写」处理，原值走 `RawWeightMultiplier` 给校验）＋ 新属性 `EffectiveWeight = Mathf.Max(1, Mathf.RoundToInt(Weight × WeightMultiplier × 稀有度乘数))`。
+  3. **抽取与预览同时改读 `EffectiveWeight`**：`TryDrawCard` 的两处累加、`AccumulateExpandedPoolWeights` 的三处分发。只改一侧会让「奖励预览显示的爆率」与真实爆率分叉，那是本仓最贵的一类静默 bug。通用卡条目按**通用卡自身**的 `EffectiveWeight` 均分给具体卡，不按目标卡稀有度二次打折（抽取时也是先按条目权重抽中通用卡、再等概率展开）。
+  4. [`ConfigValidator.ValidateUpgradeCardReferences`](Assets/Scripts/Config/Validation/ConfigValidator.cs) 补两条警告：`weightMultiplier` 非正（被静默当成 1，策划以为压过了概率其实没动）、以及 `RawWeight > 1` 的条目折算后只剩 1（被稀有度乘到地板，实际几乎抽不到）。
+  5. [`UpgradeCardConfigBootstrapMenu.CreatePool`](Assets/Editor/Config/UpgradeCardConfigBootstrapMenu.cs) 重建条目时按 `configId` 保留手调的 `weightMultiplier`。原写法 `ClearArray()` + `InsertArrayElementAtIndex(末尾)` 有两个坑：策划的手调值整表抹掉，以及 Unity 复制上一个元素会把第 0 格的覆写粘到后面每一格。字段名对不上时改为 `LogError` 并中断，不留 `{fileID: 0}` 式的静默空转。
+- **资产侧**：新字段带 C# 默认值 1，**8 个池资产不用重跑菜单行为不变**（推断：Unity 对 YAML 里缺失的 key 保留字段初始值，这条没法用命令行验；要确认就看跑菜单前打开 `shop_crate_common` 的 Inspector，`Weight Multiplier` 应显示 1）。要微调某一格直接在 Inspector 填 `weightMultiplier`，跑 `Upgrade Card → Create All Upgrade Cards & Reward Pools` 也不会被抹掉。
+- **数值影响**（用脚本按同一公式复算 8 个池的条目得出，**不是运行时实测**）：13 张卡里只有 2 张通用卡是 `Rare`（`upgrade_card.skill.generic` / `attr.generic`，按 guid 逐个核过），其余 11 张全 `Common` ⇒ 本轮唯一的效果是通用卡条目抽中率减半、具体卡相对上升。
+
+  | 奖池 | 总权重 | 通用卡条目抽中率 |
+  |---|---|---|
+  | `daily_reward` | 390 → 370 | 10.26% → 5.41% |
+  | `lottery` | 500 → 420 | 32.00% → 19.05% |
+  | `offline_reward` | 410 → 385 | 12.20% → 6.49% |
+  | `online_reward` | 350 → 325 | 14.29% → 7.69% |
+  | `run_settlement` | 430 → 430 | 0%（该池没有通用卡条目，完全不受影响） |
+  | `shop_crate_common` | 800 → 750 | 12.50% → 6.67% |
+  | `shop_crate_premium` | 765 → 722 | 11.11% → 5.82% |
+  | `stage_reward` | 380 → 310 | 36.84% → 22.58% |
+
+  摊到具体卡上最大的一档：`stage_reward` 的 4 张技能卡各 +2.55pp、`lottery` 的属性卡各 −1.62pp。存量 53 条条目折算后最低仍有 20，**校验侧 0 新增警告**。
+- **怎么算通过**：
+  1. 静态：`Assembly-CSharp` 与 `Assembly-CSharp-Editor` rsp 重放各 0 `error CS`（已跑，见 §5；Editor 那侧要先把 rsp 里的 `-r:...Assembly-CSharp.ref.dll` 指到 temp 里新编的 ref，否则查到的是上次编译快照的旧 API）。
+  2. Play · 商城奖励预览：`shop_crate_common` 的 `upgrade_card.attr.max_hp` 应显示 **20.8%**（本轮前是 20.25%）、`shop_crate_premium` 的两张属性卡应显示 **0.69%**（本轮前 1.31%）；同一屏各格爆率之和仍应为 100%。
+  3. Play · 配表自证：在 Inspector 里把 `Assets/Resources/Config/UpgradeCard/Pools/UpgradeCardPool_upgrade_card_pool_shop_crate_common.asset` 中 `upgrade_card.attr.damage` 那格的 `Weight Multiplier` 填 0.5，重开预览该格爆率约减半、其它格相应上升；填 0 时 Console 应出现 `weightMultiplier=0 非正` 的警告且爆率不变（按 1 处理）。
+- **没做的**：
+  - 没把两张表合并成一处（分层约束，见改动点 1）；`UpgradeManager` 那份一行没动。
+  - 没给稀有度加「保底 / 硬gate」类机制——本轮只让 rarity 参与权重。
+  - `DistributeWeight` 在条目权重小于目标卡数时会让预览偏斜（例如权重 2 摊给 7 张卡只有 2 张拿得到）：抽取是等概率的，预览会低估。本轮之前就用整数同一套逻辑，未改。
+
+
+
 ---
 
 ## 任务 1：构建所有升级卡
@@ -166,10 +201,10 @@
 
 ### 待完成
 - [x] ~~为 13 张升级卡配置图标（`icon` 字段全部 `{fileID: 0}`）~~ → Fix-4 **已完成**（2026-12-29 复核：21 张 PNG 落盘 + 21 处绑定可解析，UpgradeCard 目录下 `{fileID: 0}` 命中 0）
-- [ ] 实现升级卡**使用/消耗**逻辑 → Fix-2（代码已落地：`UpgradeCardManager.TryUseCard` + `UpgradeCard.Used` 事件；只剩用卡的 UI 入口，归 Fix-6）
+- [x] ~~实现升级卡**使用/消耗**逻辑~~ → Fix-2 **代码已完成**（`UpgradeCardManager.TryUseCard` 先扣卡→按类别结算→失败原路退回，另有 `UpgradeCard.Used` 事件）；用卡的 UI 入口在 Fix-6 已建好代码，**只剩跑背包场景菜单** `UI → Build Upgrade Card Bag Panel In MainScene`
 - [x] ~~`attributeBaseLevels` 对战力的实际加成（接入 `PlayerRuntimeStats` 属性管线）~~ → Fix-2 **已完成**（读取端在 `PlayerRuntimeStats.cs:319`；每级加成数值 4 张属性卡已写入资产，2026-12-29 复核，见 Fix-2 小节）
 - [x] ~~升级卡背包 UI：查看库存、筛选技能卡/属性卡~~ → Fix-6 **代码已落地**（`UpgradeCardBagPanelUI` + `UpgradeCardBagItemView`；资产待跑 `UI → Build Upgrade Card Bag Panel In MainScene`）
-- [ ] 稀有度权重乘数（确认未实现：抽取只用 `entry.Weight`；池条目类只有 `card` + `weight`，`rarity` 只进 UI 星级与边框）→ Fix-6
+- [x] ~~稀有度权重乘数~~ → **Fix-7 已完成**（2026-12-29 同日第四轮：抽取与爆率预览同时改读 `UpgradeCardPoolEntryConfig.EffectiveWeight`，乘数表在 `UpgradeCardConstants.GetRarityWeightMultiplier`，另加条目级 `weightMultiplier` 覆写；此前只进 UI 星级与边框）
 - [x] ~~`ConfigValidator` 升级卡与奖池交叉校验（校验代码已存在于两个 SO 的 override，但从未被调用）~~ → Fix-6 **已完成**：五类进清单 + 新增双向引用与权重校验，存量资产实测 0 新增报错
 
 ---
@@ -267,7 +302,7 @@
 | `shop_crate_premium` | 10 | 40–110 |
 | `stage_reward` | 6 | 60–70 |
 
-稀有度实际分布：11 张 `Common`，2 张通用卡（`attr_generic` / `skill_generic`）为 `Rare`。rarity 目前只影响 UI 星级与边框配色，**不参与抽取权重**——数值平衡目前靠策划手写的扁平权重表实现。
+稀有度实际分布：11 张 `Common`，2 张通用卡（`attr_generic` / `skill_generic`）为 `Rare`。自 Fix-7（2026-12-29）起 rarity 参与抽取权重（`Rare ×0.5`，表见 `UpgradeCardConstants.GetRarityWeightMultiplier`），同时仍影响 UI 星级与边框配色；条目级还可用 `weightMultiplier` 再覆写一次。基础层仍是策划手写的扁平权重表。
 
 ---
 

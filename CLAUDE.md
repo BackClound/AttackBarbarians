@@ -63,6 +63,7 @@
   - 判据：输出里没有 `error CS` 行。builder / editor 代码换 `Assembly-CSharp-Editor.rsp`，其余 asmdef 程序集同理换同名 rsp。
   - `-out` / `-refout` 必须重定向到 temp，否则覆盖正在跑的编辑器的产物。
   - rsp 里的源文件清单是**上次编译的快照**：新增或删除 `.cs` 后，先在编辑器里触发一次编译（改存任意脚本），或手工往 `$P/ac.rsp` 里补那一行文件路径。
+  - **改了运行时 API 之后再去验 Editor 代码**：`Assembly-CSharp-Editor.rsp` 里的 `-r:"Library/Bee/artifacts/<dag>/Assembly-CSharp.ref.dll"` 同样是编辑器上次编译的快照，新加的成员会被判成 `CS1061` 假错。先按上面把运行时程序集编到 `$P`，再 sed 把那条 `-r:` 换成 `$P/Assembly-CSharp.ref.dll` 重跑 Editor 侧。（2026-12-29 实测踩过一次。）
   - 能抓到：引擎 / TMP / URP 的枚举成员名、方法签名、重载歧义 —— 就是旧法漏掉的 `TextAlignmentOptions.MiddleLeft` 那类 `CS0117`（正确名 `MidlineLeft`，2026-12-23 被 Unity 打出来过）。2026-12-28 实测：Assembly-CSharp（410 源）与 Assembly-CSharp-Editor 各编一次，0 error。
   - 抓不到：`FindProperty("...")` 里的字段名字符串、`enumValueIndex = (int)value` 的连续性、以及任何运行时行为 —— 仍走下面几条 + 交给人跑 Play 模式。
 - 兜底（没有 `Library/Bee`，或编辑器版本 / dag 对不上时）：纯语法校验，Roslyn 单编文件。只剩 `CS0246` / `CS0518`（引用缺失，预期）算通过；出现任何 `CS1xxx` 是语法错。**它只保证语法**，`SomeEnum.Member` 对不对一概查不出。

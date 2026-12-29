@@ -771,6 +771,24 @@ public static class ConfigValidator
                         "几乎抽不到但仍占池位。");
                 }
 
+                // 条目覆写与稀有度乘数在 EffectiveWeight 里连乘，填成 0 / 负数会被静默当「不覆写」，
+                // 策划以为压过了概率、实际没动，所以按原值报。
+                if (entry.RawWeightMultiplier <= 0f)
+                {
+                    result.AddWarning(
+                        pool.name,
+                        $"entries[{j}]={cardId} 的 weightMultiplier={entry.RawWeightMultiplier:0.###} 非正，" +
+                        "运行时会当成 1（不覆写）。要降低这一格请填 0~1 之间的正数。");
+                }
+                else if (entry.EffectiveWeight == 1 && entry.RawWeight > 1)
+                {
+                    result.AddWarning(
+                        pool.name,
+                        $"entries[{j}]={cardId} 的 weight={entry.RawWeight} 经稀有度" +
+                        $"（{entry.Card.Rarity} ×{UpgradeCardConstants.GetRarityWeightMultiplier(entry.Card.Rarity):0.##}）" +
+                        $"与 weightMultiplier={entry.WeightMultiplier:0.###} 折算后只剩 1，实际几乎抽不到。");
+                }
+
                 if (entry.Card.Category == UpgradeCardCategory.GenericSkill)
                 {
                     hasGenericSkillEntry = true;
