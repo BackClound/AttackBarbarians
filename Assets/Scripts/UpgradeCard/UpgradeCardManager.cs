@@ -79,6 +79,47 @@ public class UpgradeCardManager : MonoBehaviour, IGameSystem
         return saveManager?.Current != null ? saveManager.Current.GetAttributeBaseLevel(statType) : 0;
     }
 
+    /// <summary>读取指定技能的局外等级（技能卡累计值，未记录时视为 1 级起点中的 0）。</summary>
+    /// <param name="skillConfigId">技能配置 ID。</param>
+    /// <returns>技能等级；存档或 ID 无效时返回 0。</returns>
+    public int GetSkillLevel(string skillConfigId)
+    {
+        if (saveManager?.Current == null || string.IsNullOrWhiteSpace(skillConfigId))
+        {
+            return 0;
+        }
+
+        return saveManager.Current.GetSkillLevel(skillConfigId);
+    }
+
+    /// <summary>背包里是否有可直接使用的升级卡（通用卡发放时已展开，不计入）。</summary>
+    /// <returns>有可使用的卡返回 <c>true</c>，供主城背包入口红点使用。</returns>
+    public bool HasUsableCards()
+    {
+        IReadOnlyList<UpgradeCardSO> all = GetAllUpgradeCards();
+        for (int i = 0; i < all.Count; i++)
+        {
+            UpgradeCardSO card = all[i];
+            if (card == null || IsGenericCategory(card.Category))
+            {
+                continue;
+            }
+
+            if (GetCardCount(card.ConfigId) > 0)
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /// <summary>判断是否通用卡类别（发放时随机展开为具体卡）。</summary>
+    /// <param name="category">卡片类别。</param>
+    /// <returns>通用技能卡或通用属性卡返回 <c>true</c>。</returns>
+    public static bool IsGenericCategory(UpgradeCardCategory category) =>
+        category == UpgradeCardCategory.GenericSkill || category == UpgradeCardCategory.GenericAttribute;
+
     /// <summary>消耗一张升级卡并写入对应养成等级。</summary>
     /// <param name="cardConfigId">卡片配置 ID。</param>
     /// <param name="message">成功时为结果文案，失败时为失败原因。</param>

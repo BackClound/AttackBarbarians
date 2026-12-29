@@ -32,6 +32,7 @@ public class MainSceneBattlePageView : MonoBehaviour
     [SerializeField] private MetaRewardPagePanel metaRewardPage;
     [SerializeField] private UpgradeCardRewardPopupPanel upgradeCardPopup;
     [SerializeField] private DailyRewardPanelUI dailyRewardPanel;
+    [SerializeField] private UpgradeCardBagPanelUI upgradeCardBagPanel;
 
     /// <summary>战斗页内容区入口被点击时向上层抛出。</summary>
     public event Action<MainSceneAction> ContentActionClicked;
@@ -101,6 +102,20 @@ public class MainSceneBattlePageView : MonoBehaviour
                 Debug.LogWarning("[MainSceneBattlePageView] dailyRewardPanel 未绑定，签到入口退回直接领取。" +
                                  "请执行 Attack Barbarians → UI → Build Daily Reward Panel In MainScene。");
                 TryClaimDailyReward();
+                return true;
+
+            case MainSceneAction.UpgradeCardBag:
+                PlayUiSfx(GameConstants.AudioIds.SfxUiClick);
+                if (upgradeCardBagPanel != null)
+                {
+                    upgradeCardBagPanel.Show();
+                    return true;
+                }
+
+                // 背包面板未进场景时只给提示，别静默：入口点了必须有反馈。
+                Debug.LogWarning("[MainSceneBattlePageView] upgradeCardBagPanel 未绑定，升级卡背包打不开。" +
+                                 "请执行 Attack Barbarians → UI → Build Upgrade Card Bag Panel In MainScene。");
+                SetStatus("升级卡背包未接线，请跑背包构建菜单");
                 return true;
 
             case MainSceneAction.OnlineReward:
@@ -253,11 +268,13 @@ public class MainSceneBattlePageView : MonoBehaviour
         bool canClaimDaily = ServiceLocator.TryGet(out DailyRewardManager daily) && daily.CanClaimToday();
         bool hasAchievementReward = ServiceLocator.TryGet(out AchievementManager achievements) && achievements.HasClaimableRewards();
         bool canClaimLottery = ServiceLocator.TryGet(out MetaRewardService meta) && meta.CanClaimLottery(out _);
+        bool hasUsableCard = ServiceLocator.TryGet(out UpgradeCardManager upgradeCards) && upgradeCards.HasUsableCards();
 
         promotionCardPanel?.SetRedDot(MainSceneAction.DailySignIn, canClaimDaily);
         leftSideCardPanel?.SetRedDot(MainSceneAction.DailySignIn, canClaimDaily);
         leftSideCardPanel?.SetRedDot(MainSceneAction.Achievements, hasAchievementReward);
         leftSideCardPanel?.SetRedDot(MainSceneAction.LuckyDraw, canClaimLottery);
+        leftSideCardPanel?.SetRedDot(MainSceneAction.UpgradeCardBag, hasUsableCard);
         topSystemCardPanel?.SetRedDot(MainSceneAction.Mail, true);
         topSystemCardPanel?.SetRedDot(MainSceneAction.Social, true);
         topSystemCardPanel?.SetRedDot(MainSceneAction.Settings, false);

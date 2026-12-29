@@ -123,6 +123,7 @@ public class MainSceneView : MonoBehaviour
         GameEvents.UnsubscribeAdRewardFailed(OnAdRewardFailed);
         GameEvents.UnsubscribeAdRewardCompleted(OnAdRewardCompleted);
         GameEvents.UnsubscribeUpgradeCardGranted(OnUpgradeCardGranted);
+        GameEvents.UnsubscribeUpgradeCardUsed(OnUpgradeCardUsed);
         GameEvents.UnsubscribeBuffUnlockChanged(OnBuffUnlockChanged);
         isSubscribed = false;
     }
@@ -248,6 +249,7 @@ public class MainSceneView : MonoBehaviour
         GameEvents.SubscribeAdRewardFailed(OnAdRewardFailed);
         GameEvents.SubscribeAdRewardCompleted(OnAdRewardCompleted);
         GameEvents.SubscribeUpgradeCardGranted(OnUpgradeCardGranted);
+        GameEvents.SubscribeUpgradeCardUsed(OnUpgradeCardUsed);
         GameEvents.SubscribeBuffUnlockChanged(OnBuffUnlockChanged);
         isSubscribed = true;
     }
@@ -351,6 +353,21 @@ public class MainSceneView : MonoBehaviour
         if (args.Grants != null && args.Grants.Count > 0)
         {
             battlePage?.SetStatus($"获得升级卡：{args.Grants[0].DisplayName}");
+        }
+    }
+
+    /// <summary>升级卡使用后刷新战斗页，让背包入口红点跟着库存走。</summary>
+    private void OnUpgradeCardUsed(GameEventContext ctx)
+    {
+        if (ctx.Payload is not UpgradeCardUsedEventArgs args)
+        {
+            return;
+        }
+
+        battlePage?.RefreshAll();
+        if (!string.IsNullOrWhiteSpace(args.EffectDescription))
+        {
+            battlePage?.SetStatus(args.EffectDescription);
         }
     }
 

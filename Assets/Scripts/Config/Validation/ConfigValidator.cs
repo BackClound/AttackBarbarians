@@ -37,6 +37,11 @@ public static class ConfigValidator
         ValidateUniqueIds(database.BossSkills, result);
         ValidateUniqueIds(database.SpecialEnemyAbilities, result);
         ValidateUniqueIds(database.DropTables, result);
+        ValidateUniqueIds(database.ShopItems, result);
+        ValidateUniqueIds(database.Achievements, result);
+        ValidateUniqueIds(database.DailyRewardEntries, result);
+        ValidateUniqueIds(database.UpgradeCards, result);
+        ValidateUniqueIds(database.UpgradeCardRewardPools, result);
 
         ValidateEntries(database.Players, result);
         ValidateEntries(database.Enemies, result);
@@ -52,6 +57,11 @@ public static class ConfigValidator
         ValidateEntries(database.BossSkills, result);
         ValidateEntries(database.SpecialEnemyAbilities, result);
         ValidateEntries(database.DropTables, result);
+        ValidateEntries(database.ShopItems, result);
+        ValidateEntries(database.Achievements, result);
+        ValidateEntries(database.DailyRewardEntries, result);
+        ValidateEntries(database.UpgradeCards, result);
+        ValidateEntries(database.UpgradeCardRewardPools, result);
 
         ValidateWaveReferences(database, result);
         ValidateWaveScheduleReferences(database, result);
@@ -63,6 +73,7 @@ public static class ConfigValidator
         ValidateSkillUnlockTable(database, result);
         ValidateGameplayEventReferences(database, result);
         ValidateMapReferences(database, result);
+        ValidateUpgradeCardReferences(database, result);
 
         return result;
     }
@@ -703,6 +714,177 @@ public static class ConfigValidator
             }
         }
     }
+
+    /// <summary>
+    /// 校验升级卡 ↔ 奖池的双向引用与条目权重，并连带校验商店 / 签到引用的奖池 ID。
+    /// </summary>
+    /// <remarks>
+    /// 正向：奖池里引用的卡必须登记在 <see cref="ConfigDatabaseSO.UpgradeCards"/>，否则运行时
+    /// <c>TryGetUpgradeCard(configId)</c> 取不到；<c>weight &lt;= 0</c> 会被
+    /// <see cref="UpgradeCardPoolEntryConfig.Weight"/> 的 <c>Mathf.Max(1, weight)</c> 静默钳制，
+    /// 所以按 <c>RawWeight</c> 报。反向：卡没被任何池引用就等于玩家拿不到。
+    /// </remarks>
+    /// <param name="database">配置总表。</param>
+    /// <param name="result">校验结果容器。</param>
+    private static void ValidateUpgradeCardReferences(ConfigDatabaseSO database, ConfigValidationResult result)
+    {
+        // 奖池引用存在性是错误级检查，与池表是否为空无关：池表为空（漏跑
+        // Upgrade Card → Create All Upgrade Cards & Reward Pools）时商店照样扣钱不发卡，更要查。
+        ValidateUpgradeCardPoolConsumers(database, result);
+
+        IReadOnlyList<UpgradeCardRewardPoolSO> pools = database.UpgradeCardRewardPools;
+        var referencedCardIds = new HashSet<string>(32);
+        bool hasGenericSkillEntry = false;
+        bool hasGenericAttributeEntry = false;
+        for (int i = 0; pools != null && i < pools.Count; i++)
+        {
+            UpgradeCardRewardPoolSO pool = pools[i];
+            IReadOnlyList<UpgradeCardPoolEntryConfig> entries = pool?.Entries;
+            if (pool == null || entries == null)
+            {
+                continue;
+            }
+
+            for (int j = 0; j < entries.Count; j++)
+            {
+                UpgradeCardPoolEntryConfig entry = entries[j];
+                if (entry?.Card == null)
+                {
+                    continue;
+                }
+
+                string cardId = entry.Card.ConfigId;
+                if (string.IsNullOrWhiteSpace(cardId) || !database.TryGetUpgradeCard(cardId, out _))
+                {
+                    result.AddError(pool.name, $"entries[{j}] 引用的升级卡未登记在 UpgradeCards: {entry.Card.name}");
+                }
+                else
+                {
+                    referencedCardIds.Add(cardId);
+                }
+
+                if (entry.RawWeight <= 0)
+                {
+                    result.AddWarning(
+                        pool.name,
+                        $"entries[{j}]={cardId} 的 weight={entry.RawWeight}，运行时会按 Mathf.Max(1, weight) 钳成 1：" +
+                        "几乎抽不到但仍占池位。");
+                }
+
+                if (entry.Card.Category == UpgradeCardCategory.GenericSkill)
+                {
+                    hasGenericSkillEntry = true;
+                }
+                else if (entry.Card.Category == UpgradeCardCategory.GenericAttribute)
+                {
+                    hasGenericAttributeEntry = true;
+                }
+            }
+        }
+
+        // 池表整体为空时不报孤儿，否则新建项目会被整表警告淹没。
+        if (pools == null || pools.Count == 0)
+        {
+            return;
+        }
+
+        // 通用卡条目在发放时会随机展开（UpgradeCardManager.cs:578-592 走 UpgradeCardConstants 的
+        // AllSkillConfigIds / CoreAttributeStats），所以这些具体卡虽然没被池直接引用，玩家照样拿得到。
+        if (hasGenericSkillEntry)
+        {
+            for (int i = 0; i < UpgradeCardConstants.AllSkillConfigIds.Length; i++)
+            {
+                referencedCardIds.Add(UpgradeCardConstants.GetSkillCardConfigId(UpgradeCardConstants.AllSkillConfigIds[i]));
+            }
+        }
+
+        if (hasGenericAttributeEntry)
+        {
+            for (int i = 0; i < UpgradeCardConstants.CoreAttributeStats.Length; i++)
+            {
+                referencedCardIds.Add(UpgradeCardConstants.GetAttributeConfigId(UpgradeCardConstants.CoreAttributeStats[i]));
+            }
+        }
+
+        IReadOnlyList<UpgradeCardSO> cards = database.UpgradeCards;
+        for (int i = 0; cards != null && i < cards.Count; i++)
+        {
+            UpgradeCardSO card = cards[i];
+            if (card == null || string.IsNullOrWhiteSpace(card.ConfigId) || referencedCardIds.Contains(card.ConfigId))
+            {
+                continue;
+            }
+
+            result.AddWarning(card.name, "未被任何升级卡奖池引用（含通用卡展开可产出的具体卡），玩家无法通过抽卡获得: " +
+                                         $"{card.ConfigId}");
+        }
+    }
+
+    /// <summary>
+    /// 校验商店商品与签到条目引用的升级卡奖池 ID 是否存在。
+    /// </summary>
+    /// <remarks>
+    /// 商店口径按运行时的读取条件对齐：<c>ShopManager.GrantReward</c> 只在
+    /// <c>GrantsUpgradeCard</c>（<c>ShopManager.cs:591-593</c>）为真时把 <c>rewardConfigId</c> 交给
+    /// <see cref="UpgradeCardManager.TryGrantFromPool"/>，而后者只解析 <see cref="UpgradeCardRewardPoolSO"/>
+    /// （<c>UpgradeCardManager.cs:493-503</c>），<c>RewardPoolSO</c> 那条路一行都不读这个字段。
+    /// 所以：非宝箱类商品填了 <c>rewardConfigId</c> 不报错（运行时装死忽略），填成 <c>RewardPoolSO</c> 的 ID 要报错。
+    /// </remarks>
+    /// <param name="database">配置总表。</param>
+    /// <param name="result">校验结果容器。</param>
+    private static void ValidateUpgradeCardPoolConsumers(ConfigDatabaseSO database, ConfigValidationResult result)
+    {
+        if (database.ShopItems != null)
+        {
+            for (int i = 0; i < database.ShopItems.Count; i++)
+            {
+                ShopItemSO item = database.ShopItems[i];
+                if (item == null || !GrantsUpgradeCardAtRuntime(item))
+                {
+                    continue;
+                }
+
+                string poolId = item.RewardConfigId;
+                if (database.TryGetUpgradeCardRewardPool(poolId, out _))
+                {
+                    continue;
+                }
+
+                result.AddError(item.name,
+                    "rewardConfigId 指向的升级卡奖池不存在（运行时只解析 UpgradeCardRewardPools，" +
+                    $"RewardPoolSO 的 ID 不算）: {poolId}");
+            }
+        }
+
+        if (database.DailyRewardEntries == null)
+        {
+            return;
+        }
+
+        for (int i = 0; i < database.DailyRewardEntries.Count; i++)
+        {
+            DailyRewardEntrySO entry = database.DailyRewardEntries[i];
+            if (entry == null || !entry.HasUpgradeCardReward)
+            {
+                continue;
+            }
+
+            if (!database.TryGetUpgradeCardRewardPool(entry.UpgradeCardPoolConfigId, out _))
+            {
+                result.AddError(entry.name, $"upgradeCardPoolConfigId 不存在: {entry.UpgradeCardPoolConfigId}");
+            }
+        }
+    }
+
+    /// <summary>
+    /// 复刻 <c>ShopManager.GrantsUpgradeCard</c>（<c>ShopManager.cs:591-593</c>，该方法是 private，
+    /// 配置层不反向引用商店层）：奖励类型显式为升级卡，或宝箱类商品配了奖池引用。
+    /// </summary>
+    /// <param name="item">商店商品配置。</param>
+    /// <returns>运行时会读 <c>rewardConfigId</c> 时返回 true。</returns>
+    private static bool GrantsUpgradeCardAtRuntime(ShopItemSO item) =>
+        item.RewardType == ShopRewardType.UpgradeCard ||
+        (item.HasRewardConfig && item.ConfigId != null && item.ConfigId.Contains("crate"));
 
     /// <summary>
     /// 按修正类型顺序将指定属性的修正列表应用到基础值。

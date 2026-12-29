@@ -51,4 +51,6 @@ public enum MainSceneAction
     Social,
     /// <summary>设置入口。</summary>
     Settings,
+    /// <summary>升级卡背包入口。</summary>
+    UpgradeCardBag,
 }

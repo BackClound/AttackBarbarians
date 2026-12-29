@@ -174,6 +174,11 @@ public static class MainSceneBuilder
         DailyRewardPanelUI dailyRewardPanel = DailyRewardPanelBuilder.CreateDailyRewardPanel(
             battleRootGo.transform as RectTransform);
 
+        // Fix-6 场景接线：升级卡背包面板 + 左侧「卡包」入口（入口必须进 cards 数组，见 EnsureBagEntryButton）
+        UpgradeCardBagPanelUI upgradeCardBagPanel = UpgradeCardBagPanelBuilder.CreateUpgradeCardBagPanel(
+            battleRootGo.transform as RectTransform);
+        UpgradeCardBagPanelBuilder.EnsureBagEntryButton(leftPanel);
+
         SerializedObject battleSo = new SerializedObject(battlePage);
         battleSo.FindProperty("battleSceneName").stringValue = "BattleScene";
         battleSo.FindProperty("loadBattleSceneOnStart").boolValue = true;
@@ -190,6 +195,7 @@ public static class MainSceneBuilder
         battleSo.FindProperty("metaRewardPage").objectReferenceValue = metaRewardPage;
         battleSo.FindProperty("upgradeCardPopup").objectReferenceValue = upgradeCardPopup;
         battleSo.FindProperty("dailyRewardPanel").objectReferenceValue = dailyRewardPanel;
+        battleSo.FindProperty("upgradeCardBagPanel").objectReferenceValue = upgradeCardBagPanel;
         battleSo.ApplyModifiedPropertiesWithoutUndo();
 
         MainSceneView view = canvasObject.GetComponent<MainSceneView>();
@@ -509,7 +515,7 @@ public static class MainSceneBuilder
     /// <param name="subtitle">副标题。</param>
     /// <param name="accent">强调色。</param>
     /// <param name="action">主场景动作枚举。</param>
-    private static GeneralCardPanel CreateIconButton(RectTransform parent, string name, Vector2 position, Vector2 size, string title, string subtitle, Color accent, MainSceneAction action)
+    internal static GeneralCardPanel CreateIconButton(RectTransform parent, string name, Vector2 position, Vector2 size, string title, string subtitle, Color accent, MainSceneAction action)
     {
         Image background = CreatePanel(parent, name, position, size, PanelBlue);
         Button button = background.gameObject.AddComponent<Button>();

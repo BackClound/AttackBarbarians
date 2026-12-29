@@ -152,6 +152,7 @@ public static class GameConstants
         public const string Shop = "ui.shop";
         public const string SignIn = "ui.sign_in";
         public const string Achievement = "ui.achievement";
+        public const string UpgradeCardBag = "ui.upgrade_card_bag";
     }
 
     /// <summary>音频资源标识符，供 <see cref="AudioManager"/> 与事件系统引用。</summary>

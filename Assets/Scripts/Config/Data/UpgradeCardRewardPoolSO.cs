@@ -51,6 +51,8 @@ public class UpgradeCardPoolEntryConfig
 
     /// <summary>关联的升级卡。</summary>
     public UpgradeCardSO Card => card;
-    /// <summary>抽取权重。</summary>
+    /// <summary>抽取权重（非法值会被钳到 1，校验请用 <see cref="RawWeight"/>）。</summary>
     public int Weight => Mathf.Max(1, weight);
+    /// <summary>权重原值，供 <c>ConfigValidator</c> 抓「填了 0 却被静默钳成 1」。</summary>
+    public int RawWeight => weight;
 }

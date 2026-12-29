@@ -282,7 +282,7 @@ public static class ShopCratePopupBuilder
     /// <summary>构建 UpgradeCardDisplayView 完整卡片 UI。</summary>
     /// <param name="parent">父级。</param>
     /// <param name="name">节点名称。</param>
-    private static UpgradeCardDisplayView BuildCardView(RectTransform parent, string name)
+    internal static UpgradeCardDisplayView BuildCardView(RectTransform parent, string name)
     {
         Image border = CreatePanel(parent, name, Vector2.zero, parent.sizeDelta, PanelDeep);
         UiRarityVisual rarity = border.gameObject.AddComponent<UiRarityVisual>();

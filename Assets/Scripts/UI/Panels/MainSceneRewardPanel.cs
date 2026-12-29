@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using UnityEngine;
 
 /// <summary>
@@ -12,6 +13,9 @@ public class MainSceneRewardPanel : MonoBehaviour
 
     /// <summary>奖励行卡片被点击时触发。</summary>
     public event Action<MainSceneAction> RewardClicked;
+
+    /// <summary>倒计时自刷新协程句柄，面板隐藏时为 null。</summary>
+    private Coroutine countdownTicker;
 
     /// <summary>绑定各奖励 Widget 点击事件。</summary>
     private void Awake()
@@ -48,6 +52,37 @@ public class MainSceneRewardPanel : MonoBehaviour
         if (offlineReward != null)
         {
             offlineReward.Clicked -= OnRewardClicked;
+        }
+    }
+
+    /// <summary>面板可见时启动倒计时自刷新（Fix-6：服务侧不广播，UI 自己按秒刷）。</summary>
+    private void OnEnable()
+    {
+        if (countdownTicker == null)
+        {
+            countdownTicker = StartCoroutine(CountdownRoutine());
+        }
+    }
+
+    /// <summary>面板隐藏时停掉倒计时协程，避免离屏空转。</summary>
+    private void OnDisable()
+    {
+        if (countdownTicker != null)
+        {
+            StopCoroutine(countdownTicker);
+            countdownTicker = null;
+        }
+    }
+
+    /// <summary>每秒刷新一次三条奖励的倒计时与红点；用 Realtime 以匹配按 UTC 计算的奖励计时。</summary>
+    private IEnumerator CountdownRoutine()
+    {
+        var wait = new WaitForSecondsRealtime(1f);
+        while (true)
+        {
+            yield return wait;
+            Refresh();
+            ApplyRedDots();
         }
     }
 

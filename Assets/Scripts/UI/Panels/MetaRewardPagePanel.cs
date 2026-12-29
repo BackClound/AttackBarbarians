@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -20,6 +21,9 @@ public class MetaRewardPagePanel : MonoBehaviour
 
     /// <summary>弹层关闭时触发。</summary>
     public event Action Closed;
+
+    /// <summary>倒计时自刷新协程句柄，弹层关闭时为 null。</summary>
+    private Coroutine countdownTicker;
 
     /// <summary>绑定关闭按钮与各奖励行点击，默认隐藏。</summary>
     private void Awake()
@@ -59,6 +63,7 @@ public class MetaRewardPagePanel : MonoBehaviour
         }
 
         Refresh();
+        StartCountdownTicker();
     }
 
     /// <summary>隐藏 Meta 奖励页并触发 <see cref="Closed"/>。</summary>
@@ -69,7 +74,40 @@ public class MetaRewardPagePanel : MonoBehaviour
             root.SetActive(false);
         }
 
+        StopCountdownTicker();
         Closed?.Invoke();
+    }
+
+    /// <summary>启动倒计时自刷新协程（Fix-6：服务侧不广播，弹层开着时由 UI 按秒刷）。</summary>
+    private void StartCountdownTicker()
+    {
+        if (countdownTicker == null)
+        {
+            countdownTicker = StartCoroutine(CountdownRoutine());
+        }
+    }
+
+    /// <summary>停掉倒计时自刷新协程。</summary>
+    private void StopCountdownTicker()
+    {
+        if (countdownTicker != null)
+        {
+            StopCoroutine(countdownTicker);
+            countdownTicker = null;
+        }
+    }
+
+    /// <summary>每秒刷新四条奖励的倒计时与红点；用 Realtime 以匹配按 UTC 计算的奖励计时。</summary>
+    private IEnumerator CountdownRoutine()
+    {
+        var wait = new WaitForSecondsRealtime(1f);
+        while (root != null && root.activeInHierarchy)
+        {
+            yield return wait;
+            Refresh();
+        }
+
+        countdownTicker = null;
     }
 
     /// <summary>刷新在线/离线/抽奖/通关奖励文案与红点。</summary>
