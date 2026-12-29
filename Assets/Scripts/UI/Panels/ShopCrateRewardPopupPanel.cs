@@ -170,6 +170,12 @@ public class ShopCrateRewardPopupPanel : MonoBehaviour
         Transform panel = transform.Find("Panel");
         if (panel == null)
         {
+            // builder 分层后弹窗内容在 Root/Panel 下（宿主常驻激活、Root 控制显隐）。
+            panel = transform.Find("Root/Panel");
+        }
+
+        if (panel == null)
+        {
             panel = transform;
         }
 

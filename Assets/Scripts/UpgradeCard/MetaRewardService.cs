@@ -22,6 +22,14 @@ public class MetaRewardService : MonoBehaviour, IGameSystem
     [SerializeField] private string lotteryPoolId = UpgradeCardConstants.PoolIds.Lottery;
     [SerializeField] private string stageRewardPoolId = UpgradeCardConstants.PoolIds.StageReward;
 
+    [Header("Lottery (多抽 / 保底)")]
+    [Tooltip("一次免费抽奖发几张卡。填 10 即十连；改数不改代码。")]
+    [SerializeField] private int lotteryDrawCount = 1;
+    [Tooltip("保底阈值：累计多少抽没出达标稀有度就强制出。<=0 = 关闭保底，也不读写存档计数。")]
+    [SerializeField] private int lotteryPityThreshold = 10;
+    [Tooltip("保底必出的最低稀有度。当前抽奖池里达标的只有两张通用卡，详见 docs/TODO.md 的提醒。")]
+    [SerializeField] private UpgradeRarity lotteryPityMinRarity = UpgradeRarity.Rare;
+
     private SaveManager saveManager;
     private UpgradeCardManager upgradeCardManager;
     private bool isInitialized;
@@ -138,6 +146,34 @@ public class MetaRewardService : MonoBehaviour, IGameSystem
         return remaining <= TimeSpan.Zero ? "免费" : FormatDuration((int)remaining.TotalSeconds);
     }
 
+    /// <summary>一次免费抽奖发放的卡数（取 <c>lotteryDrawCount</c>，至少 1）。</summary>
+    public int LotteryDrawCount => Mathf.Max(1, lotteryDrawCount);
+
+    /// <summary>保底阈值；&lt;= 0 表示保底关闭，此时既不强制也不读写存档计数。</summary>
+    public int LotteryPityThreshold => lotteryPityThreshold;
+
+    /// <summary>保底必出的最低稀有度。</summary>
+    public UpgradeRarity LotteryPityMinRarity => lotteryPityMinRarity;
+
+    /// <summary>当前保底计数：累计多少抽没出达标稀有度的卡。</summary>
+    public int LotteryPityCount => upgradeCardManager != null ? upgradeCardManager.GachaPityCounter : 0;
+
+    /// <summary>获取保底进度展示文本，供抽奖行副标题使用。</summary>
+    /// <returns>形如 <c>保底 7/10</c>，下一次即触发时追加 <c>·下次必出</c>；保底关闭时返回空串。</returns>
+    public string GetLotteryPityText()
+    {
+        int threshold = LotteryPityThreshold;
+        if (threshold <= 0)
+        {
+            return string.Empty;
+        }
+
+        int current = Mathf.Clamp(LotteryPityCount, 0, threshold);
+        return current + 1 >= threshold
+            ? $"保底 {current}/{threshold}·下次必出"
+            : $"保底 {current}/{threshold}";
+    }
+
     /// <summary>获取关卡/阶段奖励冷却展示文本。</summary>
     /// <returns>倒计时文本；可领取时返回 "可领取"。</returns>
     public string GetStageRewardTimerText()
@@ -197,7 +233,12 @@ public class MetaRewardService : MonoBehaviour, IGameSystem
             return false;
         }
 
-        if (!GrantPool(lotteryPoolId, 1, UpgradeCardRewardSource.Lottery))
+        if (!GrantPool(
+                lotteryPoolId,
+                LotteryDrawCount,
+                UpgradeCardRewardSource.Lottery,
+                LotteryPityThreshold,
+                LotteryPityMinRarity))
         {
             return false;
         }
@@ -360,6 +401,50 @@ public class MetaRewardService : MonoBehaviour, IGameSystem
         }
 
         return upgradeCardManager.TryGrantFromPool(poolId, drawCount, source, out _);
+    }
+
+    /// <summary>从指定奖池发放升级卡奖励，带「累计 N 抽必出某稀有度」保底。</summary>
+    /// <param name="poolId">奖池配置 ID。</param>
+    /// <param name="drawCount">抽取次数。</param>
+    /// <param name="source">奖励来源。</param>
+    /// <param name="pityThreshold">保底阈值；&lt;= 0 关闭保底。</param>
+    /// <param name="pityMinRarity">保底必出的最低稀有度。</param>
+    /// <returns>发放成功返回 <c>true</c>。</returns>
+    private bool GrantPool(
+        string poolId,
+        int drawCount,
+        UpgradeCardRewardSource source,
+        int pityThreshold,
+        UpgradeRarity pityMinRarity)
+    {
+        if (upgradeCardManager == null)
+        {
+            Debug.LogWarning("[MetaRewardService] UpgradeCardManager 未就绪");
+            return false;
+        }
+
+        return upgradeCardManager.TryGrantFromPool(poolId, drawCount, source, pityThreshold, pityMinRarity, out _);
+    }
+
+    /// <summary>
+    /// 调试用：忽略冷却连抽 10 次，用来验保底触发与计数归零（免费抽奖按小时冷却，靠点入口等不到）。
+    /// 不写 <c>lastLotteryUtcTicks</c>，所以跑完冷却照旧。
+    /// </summary>
+    [ContextMenu("Debug/Draw Lottery 10 Times Ignore Cooldown")]
+    private void DebugDrawLotteryTenTimes()
+    {
+        for (int i = 0; i < 10; i++)
+        {
+            GrantPool(
+                lotteryPoolId,
+                LotteryDrawCount,
+                UpgradeCardRewardSource.Lottery,
+                LotteryPityThreshold,
+                LotteryPityMinRarity);
+        }
+
+        Debug.Log($"[MetaRewardService] 保底连抽结束：计数 {LotteryPityCount}/{LotteryPityThreshold}，" +
+                  $"阈值 {LotteryPityThreshold}，达标稀有度 {LotteryPityMinRarity}，每次 {LotteryDrawCount} 张。");
     }
 
     /// <summary>将秒数格式化为 HH:MM:SS 文本。</summary>

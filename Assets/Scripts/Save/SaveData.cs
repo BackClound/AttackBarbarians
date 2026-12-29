@@ -59,6 +59,12 @@ public class SaveData
     public long lastLotteryUtcTicks;
     public long lastStageRewardClaimUtcTicks;
 
+    /// <summary>
+    /// 幸运抽奖保底计数：累计多少抽没出「稀有及以上」的卡，达到阈值时下一抽强制保底。
+    /// 出保底目标稀有度或触发强制保底时归零；阈值与是否启用由 <c>MetaRewardService</c> 决定。
+    /// </summary>
+    public int gachaPityCounter;
+
     public SettingsData settings = new SettingsData();
     public SaveStatisticsData statistics = new SaveStatisticsData();
     public RunProgressData runProgress = new RunProgressData();
@@ -101,6 +107,7 @@ public class SaveData
             lastOfflineRewardClaimUtcTicks = 0,
             lastLotteryUtcTicks = 0,
             lastStageRewardClaimUtcTicks = 0,
+            gachaPityCounter = 0,
             settings = SettingsData.CreateDefault(),
             statistics = SaveStatisticsData.CreateDefault(),
             runProgress = RunProgressData.CreateDefault(),

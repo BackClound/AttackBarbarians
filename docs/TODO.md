@@ -1,6 +1,6 @@
 # 升级卡系统 — 待办事项
 
-> 最后更新：2026-12-29（同日第四轮：**Fix-7 稀有度权重乘数代码落地** —— 抽取与爆率预览改读新属性 `UpgradeCardPoolEntryConfig.EffectiveWeight`（基础权重 × 条目覆写 × 稀有度乘数），乘数表在 `UpgradeCardConstants.GetRarityWeightMultiplier`，取值照抄局内 `UpgradeManager.GetEffectiveWeight`；条目上新增可覆写字段 `weightMultiplier`（默认 1，老资产不用重跑菜单）。至此**任务 1 的代码项全部收口**，只剩三处场景资产债（见下）。同日第三轮的 **Fix-6 代码全部落地并按评审补了 6 处** —— 升级卡背包面板 + 格子组件 + 主城「卡包」入口、四条 Meta 倒计时改 UI 侧每秒轮询、`ConfigValidator` 五类进清单并补双向引用 / 权重 / 奖池消费端校验；补修的是背包随页面切换不收口（新记为缺陷 15）、奖池消费端检查被空池守卫误屏蔽、商店校验口径与 `ShopManager` 不一致、通用卡展开导致的孤儿误报、点一次「使用」重建两遍格子列表。背包的场景资产**待跑** `Attack Barbarians → UI → Build Upgrade Card Bag Panel In MainScene`。上一轮的 Fix-1 ~ Fix-5 资产状态不变：`7ef779e 创建UI资源` 重建并入库了两个场景，`8774e4d` 带进 21 张图标 PNG 与 21 处 `icon` 绑定、4 张属性卡的 `attributeModifiersPerLevel`。仍未跑的两个旧菜单：`ShopCrateRewardPopup` 4 字段（缺陷 8/9）与 BattleScene 暂停面板三个按钮（缺陷 14））
+> 最后更新：2026-12-29（同日第五轮：**任务 2 收尾 —— Fix-8 ~ Fix-11 代码全部落地**。Fix-8 广告免费宝箱发卡改走商品资产（新增两条 `shop.ad_crate_*` 资产由 Shop 菜单生成，奖池与抽数不再硬编码），顺带堵掉「弹窗再抽一次」能把 0 价广告位当普通商品买的洞；Fix-9 给 `ShopCratePopupBuilder` 的两个弹窗拆出常驻激活宿主 + 默认隐藏 `Root`（缺陷 9 的根因，builder 侧已修，**待跑菜单**）；Fix-10 主城侧边「幸运抽奖」改成只开面板、不再顺手直接领取，`DailyRewardPanelUI` / `MetaRewardPagePanel` 补上随页面切换自收口（缺陷 15 剩余两项）；Fix-11 抽奖多抽 + 保底落地：`SaveData.gachaPityCounter` + 存档版本 **4 → 5**（`MigrateV4ToV5` 已挂进 switch），阈值与次数是 `MetaRewardService` 上的序列化字段，默认 **10 抽 / Rare 起步 / 单抽**，改数不改代码。同日第四轮：**Fix-7 稀有度权重乘数代码落地** —— 抽取与爆率预览改读新属性 `UpgradeCardPoolEntryConfig.EffectiveWeight`（基础权重 × 条目覆写 × 稀有度乘数），乘数表在 `UpgradeCardConstants.GetRarityWeightMultiplier`，取值照抄局内 `UpgradeManager.GetEffectiveWeight`；条目上新增可覆写字段 `weightMultiplier`（默认 1，老资产不用重跑菜单）。至此**任务 1 的代码项全部收口**，只剩三处场景资产债（见下）。同日第三轮的 **Fix-6 代码全部落地并按评审补了 6 处** —— 升级卡背包面板 + 格子组件 + 主城「卡包」入口、四条 Meta 倒计时改 UI 侧每秒轮询、`ConfigValidator` 五类进清单并补双向引用 / 权重 / 奖池消费端校验；补修的是背包随页面切换不收口（新记为缺陷 15）、奖池消费端检查被空池守卫误屏蔽、商店校验口径与 `ShopManager` 不一致、通用卡展开导致的孤儿误报、点一次「使用」重建两遍格子列表。背包的场景资产**待跑** `Attack Barbarians → UI → Build Upgrade Card Bag Panel In MainScene`。上一轮的 Fix-1 ~ Fix-5 资产状态不变：`7ef779e 创建UI资源` 重建并入库了两个场景，`8774e4d` 带进 21 张图标 PNG 与 21 处 `icon` 绑定、4 张属性卡的 `attributeModifiersPerLevel`。缺陷 8 经复核**其实早已闭环**（4 个字段在场景里全绑），旧菜单待跑的说法只剩缺陷 9 那一个）
 
 > 范围：升级卡数据、奖励发放、各场景领取页面
 
@@ -136,7 +136,7 @@
   - 通用卡（`GenericSkill` / `GenericAttribute`）发放时已随机展开，库存常态为 0，所以**照旧列出但使用按钮置灰**，免得「卡去哪了」。
   - 场景接线：新增 [UpgradeCardBagPanelBuilder.cs](Assets/Editor/UpgradeCardBagPanelBuilder.cs)，菜单 `Attack Barbarians → UI → Build Upgrade Card Bag Panel In MainScene`；`MainSceneBuilder.CreateMainScene` 同步调用它，两条路径产物一致。入口按钮**按 `Action` 去重后追加**进 `MainSceneCardPanel.cards`（不整表覆盖，避免抹掉手工加过的入口）。
   - 没复用 `TechBuffUnlockCardBagPanel`：确认其类型硬绑 `BuffUnlockInventorySlot`。
-  - **切页面不收口的坑已在面板内自处理**（面板宿主在 `BattlePagePanelRoot` 下，切页面只 `SetActive` 整页，`root.activeSelf` 不变，见缺陷 15）：`OnDisable` 里若 `IsRootActive` 为真就 `ForceHideImmediate()`，`OnEnable` 里若还开着就补一次 `RefreshAll()`（整页关着期间 `Granted` / `Used` 事件全丢）。同目录的 `DailyRewardPanelUI` / `MetaRewardPagePanel` 没这层兜底，仍属缺陷 15。
+  - **切页面不收口的坑已在面板内自处理**（面板宿主在 `BattlePagePanelRoot` 下，切页面只 `SetActive` 整页，`root.activeSelf` 不变，见缺陷 15）：`OnDisable` 里若 `IsRootActive` 为真就 `ForceHideImmediate()`，`OnEnable` 里若还开着就补一次 `RefreshAll()`（整页关着期间 `Granted` / `Used` 事件全丢）。同目录的 `DailyRewardPanelUI` / `MetaRewardPagePanel` 当时没这层兜底，已于 Fix-10（2026-12-29 同日第五轮）补上。
 - **在线/离线/抽奖/通关倒计时：改为 UI 侧按秒轮询，代码已落地**
   - `MainSceneRewardPanel`（`OnEnable`/`OnDisable` 起停）与 `MetaRewardPagePanel`（`Show`/`Hide` 起停）各加一条 `WaitForSecondsRealtime(1f)` 协程，只在可见时刷。
   - 没选「在服务里按秒广播」：`MetaRewardService.Tick`（[MetaRewardService.cs:54-71](Assets/Scripts/UpgradeCard/MetaRewardService.cs#L54-L71)）每帧被调、每攒满 1 秒写一次存档，加事件等于每秒必定 `GameEvents.Publish` 一次，而 `Publish` 在 `EnableDebugLogging` 打开时每次打一行日志（[GameEvents.cs:1079-1083](Assets/Scripts/Events/GameEvents.cs#L1079-L1083)）。用 `WaitForSecondsRealtime` 而非 `WaitForSeconds`，因为四条计时都按 UTC 墙钟算（`GetOnlineRewardRemaining` 等），`Time.timeScale` 不该影响它。
@@ -184,6 +184,40 @@
   - `DistributeWeight` 在条目权重小于目标卡数时会让预览偏斜（例如权重 2 摊给 7 张卡只有 2 张拿得到）：抽取是等概率的，预览会低估。本轮之前就用整数同一套逻辑，未改。
 
 
+### Fix-8 · 广告免费宝箱发卡走商品资产 —— ✅ 代码已落地（2026-12-29 同日第五轮），**待跑两个菜单**
+
+- **原现状**：`ShopManager.TryClaimAdFreeSupply` 里奖池按 configId 二选一、抽数硬编码 `1`（原 `ShopManager.cs:448-453`），且 `Assets/Resources/Config/Shop/` 下**没有** `ShopItem_shop_ad_crate_*.asset`（本轮 `ls` 实测：11 个商品资产，`shop.ad_crate_common` / `shop.ad_crate_premium` 均缺）。付费宝箱那条链早已改成读 `ShopItemSO.rewardConfigId` + `drawCount`（Fix-3），广告这条是漏网。
+- **改动点**：
+  1. [`ShopConfigBootstrapMenu`](Assets/Editor/Config/ShopConfigBootstrapMenu.cs) 补建两条广告补给位商品资产（`shop.ad_crate_common` 奖金币 500、`shop.ad_crate_premium` 奖钻石 5，与 `TryResolveAdFreeSupply` 内置表同值），**只 `RegisterInDatabase`、不进 `catalog.items`** —— 它们是 0 价的广告位，不该出现在将来的可购买列表里；`ShopManager.TryResolveItem` 会回落到 `ConfigManager.TryGetShopItem`，照样解析得到。
+  2. `ShopManager` 新增 `GrantAdCrateCards(configId)`：奖池与抽数走 `TryResolveItem` + `item.RewardConfigId` / `ResolveDrawCount(item)`，与 `GrantReward` 同一语义；资产缺或未配 `rewardConfigId` 时退回旧的「按 configId 猜池 + 1 抽」并 `LogWarning` 点名要跑的两个菜单，不留静默。
+  3. `UpgradeCardConfigBootstrapMenu.UpdateShopCrates` 一行没动 —— 它早已包含这两条 configId（`:503-510`），此前只因为资产不存在而 `LogWarning` 跳过；资产建好后重跑该菜单会自动补上 `rewardConfigId` 与 `drawCount`。
+  4. 顺带堵洞：`CanPurchase` 新增一条守卫，`TryResolveAdFreeSupply` 认得的 configId 一律拒绝按普通商品购买。资产价格写成 0 之后，`ShopCrateRewardPopupPanel` 的「再抽一次」回调是 `ShopSceneView.OnPurchaseRequested → shop.TryPurchase`（`ShopSceneView.cs:158-173`），不挡就等于给广告位开了一个不看广告、不受每日上限的白拿口子。
+- **你要做什么**：按顺序跑 `Attack Barbarians → Shop → Create Default Shop Assets`（建两条资产）→ `Attack Barbarians → Upgrade Card → Create All Upgrade Cards & Reward Pools`（往资产里写 `rewardConfigId` + `drawCount`）。跑完 Console 里原先那两条「未找到商品资产」警告应消失。
+- **注意**：Shop 菜单会把全部商品的 `rewardAmount` 重写成货币数额（缺陷 1 的老问题，Fix-3 后只影响货币字段），跑完不必再手工回改。
+
+### Fix-9 · 补给箱两个弹窗补宿主/Root 分层 —— ✅ builder 已改（2026-12-29 同日第五轮），**待跑菜单**
+
+- **根因**（缺陷 9）：`ShopCratePopupBuilder` 把组件挂在默认隐藏的弹窗节点上、`root` 写成自身。`ShopCrateRewardPopupPanel.Awake` 末尾调 `Hide()`，挂默认隐藏节点时 `Awake` 推迟到首次 `Show()` 的 `SetActive(true)` 才执行 ⇒ **第一次抽卡不弹窗**。奖池预览弹窗同款。
+- **改动点**：`CreateRewardPopup` / `CreatePoolPreviewPopup` 改成两层 —— 常驻激活的宿主（`ShopCrateRewardPopup` / `ShopCratePoolPreview`，组件挂这里）+ 默认隐藏的 `Root` 子节点（`root` 序列化字段指它），照 `MetaRewardPageBuilder.cs:102-146` 的写法；菜单末尾补了 `SaveScene`。`ShopCrateRewardPopupPanel.EnsureRewardGridReady` 的 `transform.Find("Panel")` 兜底加认 `Root/Panel`，否则分层后运行时自建滚动网格会找不到父节点。
+- **你要做什么**：跑 `Attack Barbarians → UI → Build Shop Crate Popups In MainScene`（会自己存盘）。重跑幂等：`BuildAndWire` 先按名字 `DestroyImmediate` 旧节点再建。
+- **跑之前的场景状态**：缺陷 8 其实早已闭环（`MainScene.unity:52354-52357` 四个字段全绑非空），但缺陷 9 仍在 —— `:52316` `m_IsActive: 0`、`:52350` `root: {fileID: 1814271665}` 与自身 `m_GameObject` 同号。
+
+### Fix-10 · 抽奖入口与两个面板随页面收口 —— ✅ 代码已落地（2026-12-29 同日第五轮），**不需要跑菜单**
+
+- **入口不再双效果**：`MainSceneBattlePageView` 的 `LuckyDraw` 分支原先是 `metaRewardPage?.Show()` 之后又 `TryHandleAction(action)`，而后者会直接 `meta.TryClaimLottery()` ⇒ 点一次侧边入口既开面板又白扣一次 1 小时冷却。改成只 `Show()`；面板未接线时退回旧的直接抽取并 `LogWarning` 点名菜单（同 `DailySignIn` 分支的兜底写法）。
+- **两面板自收口**：`DailyRewardPanelUI` 照背包面板补 `OnDisable` 里 `IsRootActive → ForceHideImmediate()`、`OnEnable` 里补刷；`MetaRewardPagePanel`（非 `UiPanelBase`，没有那两个 API）改成 `OnDisable` 里 `root.activeSelf` 为真就 `Hide()`、`OnEnable` 里还开着就补 `Refresh()` + 重启倒计时协程。缺陷 15 的两条剩余项至此清掉，**根治（宿主提到与 `BottomNav` 同级 + `ShowPage` 统一收口）仍未做**，见缺陷 15。
+
+### Fix-11 · 抽奖多抽与保底 —— ✅ 代码已落地（2026-12-29 同日第五轮），**不需要跑菜单**
+
+- **存档**：`SaveData.gachaPityCounter`（int，累计多少抽没出达标稀有度）+ `SaveConstants.CurrentVersion` **4 → 5** + `MigrateV4ToV5`（只把负数校平为 0，缺字段时 `JsonUtility` 留的默认值正好是 0）。按 CLAUDE.md 的规矩，常量上调与 switch 里的 `case 4` 同一轮落地，不留迁移链缺口。
+- **可调数值都在 `MetaRewardService` 的 Inspector 上**（`GameSystems` 物体，`Header("Lottery (多抽 / 保底)")`）：`lotteryDrawCount = 1`（填 10 即十连）、`lotteryPityThreshold = 10`（`<=0` 关闭保底）、`lotteryPityMinRarity = Rare`。**放服务侧不放奖池资产**的理由：全项目只有一个 `gachaPityCounter`，挂池上会让商店宝箱 / 结算 / 签到那 7 条链路共用同一个计数器，玩家从商店抽卡就能蹭抽奖保底；现在只有抽奖这一条链路读写它（`TryGrantFromPool` 的 4 参重载 = 不计数，语义不变）。
+- **计数语义**：`pity + 1 >= threshold` 的那一抽走「只从 `rarity >= pityMinRarity` 的条目里按 `EffectiveWeight` 抽」的分支，出达标卡或触发强制保底都归零，否则 +1。保底抽内部的相对爆率与普通抽同源（同一个 `EffectiveWeight`，只是先筛掉不够格的条目）。池里若没有达标条目，`TryDrawCard` 筛后总权重归 0 ⇒ 保底那抽退回普通抽取并 `LogWarning` 点名要补卡，不让整次领取空转。
+- **UI**：抽奖行状态文案改成 `免费 · 保底 7/10`（下次触发时追加 `·下次必出`，`lotteryDrawCount > 1` 时再加 `N连抽`），由 `MetaRewardService.GetLotteryPityText()` 出。
+- **⚠️ 保底目前兑现不出「稀有卡」**：13 张卡里只有 2 张通用卡是 `Rare`（Fix-7 已查明），所以「10 抽必出 Rare 及以上」现在等价于「必出一张随机技能卡 / 随机属性卡」。要在体感上真出中档卡，得先给 `lottery` 池补 Uncommon/Rare 的具体卡 —— 属经济数值方案，未替策划拍。
+- **怎么验**：免费抽奖按小时冷却，靠点入口等不到 10 抽。`GameSystems → MetaRewardService` 的右键菜单 `Debug/Draw Lottery 10 Times Ignore Cooldown` 连抽 10 次（不写 `lastLotteryUtcTicks`，冷却照旧），第 10 次应出达标卡并把计数打回 0。
+
+
+
 
 ---
 
@@ -219,7 +253,7 @@
 - [x] `MainSceneRewardPanel` 接入真实计时与红点（只读不领，领取在 `MainSceneBattlePageView`；倒计时刷新问题见 Fix-6）
 - [x] `MetaRewardPagePanel`：在线 / 离线 / 抽奖 / 通关奖励页 —— **已进 MainScene**（Fix-1，2026-12-29 复核宿主节点仍在且常驻激活）
 - [x] `UpgradeCardRewardPopupPanel`：升级卡发放弹窗 —— **已进 MainScene**（Fix-1；2026-12-29 复核 `MainScene.unity:8479-8485` 的 `root / titleText / cardListText / confirmButton` 全非空，弹窗是否真弹出仍需 Play 验）
-- [x] `MainSceneBattlePageView` 绑定 Meta 奖励领取流程（3/4：Online/Offline/Stage 已绑，LuckyDraw 落到 `_ => false`，Fix-1）
+- [x] `MainSceneBattlePageView` 绑定 Meta 奖励领取流程（4/4：Online/Offline/Stage 已绑，LuckyDraw 于 Fix-10 改成只开 `MetaRewardPagePanel`，不再顺手直接领取）
 - [x] `GameBootstrapper` 注册 `UpgradeCardManager`、`MetaRewardService`（`ResolveOrCreate` + `RegisterSystem`，`Tick` 名单 = 注册名单）
 - [x] 商城页单抽/十连抽取后弹出 `ShopCrateRewardPopupPanel`
 - [x] 商城补给箱「奖励预览」按箱型展示奖池与爆率（区分 common/premium，不区分单抽/十连；正确性依赖 builder 一次性写入的 `previewPoolConfigId`）
@@ -233,8 +267,8 @@
 - [x] ~~战斗结算 `GameOverPanelUI` 展示本局获得的升级卡列表~~ → Fix-5 **已完成**（args 扩 `CardsGranted` + 面板文字清单 + 修「先切状态后广播结算」的 +0 时序 bug；`UI → Build BattleScene UI` 已跑并入库，结算面板块内 0 处 `{fileID: 0}`）
 - [x] ~~七日签到 `DailyRewardPanelUI` 增加 7 日格子布局与卡奖励预览~~ → Fix-5 **已完成**（`DailyRewardDayCellView` + `dayCells` 7 格 + `DailyRewardPanelBuilder`；`UI → Build Daily Reward Panel In MainScene` 已跑并入库）
 - [x] ~~在线奖励计时改为独立 Coroutine 实时刷新~~ → Fix-6 **已完成**（`MainSceneRewardPanel` / `MetaRewardPagePanel` 各一条 `WaitForSecondsRealtime(1f)`，只在可见时跑；没在服务侧加每秒事件）
-- [ ] 抽奖系统扩展：多抽、保底、`SaveData.gachaPityCounter`（全项目 C# 0 命中，只在文档里出现过）→ 依赖经济数值方案，暂不进本轮
-- [ ] 广告免费宝箱发卡时同步触发升级卡弹窗 —— 半完成：发卡 + 弹 `ShopCrateRewardPopupPanel` 已通，但 drawCount 在 `ShopManager` 里硬编码 1，且 `ShopItem_shop_ad_crate_*.asset` 资产并不存在（靠 configId 字符串硬编码选池绕过）→ Fix-1 后顺手补
+- [x] ~~抽奖系统扩展：多抽、保底、`SaveData.gachaPityCounter`~~ → **Fix-11 已完成**（2026-12-29 同日第五轮，代码侧；存档版本 4 → 5，阈值/次数/稀有度都在 `MetaRewardService` 的 Inspector 上，默认 10 抽 / Rare 起步 / 单抽）。剩两件事不在代码里：①`lottery` 池里没有 Uncommon/Rare 的具体卡，保底目前只兑现成「必出一张随机卡」；②保底连抽的 Play 验收（用 `MetaRewardService` 上的 `Debug/Draw Lottery 10 Times Ignore Cooldown`）。
+- [x] ~~广告免费宝箱发卡时同步触发升级卡弹窗~~ → **Fix-8 已完成**（发卡与抽数改读商品资产 `rewardConfigId` / `drawCount`，缺资产时回落 + 警告）；**资产待跑菜单**：`Shop → Create Default Shop Assets` 再 `Upgrade Card → Create All Upgrade Cards & Reward Pools`（后者写奖池引用与抽数）。顺带堵掉「弹窗再抽一次能把 0 价广告位当普通商品买」的洞。
 - [x] ~~重新执行 `Shop Config Bootstrap` 与 `Achievement & Daily Reward Bootstrap` 以写入宝箱/签到奖池引用~~ —— 值已落盘（4/4 宝箱 `rewardConfigId`、7/7 签到 `upgradeCardPoolConfigId` 且第 7 天 = 2），且**这条指的菜单是错的**：`ShopConfigBootstrapMenu` 不写 `rewardConfigId`，补引用得跑升级卡菜单。Fix-3 之后重跑 Shop 菜单只剩「把 `rewardAmount` 写成货币数额」这一件事，不再影响发卡数。
 
 ---
@@ -249,7 +283,7 @@
 - [ ] 验证各来源发卡（7 条通路目前只通 4 条）：
   - [x] 商城普通/高级宝箱单抽与十连 —— 通，注意十连没有独立代码，等价于 `drawCount = 10`
   - [x] 主场景在线 / 离线 / 通关奖励卡片 —— 发卡通；`UpgradeCardRewardPopupPanel` 已入场景（Fix-1），会不会真弹出待 Play 验
-  - [ ] 幸运抽奖按钮 —— 唯一调用点 `MetaRewardPagePanel.cs:114` 的宿主已入场景（Fix-1），**点了能不能领到待 Play 验**；`MainSceneBattlePageView` 侧的 `LuckyDraw` 分支仍落到 `_ => false`，两条入口不同源
+  - [ ] 幸运抽奖按钮 —— 唯一调用点 `MetaRewardPagePanel.TryHandleAction` 的宿主已入场景（Fix-1），**点了能不能领到待 Play 验**；两条入口已于 Fix-10 同源（侧边入口只开面板，领取只在面板里的抽奖行），Fix-11 之后这条还要顺带验保底计数与 `Debug/Draw Lottery 10 Times Ignore Cooldown`
   - [ ] 七日签到（第 7 日应额外抽 2 张）—— 发放逻辑与 7 格面板**都已入库**（Fix-5，2026-12-29 复核格子数与绑定齐全），剩 Play 验三态显示
   - [ ] 战斗结束结算 —— 发卡通、结算数据带卡列表、`GameOverPanelUI` 7 字段已入库（Fix-5），剩 Play 验金币/钻石不再是 +0 与卡列表文案
 - [x] ~~旧存档迁移：确认 v2 → v3 后 `upgradeCardInventory` 字段正常初始化~~ → **版本号实际是 `SaveConstants.CurrentVersion = 4`**（v2→v3 与 v3→v4 两段迁移都有），两个字段在迁移里显式 `??=`，另有 `EnsureCollections` 在全链路与断链两条路径上兜底，正常。描述里的 v3 已过时。
@@ -265,14 +299,14 @@
 5. `ShopManager.GrantRewardType` 对 `ShopRewardType.UpgradeCard` 恒 `return false`，任何绕过 `GrantReward` 直接调它的路径（如券兑换）都会静默不发卡；`TryClaimAdFreeSupply` 里靠 `granted |=` 才兜住，属可读性陷阱。
 6. `ShopSupplySectionPanel` 的 `previewPoolId` 形参在方法体内从未被使用，传进来的正确池 ID 被丢弃——奖励预览的正确性目前纯靠 builder 一次性写进场景的 `previewPoolConfigId`。
 7. `MetaRewardService.AccumulateOfflineTimeOnLoad` 写了 `accumulatedOfflineSeconds` 但未 `MarkDirty`，靠每次读档重算兜住。
-8. **`ShopCrateRewardPopup` 的 4 个字段在 `MainScene.unity` 里是 `{fileID: 0}`**（`rewardCountText` / `cardScrollRect` / `cardGridRoot` / `cardSlotPrefab`，2026-12-29 复核位于 `MainScene.unity:42212-42215`），与 Fix-1 是同一类「builder 少写字段」问题：抽到卡后 `PopulateRewardGrid` 直接 `LogError("奖励网格未就绪…")` 并跳过九宫格，弹窗只剩标题和按钮。`ShopCratePopupBuilder` 现在 13 个字段全写（[ShopCratePopupBuilder.cs:120-123](Assets/Editor/ShopCratePopupBuilder.cs#L120-L123)），跑一次 `Build Shop Crate Popups In MainScene` 即可补齐。**2026-12-29 复核：仍未跑** —— 12-28 那次只跑了 Fix-1 / Fix-5 的两个菜单，没带上这个（`rewardCountText` 起 4 行还是 `{fileID: 0}`）。
-9. **同一个节点上的 `root: {fileID: 1314022816}` 指向自己且该节点 `m_IsActive: 0`**：`ShopCrateRewardPopupPanel` 组件挂在默认隐藏节点上，`Awake`（[ShopCrateRewardPopupPanel.cs:60](Assets/Scripts/UI/Panels/ShopCrateRewardPopupPanel.cs#L60) 末尾调 `Hide()`）推迟到首次 `Show()` 的 `root.SetActive(true)` 时才执行并立刻把弹窗关掉，**第一次抽卡不弹窗、第二次起才正常**。修法见 Fix-1 备注的宿主/Root 分层。**2026-12-29 复核：场景里仍是这样（`MainScene.unity:42158` 节点 `m_IsActive: 0`、`:42208` `root` 自指），而且 builder 的写法也没改** —— [ShopCratePopupBuilder.cs:95-96](Assets/Editor/ShopCratePopupBuilder.cs#L95-L96) 仍是「建宿主即 `SetActive(false)`」+ `:114` 把组件挂在同一节点 + `:116` 把 `root` 写成自身（奖池预览弹窗 `:188-190` / `:237` 同款）。⇒ **跑第 8 条那个菜单只能补上 4 个字段，补不了这条**；要修得先给 builder 拆出常驻激活的宿主 + 默认隐藏的 `Root` 两层，再跑菜单。
+8. **`ShopCrateRewardPopup` 的 4 个字段在 `MainScene.unity` 里是 `{fileID: 0}`**（`rewardCountText` / `cardScrollRect` / `cardGridRoot` / `cardSlotPrefab`，2026-12-29 复核位于 `MainScene.unity:42212-42215`），与 Fix-1 是同一类「builder 少写字段」问题：抽到卡后 `PopulateRewardGrid` 直接 `LogError("奖励网格未就绪…")` 并跳过九宫格，弹窗只剩标题和按钮。`ShopCratePopupBuilder` 现在 13 个字段全写（[ShopCratePopupBuilder.cs:120-123](Assets/Editor/ShopCratePopupBuilder.cs#L120-L123)），跑一次 `Build Shop Crate Popups In MainScene` 即可补齐。**2026-12-29 同日第五轮复核：这条其实早已闭环** —— `MainScene.unity:52354-52357` 四个字段全绑非空（`rewardCountText: 353701514` / `cardScrollRect: 1096857631` / `cardGridRoot: 1169881788` / `cardSlotPrefab: 291024680`），`7ef779e 创建UI资源` 那次重建带上了。同一节点上的 `root` 自指仍在，见第 9 条。
+9. **同一个节点上的 `root: {fileID: 1314022816}` 指向自己且该节点 `m_IsActive: 0`**：`ShopCrateRewardPopupPanel` 组件挂在默认隐藏节点上，`Awake`（[ShopCrateRewardPopupPanel.cs:60](Assets/Scripts/UI/Panels/ShopCrateRewardPopupPanel.cs#L60) 末尾调 `Hide()`）推迟到首次 `Show()` 的 `root.SetActive(true)` 时才执行并立刻把弹窗关掉，**第一次抽卡不弹窗、第二次起才正常**。修法见 Fix-1 备注的宿主/Root 分层。**2026-12-29 复核：场景里仍是这样（`MainScene.unity:42158` 节点 `m_IsActive: 0`、`:42208` `root` 自指），而且 builder 的写法也没改** —— [ShopCratePopupBuilder.cs:95-96](Assets/Editor/ShopCratePopupBuilder.cs#L95-L96) 仍是「建宿主即 `SetActive(false)`」+ `:114` 把组件挂在同一节点 + `:116` 把 `root` 写成自身（奖池预览弹窗 `:188-190` / `:237` 同款）。⇒ **跑第 8 条那个菜单只能补上 4 个字段，补不了这条**；要修得先给 builder 拆出常驻激活的宿主 + 默认隐藏的 `Root` 两层，再跑菜单。**2026-12-29 同日第五轮：builder 侧已按 Fix-9 拆成两层（两个弹窗都改），场景里仍是旧结构**（`MainScene.unity:52316` `m_IsActive: 0` + `:52350` `root` 指向自身 `m_GameObject: 1814271665`）⇒ 需跑 `UI → Build Shop Crate Popups In MainScene`（该菜单现在会自己存盘）。
 10. MainScene 里的弹窗宿主（`ShopCrateRewardPopup` 与 Fix-1 新增的两个）都挂在页面根下、Canvas 同级 `BottomNav` 之前，遮罩盖不住底栏，弹窗打开时底栏仍可点穿。需要硬阻断时给宿主节点补 `Canvas` + `GraphicRaycaster` 并抬高 `sortingOrder`。
 11. **`enumValueIndex = (int)StatType.X` 会写错成员**：`SerializedProperty.enumValueIndex` 是声明序号，而 `StatType` 带显式数值（`Damage = 10` 但声明序号是 5，[StatType.cs:8](Assets/Scripts/Contracts/StatType.cs#L8)），于是 `Damage` 被写成声明第 10 位的 `LightningDamage`（落盘值 15）。升级卡侧已在 Fix-2 修掉（builder 改按成员名写入 + `upgrade_card.attr.damage` 的 `targetStat` 校平为 10）；**同类坑在别处仍在**，已确认一处：[BuffConfigBootstrapMenu.cs:157](Assets/Editor/Config/BuffConfigBootstrapMenu.cs#L157) → `BuffData_AttackUp.asset:23` 的 `statType: 15`，即描述写着「+5 基础伤害」的 buff 实际加在 `LightningDamage` 上，`AttackUp` 目前不加攻击。其余 builder 里的 `enumValueIndex` 用法（`Assets/Editor` 全域共 43 处）**本轮未逐个审计枚举是否从 0 连续**，需要时可 sweep 一遍。
 12. **宝箱商品的 `rewardType` / `rewardAmount` 是死配置**（Fix-3 拆字段后暴露）：`ShopManager.GrantReward` 的宝箱分支（[ShopManager.cs:576-584](Assets/Scripts/Shop/ShopManager.cs#L576-L584)）只发升级卡，商店 bootstrap 配在 4 个宝箱上的货币（800 / 8000 金币、10 / 100 钻，[ShopConfigBootstrapMenu.cs:55-90](Assets/Editor/Config/ShopConfigBootstrapMenu.cs#L55-L90)）**一分钱都不到账**；资产里现存的 `rewardAmount: 1/10/1/10` 是拆分前的残留，现在没人读，也不影响发卡数（按 `Shop → Create Default Shop Assets` 跑一遍后会变成货币数额，同样不发放）。**要不要宝箱附带货币属产品决策，本轮没替它拍**：要 → 在该分支补 `GrantRewardType(item.RewardType, item.RewardAmount)` 并把资产里的 `rewardAmount` 校平成货币数额；不要 → 把 4 个宝箱的 `rewardType` 改成 `UpgradeCard`、`rewardAmount` 归 0，让资产和行为一致（改前先看第 5 条：`GrantRewardType` 对 `UpgradeCard` 恒 `return false`）。展示端已按 configId 屏蔽这条歧义：`ShopSceneView` 的购买成功回调对宝箱不发货币文案，只走升级卡弹窗（[ShopSceneView.cs:228-231](Assets/Scripts/UI/Panels/ShopSceneView.cs#L228-L231)）；旧面板 `ShopPanelUI` 会照直显示 `args.RewardAmount`，但它在 `Assets/Scenes/` 里按脚本 GUID grep 为 0 命中，运行时不参与。
 13. ~~**`ConfigValidator.ValidateDatabase` 的类别清单里没有商店/升级卡/签到/成就**~~ → **Fix-6 已闭（2026-12-29）**：五类（`ShopItems` / `Achievements` / `DailyRewardEntries` / `UpgradeCards` / `UpgradeCardRewardPools`）全部进 `ValidateUniqueIds` + `ValidateEntries`，override 不再是死代码；另加 `ValidateUpgradeCardReferences`（池→卡正查、卡→池反向孤儿、`RawWeight <= 0` 警告）与 `ValidateUpgradeCardPoolConsumers`（商店 `rewardConfigId`、签到 `upgradeCardPoolConfigId` 解析）。`AutoAttacks` / `UpgradeOptions` / `RewardPools` 三类仍未进清单。
 14. **BattleScene 的暂停面板进得去出不来**（Fix-5 扫同一个通用工厂时挖到，本轮没修）：`PausePanelUI` 的 `resumeButton` / `restartButton` / `mainMenuButton` 在 `BattleScene.unity` 里全是 `{fileID: 0}`（2026-12-29 复核 `BattleScene.unity:5149-5151`，`transition` 同为空 —— 12-28 重跑 `Build BattleScene UI` 时**没有**连带修掉它，因为通用工厂仍只写 `panelId` / `root` / `titleText`，连按钮节点都没建），而全仓唯一的恢复入口是 `PausePanelUI.OnResume` → `GameManager.ResumeGame()`（`GameplayHudTopPanel.cs:152` 只调 `PauseGame()`，`KeyCode.Escape` 全仓 0 命中）。⇒ 战斗中点一次暂停键（HUD 顶栏）就永久卡在暂停屏，只能重启场景。修法同 Fix-5：像 `CreateGameOverPanel`（`BattleSceneUiBuilder.cs:437`）那样给暂停面板单独写一个 builder，把三个按钮建出来并写全字段——现在它走通用工厂 `CreateSimpleOverlayPanel<PausePanelUI>`（`BattleSceneUiBuilder.cs:98`）。
-15. **MainScene 的弹窗面板不随页面切换收口**：这些面板的宿主都建在 `BattlePagePanelRoot` 下（[DailyRewardPanelBuilder.cs:100](Assets/Editor/DailyRewardPanelBuilder.cs#L100)、[MetaRewardPageBuilder.cs:111](Assets/Editor/MetaRewardPageBuilder.cs#L111)、[UpgradeCardBagPanelBuilder.cs:110](Assets/Editor/UpgradeCardBagPanelBuilder.cs#L110)），而切页面只做 `battlePage.gameObject.SetActive(isBattleHome)`（[MainSceneView.cs:163](Assets/Scripts/UI/Panels/MainSceneView.cs#L163)）——`root.activeSelf` 全程不变。后果：开着弹窗切到商城再回主城，弹窗连着全屏 Scrim 自己弹回来（Scrim 挡点击，与第 10 条同族），且 `UiPanelBase.Show()` 因 `IsVisible && IsRootActive` 直接 return（[UiPanelBase.cs:58](Assets/Scripts/UI/Core/UiPanelBase.cs#L58)），`OnShow` 不再执行 ⇒ 再点入口没反应，数据还是切走之前的（关页期间 `OnDisable` 已退订，事件全丢）。**Fix-6 只给升级卡背包做了自收口**（`OnDisable` 里 `ForceHideImmediate`、`OnEnable` 里补刷，见 [UpgradeCardBagPanelUI.cs:99-125](Assets/Scripts/UI/Panels/UpgradeCardBagPanelUI.cs#L99-L125)），`DailyRewardPanelUI` / `MetaRewardPagePanel` 原样（前者至少订了 `ResourceChanged`，回页面会被货币变化刷一次）。根治要把弹窗宿主提到与 `BottomNav` 同级的常驻节点并由 `MainSceneView.ShowPage` 统一收口 —— 属场景结构改动，要重跑 `Create MainScene`，本轮没动。
+15. **MainScene 的弹窗面板不随页面切换收口**：这些面板的宿主都建在 `BattlePagePanelRoot` 下（[DailyRewardPanelBuilder.cs:100](Assets/Editor/DailyRewardPanelBuilder.cs#L100)、[MetaRewardPageBuilder.cs:111](Assets/Editor/MetaRewardPageBuilder.cs#L111)、[UpgradeCardBagPanelBuilder.cs:110](Assets/Editor/UpgradeCardBagPanelBuilder.cs#L110)），而切页面只做 `battlePage.gameObject.SetActive(isBattleHome)`（[MainSceneView.cs:163](Assets/Scripts/UI/Panels/MainSceneView.cs#L163)）——`root.activeSelf` 全程不变。后果：开着弹窗切到商城再回主城，弹窗连着全屏 Scrim 自己弹回来（Scrim 挡点击，与第 10 条同族），且 `UiPanelBase.Show()` 因 `IsVisible && IsRootActive` 直接 return（[UiPanelBase.cs:58](Assets/Scripts/UI/Core/UiPanelBase.cs#L58)），`OnShow` 不再执行 ⇒ 再点入口没反应，数据还是切走之前的（关页期间 `OnDisable` 已退订，事件全丢）。**Fix-6 只给升级卡背包做了自收口**（`OnDisable` 里 `ForceHideImmediate`、`OnEnable` 里补刷，见 [UpgradeCardBagPanelUI.cs:99-125](Assets/Scripts/UI/Panels/UpgradeCardBagPanelUI.cs#L99-L125)），`DailyRewardPanelUI` / `MetaRewardPagePanel` 原样（前者至少订了 `ResourceChanged`，回页面会被货币变化刷一次）。根治要把弹窗宿主提到与 `BottomNav` 同级的常驻节点并由 `MainSceneView.ShowPage` 统一收口 —— 属场景结构改动，要重跑 `Create MainScene`，仍未做。**2026-12-29 同日第五轮：剩余两个面板的自收口已按 Fix-10 补上**（`DailyRewardPanelUI` 走 `ForceHideImmediate`，`MetaRewardPagePanel` 不是 `UiPanelBase`、改成 `Hide()` + 重启倒计时协程），本条只剩「根治」那半。
 
 ---
 
@@ -281,10 +315,10 @@
 | 来源 | 服务 / Manager | 奖池 configId | UI 入口 | 现状 |
 |------|----------------|---------------|---------|------|
 | 商城开宝箱 | `ShopManager` | `upgrade_card_pool.shop_crate_common/premium` | `ShopSceneView` | 通（单抽 1 / 十连 10，走 `ShopCrateRewardPopupPanel`） |
-| 广告免费宝箱 | `AdRewardService` → `ShopManager` | 硬编码二分，`ad_crate` 资产缺失 | `ShopSceneView` | 通但恒 1 张 |
+| 广告免费宝箱 | `AdRewardService` → `ShopManager` | 走商品资产 `rewardConfigId`（Fix-8，**资产待跑两个菜单**，缺则回落到按 configId 猜池） | `ShopSceneView` | 通；抽数由资产 `drawCount` 决定，当前写 1 |
 | 离线奖励 | `MetaRewardService` | `upgrade_card_pool.offline_reward` | `MainSceneRewardPanel` | 发卡通；弹窗面板已入场景（Fix-1），弹出与否待 Play |
 | 在线奖励 | `MetaRewardService` | `upgrade_card_pool.online_reward` | `MainSceneRewardPanel` | 发卡通；倒计时已改为 UI 侧每秒轮询（Fix-6，代码层），剩 Play 看它真走字 |
-| 抽奖 | `MetaRewardService` | `upgrade_card_pool.lottery` | `MetaRewardPagePanel` / 侧边抽奖按钮 | 面板已入场景，调用点 `MetaRewardPagePanel.cs:114`，**能否领到待 Play** |
+| 抽奖 | `MetaRewardService` | `upgrade_card_pool.lottery` | `MetaRewardPagePanel` / 侧边抽奖按钮（Fix-10 起两条入口同源：侧边只开面板） | 发卡通，多抽 + 保底已落地（Fix-11，默认 10 抽 / Rare 起步）；**能否领到与保底归零待 Play** |
 | 七日签到 | `DailyRewardManager` | `upgrade_card_pool.daily_reward`（7/7 已配，第 7 日 2 张） | MainScene 签到横幅 / 签到按钮 → `DailyRewardPanelUI` | 发卡通 + 7 格面板**已入库**（2026-12-29 复核格子与绑定齐全），剩 Play 验三态 |
 | 战斗结算 | `RunRewardSettlementService` | `upgrade_card_pool.run_settlement`（资产未写该键，走 `RunRewardSettlementSO.cs:42-43` 的 C# 默认值） | `GameOverPanelUI` | 发卡通 + 卡列表展示**已入库**（`BattleScene.unity:9516-9532` 字段全绑），剩 Play 验 +0 时序修复 |
 | 通关奖励 | `MetaRewardService` | `upgrade_card_pool.stage_reward` | `MainSceneRewardPanel` | 发卡通，无弹窗 |

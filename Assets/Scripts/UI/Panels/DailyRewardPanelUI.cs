@@ -79,22 +79,36 @@ public class DailyRewardPanelUI : UiPanelBase
         }
     }
 
-    /// <summary>订阅签到与资源变化事件。</summary>
+    /// <summary>订阅签到与资源变化事件；面板由整页激活回来时补一次刷新。</summary>
     private void OnEnable()
     {
         GameEvents.SubscribeDailyRewardClaimed(OnDailyRewardClaimed);
         GameEvents.SubscribeDailyRewardClaimFailed(OnDailyRewardClaimFailed);
         GameEvents.SubscribeDailyRewardStateChanged(OnDailyRewardStateChanged);
         GameEvents.SubscribeResourceChanged(OnResourceChanged);
+
+        // root 还开着却刚被整页 SetActive(false)→true 过：期间的签到事件全丢了，这里补刷一次。
+        if (IsRootActive)
+        {
+            RefreshAll();
+        }
     }
 
-    /// <summary>取消签到事件订阅。</summary>
+    /// <summary>取消签到事件订阅；整页被关掉时顺手收口面板，否则回主城它会自己弹回来。</summary>
     private void OnDisable()
     {
         GameEvents.UnsubscribeDailyRewardClaimed(OnDailyRewardClaimed);
         GameEvents.UnsubscribeDailyRewardClaimFailed(OnDailyRewardClaimFailed);
         GameEvents.UnsubscribeDailyRewardStateChanged(OnDailyRewardStateChanged);
         GameEvents.UnsubscribeResourceChanged(OnResourceChanged);
+
+        // 宿主在战斗页根之下，切页面只把整页 SetActive(false)（MainSceneView.cs:153 ShowPage），
+        // root.activeSelf 仍是 true。不收口的话：回主城面板自动弹回，且 Show() 因
+        // IsVisible && IsRootActive 直接 return（UiPanelBase.cs:58），点入口再没反应。
+        if (IsRootActive)
+        {
+            ForceHideImmediate();
+        }
     }
 
     /// <summary>显示时刷新连续签到与今日奖励状态。</summary>

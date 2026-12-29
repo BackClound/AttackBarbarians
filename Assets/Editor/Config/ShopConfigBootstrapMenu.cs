@@ -132,6 +132,28 @@ public static class ShopConfigBootstrapMenu
             purchaseLimit: 0,
             ShopRefreshPeriod.None);
 
+        // 广告免费宝箱：只走「看广告免费领取」链路，货币部分与 ShopManager 内置兜底表同值，
+        // 数值改这里不改代码；rewardConfigId 与 drawCount 由 Upgrade Card 菜单补写。
+        ShopItemSO adCrateCommon = CreateOrUpdateItem(
+            GameConstants.ConfigIds.ShopAdCrateCommon,
+            "广告·普通补给箱",
+            CurrencyType.Diamond,
+            0,
+            ShopRewardType.Gold,
+            500,
+            purchaseLimit: 0,
+            ShopRefreshPeriod.None);
+
+        ShopItemSO adCratePremium = CreateOrUpdateItem(
+            GameConstants.ConfigIds.ShopAdCratePremium,
+            "广告·高级补给箱",
+            CurrencyType.Diamond,
+            0,
+            ShopRewardType.Diamond,
+            5,
+            purchaseLimit: 0,
+            ShopRefreshPeriod.None);
+
         ShopCatalogSO catalog = CreateOrLoadCatalog();
         SerializedObject catalogSo = new SerializedObject(catalog);
         SerializedProperty itemsProp = catalogSo.FindProperty("items");
@@ -152,6 +174,9 @@ public static class ShopConfigBootstrapMenu
         catalogSo.ApplyModifiedPropertiesWithoutUndo();
         EditorUtility.SetDirty(catalog);
 
+        // 两个广告宝箱只注册进 ConfigDatabase，不进 catalog.items：它们是 0 价的广告补给位，
+        // 走 TryClaimAdFreeSupply，不该出现在将来的可购买列表里。ShopManager 解析商品时会回落
+        // 到 ConfigManager.TryGetShopItem，照样能取到 rewardConfigId 与 drawCount。
         RegisterInDatabase(
             goldSmall,
             goldLarge,
@@ -163,7 +188,9 @@ public static class ShopConfigBootstrapMenu
             goldLowSingle,
             goldLowTen,
             goldStdSingle,
-            goldStdTen);
+            goldStdTen,
+            adCrateCommon,
+            adCratePremium);
 
         AssetDatabase.SaveAssets();
         AssetDatabase.Refresh();

@@ -126,8 +126,18 @@ public class MainSceneBattlePageView : MonoBehaviour
 
             case MainSceneAction.LuckyDraw:
                 PlayUiSfx(GameConstants.AudioIds.SfxUiClick);
-                metaRewardPage?.Show();
-                return metaRewardPage != null && metaRewardPage.TryHandleAction(action);
+                if (metaRewardPage != null)
+                {
+                    // 侧边入口只开面板，领取交给面板里的抽奖行按钮：
+                    // 既开面板又直接领取会让玩家点一次入口就白扣一次冷却。
+                    metaRewardPage.Show();
+                    return true;
+                }
+
+                // 面板未进场景时退回旧的「点一下直接抽取」，同时把要跑的菜单报出来，别静默。
+                Debug.LogWarning("[MainSceneBattlePageView] metaRewardPage 未绑定，幸运抽奖入口退回直接抽取。" +
+                                 "请执行 Attack Barbarians → UI → Build Meta Reward Page And Card Popup In MainScene。");
+                return TryClaimLotteryDirect();
 
             default:
                 if (IsContentCardAction(action))
@@ -376,6 +386,31 @@ public class MainSceneBattlePageView : MonoBehaviour
         else
         {
             SetStatus("升级卡奖励已发放");
+        }
+
+        RefreshAll();
+        return true;
+    }
+
+    /// <summary>
+    /// metaRewardPage 未接线时的兜底：直接抽一次幸运抽奖，让入口点了有反馈。
+    /// </summary>
+    /// <returns>恒为 true（失败也会写入状态文案）。</returns>
+    private bool TryClaimLotteryDirect()
+    {
+        if (!ServiceLocator.TryGet(out MetaRewardService meta))
+        {
+            SetStatus("奖励系统未就绪");
+            return true;
+        }
+
+        if (!meta.TryClaimLottery())
+        {
+            SetStatus("抽奖冷却中，稍后再来");
+        }
+        else
+        {
+            SetStatus("幸运抽奖已抽取");
         }
 
         RefreshAll();

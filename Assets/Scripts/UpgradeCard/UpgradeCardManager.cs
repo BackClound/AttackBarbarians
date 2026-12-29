@@ -348,16 +348,37 @@ public class UpgradeCardManager : MonoBehaviour, IGameSystem
         Debug.Log($"[UpgradeCardManager][Debug] {label} {cardConfigId} 库存 {GetCardCount(cardConfigId)} → {(ok ? "成功" : "失败")}：{message}");
     }
 
-    /// <summary>从指定奖池随机抽取并发放升级卡。</summary>
+    /// <summary>从指定奖池随机抽取并发放升级卡（不计保底）。</summary>
     /// <param name="poolConfigId">奖池配置 ID。</param>
     /// <param name="drawCount">抽取次数。</param>
     /// <param name="source">奖励来源。</param>
+    /// <param name="grants">发放结果列表。</param>
+    /// <returns>至少发放一张卡时返回 <c>true</c>。</returns>
+    /// <remarks>
+    /// 保底计数只在带保底的重载里累加：商店宝箱、结算、签到等链路共用同一个
+    /// <c>SaveData.gachaPityCounter</c>，若每条链路都计数，玩家会从商店白蹭抽奖保底。
+    /// </remarks>
+    public bool TryGrantFromPool(
+        string poolConfigId,
+        int drawCount,
+        UpgradeCardRewardSource source,
+        out List<UpgradeCardGrantEntry> grants) =>
+        TryGrantFromPool(poolConfigId, drawCount, source, 0, UpgradeRarity.Common, out grants);
+
+    /// <summary>从指定奖池随机抽取并发放升级卡，带「累计 N 抽必出某稀有度及以上」保底。</summary>
+    /// <param name="poolConfigId">奖池配置 ID。</param>
+    /// <param name="drawCount">抽取次数。</param>
+    /// <param name="source">奖励来源。</param>
+    /// <param name="pityThreshold">保底阈值（累计多少抽必出）；&lt;= 0 表示关闭保底、不读写计数。</param>
+    /// <param name="pityMinRarity">保底必出的最低稀有度。</param>
     /// <param name="grants">发放结果列表。</param>
     /// <returns>至少发放一张卡时返回 <c>true</c>。</returns>
     public bool TryGrantFromPool(
         string poolConfigId,
         int drawCount,
         UpgradeCardRewardSource source,
+        int pityThreshold,
+        UpgradeRarity pityMinRarity,
         out List<UpgradeCardGrantEntry> grants)
     {
         grants = new List<UpgradeCardGrantEntry>(drawCount);
@@ -373,11 +394,24 @@ public class UpgradeCardManager : MonoBehaviour, IGameSystem
             return false;
         }
 
+        bool pityEnabled = pityThreshold > 0;
+        int pity = pityEnabled ? Mathf.Max(0, saveManager.Current.gachaPityCounter) : 0;
+        bool pityChanged = false;
+
         for (int i = 0; i < drawCount; i++)
         {
-            if (!TryDrawCard(pool, out UpgradeCardSO card))
+            bool forcePity = pityEnabled && pity + 1 >= pityThreshold;
+            if (!TryDrawCard(pool, forcePity ? pityMinRarity : UpgradeRarity.Common, out UpgradeCardSO card))
             {
-                continue;
+                // 保底那一抽池里没有够格的条目时退回普通抽取，别让整次领取空转。
+                if (!forcePity || !TryDrawCard(pool, UpgradeRarity.Common, out card))
+                {
+                    continue;
+                }
+
+                Debug.LogWarning(
+                    $"[UpgradeCardManager] 奖池 {poolConfigId} 没有稀有度 >= {pityMinRarity} 的条目，保底这抽退回普通抽取。" +
+                    "请给该池补一张够稀有度的卡，否则保底形同虚设。");
             }
 
             string resolvedId = ResolveCardConfigId(card);
@@ -392,6 +426,13 @@ public class UpgradeCardManager : MonoBehaviour, IGameSystem
             }
 
             grants.Add(new UpgradeCardGrantEntry(resolvedId, GetDisplayName(resolvedId, card), 1));
+
+            if (pityEnabled)
+            {
+                int previousPity = pity;
+                pity = card.Rarity >= pityMinRarity ? 0 : pity + 1;
+                pityChanged |= pity != previousPity;
+            }
         }
 
         if (grants.Count == 0)
@@ -399,16 +440,26 @@ public class UpgradeCardManager : MonoBehaviour, IGameSystem
             return false;
         }
 
+        if (pityEnabled && pityChanged)
+        {
+            saveManager.Current.gachaPityCounter = pity;
+        }
+
         saveManager.SaveImmediate();
         GameEvents.RaiseUpgradeCardGranted(this, new UpgradeCardGrantedEventArgs(source, grants));
 
         if (configManager != null && configManager.ShouldLog())
         {
-            Debug.Log($"[UpgradeCardManager] 发放升级卡 source={source} pool={poolConfigId} count={grants.Count}");
+            Debug.Log($"[UpgradeCardManager] 发放升级卡 source={source} pool={poolConfigId} count={grants.Count}" +
+                      (pityEnabled ? $" pity={pity}/{pityThreshold}" : string.Empty));
         }
 
         return true;
     }
+
+    /// <summary>幸运抽奖保底计数：累计多少抽没出保底稀有度及以上的卡。只对带保底的发放链路有意义。</summary>
+    public int GachaPityCounter =>
+        saveManager?.Current != null ? Mathf.Max(0, saveManager.Current.gachaPityCounter) : 0;
 
     /// <summary>获取所有升级卡配置。</summary>
     /// <returns>升级卡配置列表。</returns>
@@ -502,7 +553,7 @@ public class UpgradeCardManager : MonoBehaviour, IGameSystem
         return configManager.TryGetUpgradeCardRewardPool(poolConfigId, out pool);
     }
 
-    /// <summary>从奖池按权重随机抽取一张升级卡。</summary>
+    /// <summary>从奖池按权重随机抽取一张升级卡（不做稀有度过滤）。</summary>
     /// <param name="pool">奖池配置。</param>
     /// <param name="card">抽中的升级卡。</param>
     /// <returns>抽取成功返回 <c>true</c>。</returns>
@@ -510,7 +561,19 @@ public class UpgradeCardManager : MonoBehaviour, IGameSystem
     /// 权重取 <see cref="UpgradeCardPoolEntryConfig.EffectiveWeight"/>（基础权重 × 条目覆写 × 稀有度乘数），
     /// 与 <see cref="GetPoolPreviewEntries"/> 同源；改成各自乘一次就会让玩家看到的爆率与真实爆率分叉。
     /// </remarks>
-    private bool TryDrawCard(UpgradeCardRewardPoolSO pool, out UpgradeCardSO card)
+    private bool TryDrawCard(UpgradeCardRewardPoolSO pool, out UpgradeCardSO card) =>
+        TryDrawCard(pool, UpgradeRarity.Common, out card);
+
+    /// <summary>从奖池按权重随机抽取一张稀有度达标的升级卡。</summary>
+    /// <param name="pool">奖池配置。</param>
+    /// <param name="minRarity">稀有度下限；<see cref="UpgradeRarity.Common"/> 等于不过滤。</param>
+    /// <param name="card">抽中的升级卡。</param>
+    /// <returns>抽取成功返回 <c>true</c>；池里没有达标条目时返回 <c>false</c>。</returns>
+    /// <remarks>
+    /// 过滤只筛掉不够格的条目，权重仍取 <see cref="UpgradeCardPoolEntryConfig.EffectiveWeight"/>，
+    /// 所以保底抽内部各卡的相对爆率与普通抽一致，不会另开一套概率。
+    /// </remarks>
+    private static bool TryDrawCard(UpgradeCardRewardPoolSO pool, UpgradeRarity minRarity, out UpgradeCardSO card)
     {
         card = null;
         if (pool?.Entries == null || pool.Entries.Count == 0)
@@ -522,7 +585,7 @@ public class UpgradeCardManager : MonoBehaviour, IGameSystem
         for (int i = 0; i < pool.Entries.Count; i++)
         {
             UpgradeCardPoolEntryConfig entry = pool.Entries[i];
-            if (entry?.Card != null)
+            if (entry?.Card != null && entry.Card.Rarity >= minRarity)
             {
                 totalWeight += entry.EffectiveWeight;
             }
@@ -538,7 +601,9 @@ public class UpgradeCardManager : MonoBehaviour, IGameSystem
         for (int i = 0; i < pool.Entries.Count; i++)
         {
             UpgradeCardPoolEntryConfig entry = pool.Entries[i];
-            if (entry?.Card == null)
+            // 过滤条件必须与上面求 totalWeight 时逐字一致，否则 roll 落在筛选后的区间、
+            // cumulative 却按全量累加，会抽错卡甚至走到末尾返回 false。
+            if (entry?.Card == null || entry.Card.Rarity < minRarity)
             {
                 continue;
             }

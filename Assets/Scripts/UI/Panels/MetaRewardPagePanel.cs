@@ -54,6 +54,29 @@ public class MetaRewardPagePanel : MonoBehaviour
         }
     }
 
+    /// <summary>整页被重新激活回来时补刷一次：协程与倒计时在页面关闭期间是停着的。</summary>
+    private void OnEnable()
+    {
+        if (root != null && root.activeSelf)
+        {
+            Refresh();
+            StartCountdownTicker();
+        }
+    }
+
+    /// <summary>
+    /// 整页被关掉时顺手收口：切页面只把战斗页整体 SetActive(false)（MainSceneView.cs:153 ShowPage），
+    /// root.activeSelf 仍是 true。不收口的话回主城它会带着关掉的倒计时自己弹回来，
+    /// 而 <see cref="Show"/> 里没有「已经开着就跳过」的判断，倒计时协程会被叠第二遍。
+    /// </summary>
+    private void OnDisable()
+    {
+        if (root != null && root.activeSelf)
+        {
+            Hide();
+        }
+    }
+
     /// <summary>显示 Meta 奖励页并刷新四条奖励状态。</summary>
     public void Show()
     {
@@ -125,13 +148,35 @@ public class MetaRewardPagePanel : MonoBehaviour
 
         onlineReward?.SetDisplay("在线奖励", meta.GetOnlineTimerText(), canOnline ? "可领取" : "累计中");
         offlineReward?.SetDisplay("离线收益", meta.GetOfflineTimerText(), canOffline ? "可领取" : "累计中");
-        lotteryReward?.SetDisplay("幸运抽奖", meta.GetLotteryTimerText(), canLottery ? "免费" : "冷却中");
+        lotteryReward?.SetDisplay("幸运抽奖", meta.GetLotteryTimerText(), BuildLotteryStatus(meta, canLottery));
         stageReward?.SetDisplay("通关奖励", meta.GetStageRewardTimerText(), canStage ? "可领取" : "冷却中");
 
         onlineReward?.SetRedDot(canOnline);
         offlineReward?.SetRedDot(canOffline);
         lotteryReward?.SetRedDot(canLottery);
         stageReward?.SetRedDot(canStage);
+    }
+
+    /// <summary>拼抽奖行状态文案：免费/冷却 + 多抽次数 + 保底进度。</summary>
+    /// <param name="meta">Meta 奖励服务。</param>
+    /// <param name="canLottery">本次是否可免费抽。</param>
+    /// <returns>状态文案。</returns>
+    /// <remarks>保底差几抽是玩家决定要不要继续攒的唯一依据，藏在别处不会有人去点。</remarks>
+    private static string BuildLotteryStatus(MetaRewardService meta, bool canLottery)
+    {
+        string status = canLottery ? "免费" : "冷却中";
+        if (meta.LotteryDrawCount > 1)
+        {
+            status = $"{meta.LotteryDrawCount}连抽·{status}";
+        }
+
+        string pityText = meta.GetLotteryPityText();
+        if (!string.IsNullOrEmpty(pityText))
+        {
+            status = $"{status}·{pityText}";
+        }
+
+        return status;
     }
 
     /// <summary>尝试领取指定 Meta 奖励并更新状态栏提示。</summary>

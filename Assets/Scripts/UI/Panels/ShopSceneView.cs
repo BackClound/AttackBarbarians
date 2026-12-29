@@ -327,11 +327,23 @@ public class ShopSceneView : MonoBehaviour
         !string.IsNullOrWhiteSpace(configId) &&
         (configId.Contains("crate") || configId.Contains("ad_crate"));
 
-    /// <summary>根据购买 ID 解析奖池配置 ID。</summary>
-    private static string ResolvePoolConfigId(string configId) =>
-        configId != null && configId.Contains("premium")
+    /// <summary>解析补给箱奖池 ID：优先取商品资产的 <c>rewardConfigId</c>，取不到才按 configId 猜。</summary>
+    /// <param name="configId">购买/领取的商品配置 ID。</param>
+    /// <returns>奖池配置 ID。</returns>
+    /// <remarks>
+    /// 发放走的是商品资产里的奖池，预览若一直按字符串猜，策划改资产就会出现「预览 A 池、发到 B 池」。
+    /// </remarks>
+    private static string ResolvePoolConfigId(string configId)
+    {
+        if (ServiceLocator.TryGet(out ShopManager shop) && shop.TryGetCrateRewardPoolConfigId(configId, out string poolConfigId))
+        {
+            return poolConfigId;
+        }
+
+        return configId != null && configId.Contains("premium")
             ? UpgradeCardConstants.PoolIds.ShopCratePremium
             : UpgradeCardConstants.PoolIds.ShopCrateCommon;
+    }
 
     /// <summary>根据购买 ID 解析补给箱展示标题。</summary>
     private static string ResolveCrateTitle(string configId) =>

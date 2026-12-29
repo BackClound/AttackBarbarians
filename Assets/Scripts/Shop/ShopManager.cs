@@ -141,6 +141,15 @@ public class ShopManager : MonoBehaviour, IGameSystem
             return false;
         }
 
+        // 广告免费补给位（含 shop.ad_crate_*）只能走 TryClaimAdFreeSupply 的「看广告领」链路：
+        // 商品资产里的价格是 0，一旦允许按普通商品购买，奖励弹窗上的「再抽一次」就能绕过广告与每日上限白拿奖励。
+        if (TryResolveAdFreeSupply(configId, out _))
+        {
+            failureReason = "广告补给位需看广告领取";
+            reason = ShopPurchaseFailedReason.InvalidConfiguration;
+            return false;
+        }
+
         if (item.RewardAmount <= 0 && !GrantsUpgradeCard(item))
         {
             failureReason = "商品奖励配置无效";
@@ -447,10 +456,7 @@ public class ShopManager : MonoBehaviour, IGameSystem
         bool granted = GrantRewardType(rule.RewardType, rule.RewardAmount);
         if (IsCrateItem(configId))
         {
-            string poolId = configId == GameConstants.ConfigIds.ShopAdCratePremium
-                ? UpgradeCardConstants.PoolIds.ShopCratePremium
-                : UpgradeCardConstants.PoolIds.ShopCrateCommon;
-            granted |= GrantUpgradeCardReward(poolId, 1);
+            granted |= GrantAdCrateCards(configId);
         }
 
         if (!granted)
@@ -468,6 +474,30 @@ public class ShopManager : MonoBehaviour, IGameSystem
             this,
             new ShopPurchaseEventArgs(configId, rule.RewardType, rule.RewardAmount, CurrencyType.Diamond, 0));
         return true;
+    }
+
+    /// <summary>
+    /// 发放广告免费宝箱的升级卡：奖池与抽数优先读商品资产（<c>rewardConfigId</c> / <c>drawCount</c>），
+    /// 与付费宝箱同一条 <see cref="GrantReward"/> 语义。资产没建或没配奖池时退回按 configId 猜奖池 + 1 抽，
+    /// 并把要跑的菜单报出来，别静默换成另一个池。
+    /// </summary>
+    /// <param name="configId">广告补给位配置 ID。</param>
+    /// <returns>发卡成功返回 true。</returns>
+    private bool GrantAdCrateCards(string configId)
+    {
+        if (TryResolveItem(configId, out ShopItemSO item) && item.HasRewardConfig)
+        {
+            return GrantUpgradeCardReward(item.RewardConfigId, ResolveDrawCount(item));
+        }
+
+        Debug.LogWarning(
+            $"[ShopManager] 广告宝箱 {configId} 缺商品资产或未配 rewardConfigId，奖池按 configId 兜底、抽数按 1。" +
+            "请跑 Attack Barbarians → Shop → Create Default Shop Assets 建资产，" +
+            "再跑 Attack Barbarians → Upgrade Card → Create All Upgrade Cards & Reward Pools 写入奖池与抽数。");
+        string fallbackPoolId = configId == GameConstants.ConfigIds.ShopAdCratePremium
+            ? UpgradeCardConstants.PoolIds.ShopCratePremium
+            : UpgradeCardConstants.PoolIds.ShopCrateCommon;
+        return GrantUpgradeCardReward(fallbackPoolId, 1);
     }
 
     /// <summary>
@@ -651,6 +681,24 @@ public class ShopManager : MonoBehaviour, IGameSystem
             drawCount,
             UpgradeCardRewardSource.ShopCrate,
             out _);
+    }
+
+    /// <summary>
+    /// 读取宝箱商品实际发放用的奖池 ID，供预览与发放同源（同一个 <c>rewardConfigId</c>）。
+    /// </summary>
+    /// <param name="configId">商品配置 ID。</param>
+    /// <param name="poolConfigId">奖池配置 ID；解析不到时为空串。</param>
+    /// <returns>取到奖池返回 true，否则 false（由调用方决定兜底，别在 UI 里再猜一次 premium）。</returns>
+    public bool TryGetCrateRewardPoolConfigId(string configId, out string poolConfigId)
+    {
+        poolConfigId = string.Empty;
+        if (!IsCrateItem(configId) || !TryResolveItem(configId, out ShopItemSO item) || !item.HasRewardConfig)
+        {
+            return false;
+        }
+
+        poolConfigId = item.RewardConfigId;
+        return true;
     }
 
     /// <summary>

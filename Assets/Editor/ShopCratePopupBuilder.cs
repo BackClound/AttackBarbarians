@@ -22,7 +22,8 @@ public static class ShopCratePopupBuilder
 
         BuildAndWire(shopView.transform, shopView);
         UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(shopView.gameObject.scene);
-        Debug.Log("[ShopCratePopupBuilder] 商城抽取弹窗已搭建并绑定。");
+        UnityEditor.SceneManagement.EditorSceneManager.SaveScene(shopView.gameObject.scene);
+        Debug.Log("[ShopCratePopupBuilder] 商城抽取弹窗已搭建并绑定，场景已保存。");
     }
     private static readonly Color PanelDeep = Hex("#071632");
     private static readonly Color PanelBlue = Hex("#0C2A5A");
@@ -92,8 +93,10 @@ public static class ShopCratePopupBuilder
     /// <param name="cardPrefab">卡片槽预制引用。</param>
     private static ShopCrateRewardPopupPanel CreateRewardPopup(Transform parent, UpgradeCardDisplayView cardPrefab)
     {
-        RectTransform root = CreateStretchHost(parent, "ShopCrateRewardPopup");
-        root.gameObject.SetActive(false);
+        // 组件必须挂在常驻激活的宿主上：Panel 的 Awake 里会调 Hide()，
+        // 若宿主本身默认隐藏，Awake 会推迟到首次 Show() 才执行，于是第一次抽卡只把它关掉、不弹窗。
+        RectTransform host = CreateStretchHost(parent, "ShopCrateRewardPopup");
+        RectTransform root = CreateStretchHost(host, "Root");
 
         Image scrim = CreateStretchImage(root, "Scrim", Scrim);
         Button scrimButton = scrim.gameObject.AddComponent<Button>();
@@ -111,7 +114,7 @@ public static class ShopCratePopupBuilder
         Button drawAgainBtn = CreateActionButton(panel, "DrawAgainButton", new Vector2(120f, -720f), new Vector2(280f, 64f), "再抽一次", NeonPurple, out TMP_Text drawAgainLabel);
         TMP_Text tapHint = CreateText(panel, "TapHint", "点击空白处关闭", 18, Hex("#9EC8FF"), TextAlignmentOptions.BottomRight, new Vector2(360f, -760f), new Vector2(280f, 32f));
 
-        ShopCrateRewardPopupPanel popup = root.gameObject.AddComponent<ShopCrateRewardPopupPanel>();
+        ShopCrateRewardPopupPanel popup = host.gameObject.AddComponent<ShopCrateRewardPopupPanel>();
         SerializedObject so = new SerializedObject(popup);
         so.FindProperty("root").objectReferenceValue = root.gameObject;
         so.FindProperty("scrimButton").objectReferenceValue = scrimButton;
@@ -127,6 +130,8 @@ public static class ShopCratePopupBuilder
         so.FindProperty("previewButton").objectReferenceValue = previewBtn;
         so.FindProperty("tapHintText").objectReferenceValue = tapHint;
         so.ApplyModifiedPropertiesWithoutUndo();
+
+        root.gameObject.SetActive(false);
         return popup;
     }
 
@@ -186,8 +191,9 @@ public static class ShopCratePopupBuilder
     /// <param name="cardPrefab">卡片槽预制。</param>
     private static ShopCratePoolPreviewPanel CreatePoolPreviewPopup(Transform parent, UpgradeCardDisplayView cardPrefab)
     {
-        RectTransform root = CreateStretchHost(parent, "ShopCratePoolPreview");
-        root.gameObject.SetActive(false);
+        // 同 CreateRewardPopup：组件挂常驻激活宿主，Root 子节点负责显隐。
+        RectTransform host = CreateStretchHost(parent, "ShopCratePoolPreview");
+        RectTransform root = CreateStretchHost(host, "Root");
 
         Image scrim = CreateStretchImage(root, "Scrim", Scrim);
         Button scrimButton = scrim.gameObject.AddComponent<Button>();
@@ -232,7 +238,7 @@ public static class ShopCratePopupBuilder
         UpgradeCardDisplayView prefabForGrid = CreateCardInstance(content, "CardSlotPrefab", cardPrefab, Vector2.zero, grid.cellSize);
         prefabForGrid.gameObject.SetActive(false);
 
-        ShopCratePoolPreviewPanel popup = root.gameObject.AddComponent<ShopCratePoolPreviewPanel>();
+        ShopCratePoolPreviewPanel popup = host.gameObject.AddComponent<ShopCratePoolPreviewPanel>();
         SerializedObject so = new SerializedObject(popup);
         so.FindProperty("root").objectReferenceValue = root.gameObject;
         so.FindProperty("scrimButton").objectReferenceValue = scrimButton;
@@ -242,6 +248,8 @@ public static class ShopCratePopupBuilder
         so.FindProperty("cardGridRoot").objectReferenceValue = content;
         so.FindProperty("cardSlotPrefab").objectReferenceValue = prefabForGrid;
         so.ApplyModifiedPropertiesWithoutUndo();
+
+        root.gameObject.SetActive(false);
         return popup;
     }
 

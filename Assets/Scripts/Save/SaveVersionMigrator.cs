@@ -53,6 +53,10 @@ public static class SaveVersionMigrator
                     MigrateV3ToV4(data);
                     version = 4;
                     break;
+                case 4:
+                    MigrateV4ToV5(data);
+                    version = 5;
+                    break;
                 default:
                     // 走到这里意味着有人把 SaveConstants.CurrentVersion 上调了，却没有挂上对应的 case ——
                     // 而「把常量 +1」正是开始下一版存档工作的正常第一步。
@@ -190,6 +194,24 @@ public static class SaveVersionMigrator
     {
         data.buffUnlockCardInventory ??= new List<ConfigIdIntPair>(4);
         data.skillBuffUnlockProgress ??= new List<ConfigIdIntPair>(4);
+        EnsureCollections(data);
+    }
+
+    /// <summary>
+    /// 版本 4 → 5：补齐幸运抽奖保底计数。
+    /// </summary>
+    /// <remarks>
+    /// JSON 里缺该字段时 <c>JsonUtility</c> 会留默认值 0，正好等于「还没攒保底」，无需回填；
+    /// 这里只挡脏数据（负数会让 <c>pity + 1 >= threshold</c> 永远不成立，保底静默失效）。
+    /// </remarks>
+    /// <param name="data">待迁移的存档数据。</param>
+    private static void MigrateV4ToV5(SaveData data)
+    {
+        if (data.gachaPityCounter < 0)
+        {
+            data.gachaPityCounter = 0;
+        }
+
         EnsureCollections(data);
     }
 

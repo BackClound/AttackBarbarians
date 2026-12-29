@@ -6,8 +6,12 @@
 /// </remarks>
 public static class SaveConstants
 {
-    /// <summary>当前存档 schema 版本号。</summary>
-    public const int CurrentVersion = 4;
+    /// <summary>
+    /// 当前存档 schema 版本号。
+    /// v5 = 新增幸运抽奖保底计数 <c>gachaPityCounter</c>；上调本常量必须同时在
+    /// <see cref="SaveVersionMigrator.Migrate"/> 的 switch 里挂上对应 case，否则迁移链会报缺口。
+    /// </summary>
+    public const int CurrentVersion = 5;
 
     /// <summary>主存档默认文件名。</summary>
     public const string DefaultSaveFileName = "save.json";
