@@ -154,8 +154,19 @@ public static class BuffConfigBootstrapMenu
         SerializedProperty modifiers = so.FindProperty("modifiers");
         modifiers.arraySize = 1;
         SerializedProperty modifier = modifiers.GetArrayElementAtIndex(0);
-        modifier.FindPropertyRelative("statType").enumValueIndex = (int)StatType.Damage;
-        modifier.FindPropertyRelative("modifierType").enumValueIndex = (int)ConfigModifierType.Flat;
+
+        // 枚举字段一律按成员身份写，不用 enumValueIndex = (int)枚举：
+        // StatType 带显式数值（Damage = 10，声明序号第 5 位），旧写法把 (int)StatType.Damage = 10
+        // 当成序号使，落到声明序号 10 的 LightningDamage（底层 15）上 —— 描述写「+5 基础伤害」的 buff
+        // 实际加在闪电伤害上，且不报错。详见 docs/TODO.md 缺陷 11。
+        SerializedEnumPropertyWriter.Set(
+            modifier.FindPropertyRelative("statType"),
+            StatType.Damage,
+            $"{path} modifiers[0].statType");
+        SerializedEnumPropertyWriter.Set(
+            modifier.FindPropertyRelative("modifierType"),
+            ConfigModifierType.Flat,
+            $"{path} modifiers[0].modifierType");
         modifier.FindPropertyRelative("value").floatValue = 5f;
         modifier.FindPropertyRelative("order").intValue = 0;
 
@@ -205,8 +216,16 @@ public static class BuffConfigBootstrapMenu
         so.FindProperty("refreshDurationOnStack").boolValue = false;
         so.FindProperty("modifiers").arraySize = 0;
         so.FindProperty("hasSkillBuff").boolValue = true;
-        so.FindProperty("skillBuffKind").enumValueIndex = (int)spec.Kind;
-        so.FindProperty("skillBuffTarget").enumValueIndex = (int)target;
+        // 同 CreateOrLoadStatBuff：SkillType.None = 99 落在声明末位，旧写法靠 enumValueIndex 越界钳位才碰巧写对，
+        // 换成按成员身份定位后不再依赖这个巧合（详见 docs/TODO.md 缺陷 11）。
+        SerializedEnumPropertyWriter.Set(
+            so.FindProperty("skillBuffKind"),
+            spec.Kind,
+            $"{path} skillBuffKind");
+        SerializedEnumPropertyWriter.Set(
+            so.FindProperty("skillBuffTarget"),
+            target,
+            $"{path} skillBuffTarget");
         so.FindProperty("skillBuffTier").intValue = spec.Tier;
         so.FindProperty("description").stringValue = spec.Description ?? SkillBuffTierSpecUtility.BuildDescription(spec.Kind, spec.Tier);
         so.ApplyModifiedPropertiesWithoutUndo();

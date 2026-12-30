@@ -147,6 +147,23 @@ public class ShopCrateWidget : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// 覆写预览用的奖池 ID。传空串表示「配置里没读到」，保留 builder 写进场景的原值，
+    /// 免得把本来能用的预览刷成空池。
+    /// </summary>
+    /// <param name="poolConfigId">奖池配置 ID。</param>
+    /// <remarks>
+    /// 发放读的是商品资产的 <c>rewardConfigId</c>，预览若只用 builder 一次性写入的场景字段，
+    /// 策划改资产就会出现「预览 A 池、发到 B 池」——所以每次刷新由补给区把资产里的池 ID 刷进来。
+    /// </remarks>
+    public void SetPreviewPoolConfigId(string poolConfigId)
+    {
+        if (!string.IsNullOrWhiteSpace(poolConfigId))
+        {
+            previewPoolConfigId = poolConfigId;
+        }
+    }
+
     /// <summary>单抽按钮回调，抛出单抽配置 ID。</summary>
     private void OnSinglePullClicked()
     {

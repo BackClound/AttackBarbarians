@@ -474,14 +474,21 @@ public class ShopManager : MonoBehaviour, IGameSystem
             return false;
         }
 
-        bool granted = GrantRewardType(rule.RewardType, rule.RewardAmount);
-        if (IsCrateItem(configId))
-        {
-            granted |= GrantAdCrateCards(configId);
-        }
+        // 两类奖励分开判：老写法 granted |= GrantAdCrateCards(...) 会让「发卡失败」被「货币成功」盖掉，
+        // 玩家看完广告只拿到钱、卡没拿到，还被记掉一次每日次数，连重试的机会都没有。
+        // 顺序也是刻意的：先发可回退的货币，再发不可回退的卡；货币都没成就干脆不发卡，避免留下半成品。
+        bool currencyGranted = GrantRewardType(rule.RewardType, rule.RewardAmount, configId);
+        bool cardsGranted = currencyGranted && (!IsCrateItem(configId) || GrantAdCrateCards(configId));
 
-        if (!granted)
+        if (!currencyGranted || !cardsGranted)
         {
+            if (currencyGranted)
+            {
+                // 钱到账了但卡没发出来：按 TryPurchase / TryExchangeAdTickets 的退款口径原路退回，
+                // 本次领取不记次数，玩家补齐配置后可以直接重试而不会重复拿钱。
+                RefundAdFreeSupplyReward(rule);
+            }
+
             GameEvents.RaiseShopPurchaseFailed(
                 this,
                 configId,
@@ -547,6 +554,15 @@ public class ShopManager : MonoBehaviour, IGameSystem
             return false;
         }
 
+        // ExchangeRule 只有 rewardType + rewardAmount，表达不了奖池 ID：
+        // 配成 UpgradeCard 的兑换项本来就发不出卡，别先扣券再靠 GrantRewardType 报错（券虽会退回，但白闪一次失败）。
+        if (rule.RewardType == ShopRewardType.UpgradeCard)
+        {
+            failureReason = "兑换项配置无效：升级卡奖励需带奖池 ID，券兑换规则表达不了";
+            reason = ShopPurchaseFailedReason.InvalidConfiguration;
+            return false;
+        }
+
         if (GetAdTicketCount() < rule.TicketCost)
         {
             failureReason = $"广告券不足（需要 {rule.TicketCost}，当前 {GetAdTicketCount()}）";
@@ -581,7 +597,7 @@ public class ShopManager : MonoBehaviour, IGameSystem
             return false;
         }
 
-        if (!GrantRewardType(rule.RewardType, rule.RewardAmount))
+        if (!GrantRewardType(rule.RewardType, rule.RewardAmount, configId))
         {
             resourceManager.TryAdd(CurrencyType.AdTicket, rule.TicketCost, ResourceChangeReason.ShopPurchase, out _);
             GameEvents.RaiseShopPurchaseFailed(
@@ -641,7 +657,7 @@ public class ShopManager : MonoBehaviour, IGameSystem
             return GrantUpgradeCardReward(item.RewardConfigId, ResolveDrawCount(item));
         }
 
-        return GrantRewardType(item.RewardType, item.RewardAmount);
+        return GrantRewardType(item.RewardType, item.RewardAmount, item.ConfigId);
     }
 
     /// <summary>
@@ -684,12 +700,15 @@ public class ShopManager : MonoBehaviour, IGameSystem
     }
 
     /// <summary>
-    /// 按奖励类型发放对应资源。
+    /// 按奖励类型发放对应资源。<b>只覆盖不依赖奖池引用的奖励</b>：
+    /// <see cref="ShopRewardType.UpgradeCard"/> 在这里给不出奖池 ID，会 <c>LogError</c> 后返回 false，
+    /// 不再静默吞掉（发卡请走 <see cref="GrantReward(ShopItemSO)"/> 或 <see cref="GrantAdCrateCards"/>）。
     /// </summary>
     /// <param name="rewardType">奖励类型。</param>
     /// <param name="amount">奖励数量。</param>
+    /// <param name="contextId">日志用的配置 ID，指明是哪条链路走到这里的。</param>
     /// <returns>发奖成功返回 true，否则 false。</returns>
-    private bool GrantRewardType(ShopRewardType rewardType, long amount)
+    private bool GrantRewardType(ShopRewardType rewardType, long amount, string contextId)
     {
         switch (rewardType)
         {
@@ -698,10 +717,48 @@ public class ShopManager : MonoBehaviour, IGameSystem
             case ShopRewardType.TechPoint:
                 return TryAddTechPoints(amount);
             case ShopRewardType.UpgradeCard:
+                Debug.LogError(
+                    $"[ShopManager] {contextId} 的 rewardType 是 UpgradeCard，但这条发奖路径拿不到奖池 ID，本次不发奖。" +
+                    "升级卡必须由带 rewardConfigId 的商品发放（GrantReward(ShopItemSO) / GrantAdCrateCards）；" +
+                    "若这是券兑换或广告补给规则配成了 UpgradeCard，请在配置里改成可表达的奖励类型，或给商品补 rewardConfigId。");
                 return false;
             default:
                 CurrencyType currency = MapRewardToCurrency(rewardType);
                 return resourceManager.TryAdd(currency, amount, ResourceChangeReason.ShopPurchase, out _);
+        }
+    }
+
+    /// <summary>
+    /// 回退一次已发放的广告补给奖励，只用于「两类奖励只成了一半」的半成品场景，
+    /// 让玩家能安全重试（不记每日次数）。升级卡不可回退，遇到时只报 error。
+    /// </summary>
+    /// <param name="rule">广告补给规则。</param>
+    private void RefundAdFreeSupplyReward(AdFreeSupplyRule rule)
+    {
+        switch (rule.RewardType)
+        {
+            case ShopRewardType.TechPoint:
+                if (saveManager?.Current != null)
+                {
+                    saveManager.Current.techPoints -= rule.RewardAmount;
+                    saveManager.MarkDirty();
+                }
+
+                break;
+            case ShopRewardType.AdTicket:
+            case ShopRewardType.Energy:
+                TryAddAdTickets((int)rule.RewardAmount);
+                break;
+            case ShopRewardType.UpgradeCard:
+                // 卡已进库存就退不掉（抽的是随机卡），上面的 GrantRewardType 已经报过 error。
+                break;
+            default:
+                resourceManager?.TryAdd(
+                    MapRewardToCurrency(rule.RewardType),
+                    rule.RewardAmount,
+                    ResourceChangeReason.ShopRefund,
+                    out _);
+                break;
         }
     }
 

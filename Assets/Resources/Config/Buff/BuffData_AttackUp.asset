@@ -20,7 +20,7 @@ MonoBehaviour:
   maxStacks: 3
   refreshDurationOnStack: 1
   modifiers:
-  - statType: 15
+  - statType: 10
     modifierType: 0
     value: 5
     order: 0

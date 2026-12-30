@@ -59,7 +59,7 @@ public class ShopSupplySectionPanel : MonoBehaviour
         RefreshGoldSupply();
     }
 
-    /// <summary>刷新单个补给箱 Widget 的价格、可用性与广告状态。</summary>
+    /// <summary>刷新单个补给箱 Widget 的价格、可用性、广告状态与预览奖池。</summary>
     private void RefreshCrate(
         ShopCrateWidget crate,
         string panelIndex,
@@ -89,6 +89,15 @@ public class ShopSupplySectionPanel : MonoBehaviour
         shop.TryGetItemDisplay(singleId, out string singleCost, out _);
         shop.TryGetItemDisplay(tenId, out string tenCost, out _);
         crate.SetCosts(singleCost, tenCost);
+
+        // 预览奖池以商品资产的 rewardConfigId 为准（与发放同源），
+        // 参数里的 previewPoolId 只在资产没配引用时兜底，避免把本来正确的预览刷成空。
+        if (!shop.TryGetCrateRewardPoolConfigId(singleId, out string configPoolId))
+        {
+            configPoolId = previewPoolId;
+        }
+
+        crate.SetPreviewPoolConfigId(configPoolId);
 
         ResolveAdSupplyState(
             shop,

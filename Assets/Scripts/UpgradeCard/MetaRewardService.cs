@@ -385,6 +385,7 @@ public class MetaRewardService : MonoBehaviour, IGameSystem
         if (save.lastSessionEndUtcTicks <= 0)
         {
             save.lastSessionEndUtcTicks = DateTime.UtcNow.Ticks;
+            saveManager.MarkDirty();
             return;
         }
 
@@ -394,6 +395,12 @@ public class MetaRewardService : MonoBehaviour, IGameSystem
             0,
             OfflineRewardCapSeconds);
         save.accumulatedOfflineSeconds = offlineSeconds;
+
+        // 与本文件其他所有存档写入保持一致，配一次 MarkDirty（SaveManager 只在 isDirty 时才落盘，
+        // 见 SaveManager.cs:409 OnApplicationPause / :418 OnApplicationQuit）。
+        // 少了这一句，这次写入要等下一次在线心跳（Tick 每 1 秒 MarkDirty 一次）才顺带落盘：
+        // 开机后立刻退出、或心跳没跑起来的场合就会把这段离线时长丢掉，下次开机再算一遍。
+        saveManager.MarkDirty();
     }
 
     /// <summary>获取当前累计离线时长（秒）。</summary>
