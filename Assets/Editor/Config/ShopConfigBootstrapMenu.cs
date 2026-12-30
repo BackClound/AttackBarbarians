@@ -194,7 +194,48 @@ public static class ShopConfigBootstrapMenu
 
         AssetDatabase.SaveAssets();
         AssetDatabase.Refresh();
+        WarnMissingCrateRewardPools(
+            crateCommonSingle,
+            crateCommonTen,
+            cratePremiumSingle,
+            cratePremiumTen,
+            adCrateCommon,
+            adCratePremium);
         Debug.Log("[ShopConfigBootstrap] 默认商店配置已创建。请将 ShopPanel 绑定到 UIManager，并配置 itemBindings。");
+    }
+
+    /// <summary>
+    /// 列出本次跑完仍然没有 <c>rewardConfigId</c> 的宝箱商品，点名要补跑的菜单。
+    /// 本菜单一行都不碰 <c>rewardConfigId</c> / <c>drawCount</c>（那两个字段归 Upgrade Card 菜单，
+    /// 见 <c>UpgradeCardConfigBootstrapMenu.UpdateShopItem</c>），所以删库重跑后只跑这一条会留下
+    /// 「宝箱抽不出卡」的半成品状态 —— 运行时 <c>ShopManager.CanPurchase</c> 已改成直接拒绝购买（不扣钱），
+    /// 但那是玩家侧的行为，跑菜单的人得在 Console 里就看出来。
+    /// </summary>
+    /// <param name="crates">本次创建/更新的宝箱商品。</param>
+    private static void WarnMissingCrateRewardPools(params ShopItemSO[] crates)
+    {
+        var missing = new List<string>(8);
+        for (int i = 0; i < crates.Length; i++)
+        {
+            ShopItemSO crate = crates[i];
+            if (crate == null || crate.HasRewardConfig)
+            {
+                continue;
+            }
+
+            missing.Add(crate.ConfigId);
+        }
+
+        if (missing.Count == 0)
+        {
+            return;
+        }
+
+        Debug.LogWarning(
+            $"[ShopConfigBootstrap] {missing.Count} 个宝箱商品没有 rewardConfigId（本菜单不写该字段）：{string.Join("、", missing)}。" +
+            "这些商品现在买了会被 CanPurchase 直接拒绝，十连的 drawCount 也还是资产默认值 1。" +
+            "请接着跑 Attack Barbarians → Upgrade Card → Create All Upgrade Cards & Reward Pools 补奖池引用与抽数；" +
+            "两个菜单的先后顺序不影响最终结果（各写各的字段）。");
     }
 
     /// <summary>创建或更新单个 ShopItemSO。</summary>

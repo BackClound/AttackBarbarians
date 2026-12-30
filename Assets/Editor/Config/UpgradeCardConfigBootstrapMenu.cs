@@ -654,7 +654,9 @@ public static class UpgradeCardConfigBootstrapMenu
         ShopItemSO item = AssetDatabase.LoadAssetAtPath<ShopItemSO>(path);
         if (item == null)
         {
-            Debug.LogWarning($"[UpgradeCardConfigBootstrap] 未找到商品资产 {path}，奖池 {poolConfigId} 未写入。");
+            Debug.LogWarning($"[UpgradeCardConfigBootstrap] 未找到商品资产 {path}，奖池 {poolConfigId} 未写入。" +
+                             "宝箱会因缺 rewardConfigId 而被 ShopManager.CanPurchase 拒绝购买，" +
+                             "请先跑 Attack Barbarians → Shop → Create Default Shop Assets 建商品资产再重跑本菜单。");
             return;
         }
 

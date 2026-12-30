@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
@@ -54,7 +55,96 @@ public class MetaRewardService : MonoBehaviour, IGameSystem
         ServiceLocator.TryGet(out upgradeCardManager);
         GameEvents.SubscribeSaveLoaded(OnSaveLoaded);
         AccumulateOfflineTimeOnLoad();
+        VerifyRewardPools();
         isInitialized = true;
+    }
+
+    /// <summary>
+    /// 开机自检四个奖池 ID：这四个是 <c>GameSystems → MetaRewardService</c> 上的序列化字符串，
+    /// 填错或奖池资产没生成时，症状只是「点领取没反应、卡也没到」，玩家与策划都看不出原因
+    /// （<c>TryGrantFromPool</c> 只在真的领取时才 warn 一次）。所以在这里一次性报清楚是哪个字段。
+    /// </summary>
+    private void VerifyRewardPools()
+    {
+        if (upgradeCardManager == null)
+        {
+            // GrantPool 里已有同样的警告，这里只补一句「四个来源全废」的定性，不重复展开。
+            Debug.LogWarning("[MetaRewardService] 未解析到 UpgradeCardManager，在线 / 离线 / 抽奖 / 通关四条发卡链路全不可用。");
+            return;
+        }
+
+        VerifyRewardPool(onlineRewardPoolId, nameof(onlineRewardPoolId));
+        VerifyRewardPool(offlineRewardPoolId, nameof(offlineRewardPoolId));
+        VerifyRewardPool(lotteryPoolId, nameof(lotteryPoolId));
+        VerifyRewardPool(stageRewardPoolId, nameof(stageRewardPoolId));
+        VerifyLotteryPity();
+    }
+
+    /// <summary>
+    /// 自检保底能不能兑现出「中档卡」：<c>TryDrawCard</c> 保底那抽只按 <c>Rarity >= lotteryPityMinRarity</c>
+    /// 筛条目，而通用卡要到发放时才展开成具体卡，所以池里若只有通用卡达标，玩家抽满保底拿到的仍是一张随机卡，
+    /// 稀有度形同虚设（docs/TODO.md 的 Fix-11 遗留）。补哪张卡属经济数值决策，这里只负责开机讲清现状，
+    /// 别等玩家真抽满 N 抽才发现保底是空的。
+    /// </summary>
+    private void VerifyLotteryPity()
+    {
+        if (lotteryPityThreshold <= 0)
+        {
+            return;
+        }
+
+        if (!upgradeCardManager.TryResolvePool(lotteryPoolId, out UpgradeCardRewardPoolSO pool))
+        {
+            return;
+        }
+
+        bool hasQualifyingEntry = false;
+        bool hasQualifyingSpecificCard = false;
+        IReadOnlyList<UpgradeCardPoolEntryConfig> entries = pool.Entries;
+        for (int i = 0; entries != null && i < entries.Count; i++)
+        {
+            UpgradeCardSO card = entries[i]?.Card;
+            if (card == null || card.Rarity < lotteryPityMinRarity)
+            {
+                continue;
+            }
+
+            hasQualifyingEntry = true;
+            if (card.Category != UpgradeCardCategory.GenericSkill &&
+                card.Category != UpgradeCardCategory.GenericAttribute)
+            {
+                hasQualifyingSpecificCard = true;
+            }
+        }
+
+        if (hasQualifyingSpecificCard)
+        {
+            return;
+        }
+
+        Debug.LogWarning(
+            $"[MetaRewardService] 保底 {lotteryPityThreshold} 抽必出 {lotteryPityMinRarity} 及以上" +
+            (hasQualifyingEntry
+                ? $"：奖池 {lotteryPoolId} 里达标的条目全是通用卡，保底只会兑现成一张随机卡，抽不出中档卡的体感。"
+                : $"：奖池 {lotteryPoolId} 里没有稀有度 >= {lotteryPityMinRarity} 的条目，保底那抽会退回普通抽取并每次领取报一条警告。") +
+            "要给该池补 Uncommon / Rare 的具体卡（改卡或改稀有度后跑 Upgrade Card → Create All Upgrade Cards & Reward Pools），" +
+            "属经济数值决策，详见 docs/TODO.md 的 Fix-11。");
+    }
+
+    /// <summary>自检单个奖池 ID 能否解析到奖池资产。</summary>
+    /// <param name="poolId">Inspector 上配的奖池 ID。</param>
+    /// <param name="fieldName">字段名，用于报错文案定位到具体格子。</param>
+    private void VerifyRewardPool(string poolId, string fieldName)
+    {
+        if (upgradeCardManager.TryResolvePool(poolId, out _))
+        {
+            return;
+        }
+
+        Debug.LogWarning(
+            $"[MetaRewardService] {fieldName}=\"{poolId}\" 解析不到升级卡奖池，该来源点领取不会发任何卡。" +
+            "请在 GameSystems → MetaRewardService 的 Inspector 里核对，" +
+            "或跑 Attack Barbarians → Upgrade Card → Create All Upgrade Cards & Reward Pools 生成奖池。");
     }
 
     /// <summary>累计在线游戏时长并写入存档。</summary>

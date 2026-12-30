@@ -541,9 +541,20 @@ public class UpgradeCardManager : MonoBehaviour, IGameSystem
     /// <param name="poolConfigId">奖池配置 ID。</param>
     /// <param name="pool">解析到的奖池配置。</param>
     /// <returns>解析成功返回 <c>true</c>。</returns>
-    private bool TryResolvePool(string poolConfigId, out UpgradeCardRewardPoolSO pool)
+    /// <remarks>
+    /// 对外的只读用途只有一个：各发放来源在 <c>Initialize</c> 里自检自己配的奖池 ID 到底存不存在
+    /// （<see cref="MetaRewardService"/> 用得上），免得配错之后要等玩家点「领取」才发现什么都不发。
+    /// </remarks>
+    public bool TryResolvePool(string poolConfigId, out UpgradeCardRewardPoolSO pool)
     {
         pool = null;
+        // 字段被清空时（Inspector 里手工删掉奖池 ID）会带着空串进来，Resources 那条分支
+        // 直接在 null 上调 Replace 会 NRE，所以先挡掉。
+        if (string.IsNullOrWhiteSpace(poolConfigId))
+        {
+            return false;
+        }
+
         if (configManager == null)
         {
             pool = Resources.Load<UpgradeCardRewardPoolSO>($"Config/UpgradeCard/Pools/{poolConfigId.Replace('.', '_')}");

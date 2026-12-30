@@ -157,6 +157,16 @@ public class ShopManager : MonoBehaviour, IGameSystem
             return false;
         }
 
+        // 该发卡的商品必须配了奖池引用才能放行：漏跑 Upgrade Card 菜单时 rewardConfigId 是空的，
+        // 而 GrantReward 只认「有引用」才走发卡分支，放过去就会把 rewardAmount 那笔货币当奖励发出去
+        // （宝箱上写的是 800 / 8000 金币，见 docs/TODO.md 缺陷 12）——扣钻拿到钱、拿不到卡，还不报错。
+        if (ShouldGrantUpgradeCard(item) && !item.HasRewardConfig)
+        {
+            failureReason = "商品未配置升级卡奖池，请跑 Attack Barbarians → Upgrade Card → Create All Upgrade Cards & Reward Pools";
+            reason = ShopPurchaseFailedReason.InvalidConfiguration;
+            return false;
+        }
+
         if (item.HasPurchaseLimit && GetRemainingPurchases(item) <= 0)
         {
             failureReason = "已达购买上限";
@@ -208,6 +218,17 @@ public class ShopManager : MonoBehaviour, IGameSystem
 
         if (!GrantReward(item))
         {
+            // 钱已经扣了才发奖失败：按广告券兑换那条路的同款做法原路退回，别让扣费悬空
+            // （见 TryExchangeAdTickets 里券的退还）。不计购买次数，重试还能再买。
+            if (item.PriceAmount > 0)
+            {
+                resourceManager.TryAdd(
+                    item.PriceCurrency,
+                    item.PriceAmount,
+                    ResourceChangeReason.ShopRefund,
+                    out _);
+            }
+
             failureReason = "发放奖励失败";
             GameEvents.RaiseShopPurchaseFailed(
                 this,
@@ -605,8 +626,18 @@ public class ShopManager : MonoBehaviour, IGameSystem
     /// <returns>发奖成功返回 true，否则 false。</returns>
     private bool GrantReward(ShopItemSO item)
     {
-        if (GrantsUpgradeCard(item))
+        if (ShouldGrantUpgradeCard(item))
         {
+            if (!item.HasRewardConfig)
+            {
+                // CanPurchase 已经在扣费前挡掉，走到这里说明有绕过购买入口的调用点：
+                // 绝不能退回发货币分支，否则又是「扣钱拿到一笔没人要的金币、还不报错」。
+                Debug.LogError($"[ShopManager] {item.ConfigId} 未配 rewardConfigId，跳过了 CanPurchase 直调发奖，" +
+                               "本次不发货币也不发卡。请跑 Attack Barbarians → Upgrade Card → " +
+                               "Create All Upgrade Cards & Reward Pools 补奖池引用。");
+                return false;
+            }
+
             return GrantUpgradeCardReward(item.RewardConfigId, ResolveDrawCount(item));
         }
 
@@ -614,7 +645,18 @@ public class ShopManager : MonoBehaviour, IGameSystem
     }
 
     /// <summary>
+    /// 判断商品的奖励本该是升级卡：<b>不看有没有配奖池引用</b>，只看商品身份
+    /// （奖励类型显式为升级卡，或宝箱类商品）。用于「缺配置时必须报错、不许退回发货币」这类判断；
+    /// 决定要不要读 <c>rewardConfigId</c> 用 <see cref="GrantsUpgradeCard"/>。
+    /// </summary>
+    /// <param name="item">商品配置。</param>
+    /// <returns>该商品以升级卡作为奖励时返回 true。</returns>
+    private static bool ShouldGrantUpgradeCard(ShopItemSO item) =>
+        item.RewardType == ShopRewardType.UpgradeCard || IsCrateItem(item.ConfigId);
+
+    /// <summary>
     /// 判断商品是否以升级卡作为奖励：奖励类型显式为升级卡，或宝箱类商品配了奖池引用。
+    /// 与 <see cref="ShouldGrantUpgradeCard"/> 的差别只在「有没有配引用」——那条问的是商品身份，缺配置也要报错。
     /// </summary>
     /// <param name="item">商品配置。</param>
     /// <returns>发放升级卡时返回 true。</returns>

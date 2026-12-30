@@ -842,11 +842,12 @@ public static class ConfigValidator
     /// 校验商店商品与签到条目引用的升级卡奖池 ID 是否存在。
     /// </summary>
     /// <remarks>
-    /// 商店口径按运行时的读取条件对齐：<c>ShopManager.GrantReward</c> 只在
-    /// <c>GrantsUpgradeCard</c>（<c>ShopManager.cs:591-593</c>）为真时把 <c>rewardConfigId</c> 交给
+    /// 商店口径按运行时的判据对齐：<c>ShopManager.GrantReward</c> 用 <c>ShouldGrantUpgradeCard</c>
+    /// 认定「这商品该发卡」，缺 <c>rewardConfigId</c> 时报错不发货币（过去是静默改发货币），有引用才把 ID 交给
     /// <see cref="UpgradeCardManager.TryGrantFromPool"/>，而后者只解析 <see cref="UpgradeCardRewardPoolSO"/>
-    /// （<c>UpgradeCardManager.cs:493-503</c>），<c>RewardPoolSO</c> 那条路一行都不读这个字段。
-    /// 所以：非宝箱类商品填了 <c>rewardConfigId</c> 不报错（运行时装死忽略），填成 <c>RewardPoolSO</c> 的 ID 要报错。
+    /// （<see cref="UpgradeCardManager.TryResolvePool"/>），<c>RewardPoolSO</c> 那条路一行都不读这个字段。
+    /// 所以：非宝箱类商品填了 <c>rewardConfigId</c> 不报错（运行时装死忽略），宝箱缺引用或填成 <c>RewardPoolSO</c>
+    /// 的 ID 都报 error。
     /// </remarks>
     /// <param name="database">配置总表。</param>
     /// <param name="result">校验结果容器。</param>
@@ -857,20 +858,36 @@ public static class ConfigValidator
             for (int i = 0; i < database.ShopItems.Count; i++)
             {
                 ShopItemSO item = database.ShopItems[i];
-                if (item == null || !GrantsUpgradeCardAtRuntime(item))
+                if (item == null || !ShouldGrantUpgradeCardAtRuntime(item))
                 {
                     continue;
                 }
 
-                string poolId = item.RewardConfigId;
-                if (database.TryGetUpgradeCardRewardPool(poolId, out _))
+                // 引用整段没配：修复前这条是静默的 —— 旧的判据把「有引用」当成「该发卡」，
+                // 于是漏跑 Upgrade Card 菜单的商品直接落到发货币分支，扣钻拿到一笔宝箱上写死的
+                // 800 / 8000 金币（缺陷 12）。运行时已改成扣费前就拒，配置层同步报 error。
+                if (!item.HasRewardConfig)
                 {
+                    result.AddError(item.name,
+                        "按配置应发升级卡，但 rewardConfigId 为空（运行时 CanPurchase 会直接拒绝购买，不扣钱）。" +
+                        "请跑 Attack Barbarians → Upgrade Card → Create All Upgrade Cards & Reward Pools 写入奖池引用。");
+                    continue;
+                }
+
+                if (database.TryGetUpgradeCardRewardPool(item.RewardConfigId, out _))
+                {
+                    if (item.DrawCount <= 0)
+                    {
+                        result.AddWarning(item.name,
+                            $"drawCount={item.DrawCount} 非正，运行时按 1 次兜底并 LogError —— 十连商品会只发 1 张。");
+                    }
+
                     continue;
                 }
 
                 result.AddError(item.name,
                     "rewardConfigId 指向的升级卡奖池不存在（运行时只解析 UpgradeCardRewardPools，" +
-                    $"RewardPoolSO 的 ID 不算）: {poolId}");
+                    $"RewardPoolSO 的 ID 不算）: {item.RewardConfigId}");
             }
         }
 
@@ -895,14 +912,15 @@ public static class ConfigValidator
     }
 
     /// <summary>
-    /// 复刻 <c>ShopManager.GrantsUpgradeCard</c>（<c>ShopManager.cs:591-593</c>，该方法是 private，
-    /// 配置层不反向引用商店层）：奖励类型显式为升级卡，或宝箱类商品配了奖池引用。
+    /// 复刻 <c>ShopManager.ShouldGrantUpgradeCard</c>（<c>Assets/Scripts/Shop/ShopManager.cs</c> 里按 configId
+    /// 判宝箱的那条 private 方法，配置层不反向引用商店层）：奖励类型显式为升级卡，或 configId 是宝箱类商品。
+    /// 与旧版的差别是<b>不看有没有配奖池引用</b>——缺引用也要进来报错，那正是过去漏掉的一种静默。
     /// </summary>
     /// <param name="item">商店商品配置。</param>
-    /// <returns>运行时会读 <c>rewardConfigId</c> 时返回 true。</returns>
-    private static bool GrantsUpgradeCardAtRuntime(ShopItemSO item) =>
+    /// <returns>该商品应以升级卡作为奖励时返回 true。</returns>
+    private static bool ShouldGrantUpgradeCardAtRuntime(ShopItemSO item) =>
         item.RewardType == ShopRewardType.UpgradeCard ||
-        (item.HasRewardConfig && item.ConfigId != null && item.ConfigId.Contains("crate"));
+        (item.ConfigId != null && item.ConfigId.Contains("crate"));
 
     /// <summary>
     /// 按修正类型顺序将指定属性的修正列表应用到基础值。

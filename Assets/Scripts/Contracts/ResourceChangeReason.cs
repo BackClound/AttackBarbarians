@@ -35,6 +35,8 @@ public enum ResourceChangeReason
     AdReward = 12,
     /// <summary>开局消耗体力。</summary>
     BattleStart = 13,
+    /// <summary>商店扣费后发奖失败退回的货币（见 <c>ShopManager.TryPurchase</c>）。</summary>
+    ShopRefund = 14,
     /// <summary>调试或开发工具触发的变更。</summary>
     Debug = 99,
 }
