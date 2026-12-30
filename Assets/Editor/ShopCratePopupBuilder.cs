@@ -36,7 +36,12 @@ public static class ShopCratePopupBuilder
     private static readonly Color Scrim = new Color(0f, 0f, 0f, 0.72f);
 
     /// <summary>创建弹窗层级并绑定 ShopSceneView 引用。</summary>
-    /// <param name="shopPageRoot">商城页根节点。</param>
+    /// <remarks>
+    /// 两个宿主实际挂在常驻 <c>PopupLayerRoot</c> 下（docs/TODO.md 缺陷 15）：过去挂在<b>默认隐藏</b>的
+    /// <c>ShopPageRoot</c> 下，首次进商城页之前 <c>Awake</c> 与 <c>OnEnable</c> 订阅压根没发生。
+    /// <paramref name="shopPageRoot"/> 只作为解析不到弹窗层时的兜底父节点。
+    /// </remarks>
+    /// <param name="shopPageRoot">商城页根节点（兜底父节点）。</param>
     /// <param name="shopView">商城视图。</param>
     public static void BuildAndWire(Transform shopPageRoot, ShopSceneView shopView)
     {
@@ -45,26 +50,38 @@ public static class ShopCratePopupBuilder
             return;
         }
 
-        Transform existingReward = shopPageRoot.Find("ShopCrateRewardPopup");
-        if (existingReward != null)
+        RectTransform popupRoot = PopupLayerEditorUtility.ResolvePopupLayerOrDefault(shopPageRoot)
+                                 ?? shopPageRoot as RectTransform;
+        if (popupRoot == null)
         {
-            Object.DestroyImmediate(existingReward.gameObject);
+            Debug.LogError("[ShopCratePopupBuilder] 既没有弹窗层也没有商城页根节点，弹窗无处可挂。");
+            return;
         }
 
-        Transform existingPreview = shopPageRoot.Find("ShopCratePoolPreview");
-        if (existingPreview != null)
-        {
-            Object.DestroyImmediate(existingPreview.gameObject);
-        }
+        RemoveExistingChild(popupRoot, "ShopCrateRewardPopup");
+        RemoveExistingChild(popupRoot, "ShopCratePoolPreview");
+        RemoveExistingChild(popupRoot, "UpgradeCardSlotPrefab");
 
-        UpgradeCardDisplayView cardPrefab = CreateCardSlotPrefab(shopPageRoot);
-        ShopCrateRewardPopupPanel rewardPopup = CreateRewardPopup(shopPageRoot, cardPrefab);
-        ShopCratePoolPreviewPanel poolPreview = CreatePoolPreviewPopup(shopPageRoot, cardPrefab);
+        UpgradeCardDisplayView cardPrefab = CreateCardSlotPrefab(popupRoot);
+        ShopCrateRewardPopupPanel rewardPopup = CreateRewardPopup(popupRoot, cardPrefab);
+        ShopCratePoolPreviewPanel poolPreview = CreatePoolPreviewPopup(popupRoot, cardPrefab);
 
         SerializedObject shopSo = new SerializedObject(shopView);
         shopSo.FindProperty("crateRewardPopup").objectReferenceValue = rewardPopup;
         shopSo.FindProperty("cratePoolPreview").objectReferenceValue = poolPreview;
         shopSo.ApplyModifiedPropertiesWithoutUndo();
+    }
+
+    /// <summary>删掉父节点下同名旧节点，保证重跑本菜单不叠节点（宿主搬进弹窗层后必须按新父节点清）。</summary>
+    /// <param name="parent">父节点。</param>
+    /// <param name="childName">子节点名。</param>
+    private static void RemoveExistingChild(Transform parent, string childName)
+    {
+        Transform existing = parent.Find(childName);
+        if (existing != null)
+        {
+            Object.DestroyImmediate(existing.gameObject);
+        }
     }
 
     /// <summary>为 ShopCrateWidget 写入预览奖池与按钮引用。</summary>
@@ -132,6 +149,9 @@ public static class ShopCratePopupBuilder
         so.FindProperty("previewButton").objectReferenceValue = previewBtn;
         so.FindProperty("tapHintText").objectReferenceValue = tapHint;
         so.ApplyModifiedPropertiesWithoutUndo();
+
+        // 缺陷 18：淡入淡出。必须在上面的 Apply 之后再调，否则会被这次 Apply 覆盖回 null。
+        PopupTransitionEditorUtility.EnsureFadeTransition(popup, root.gameObject, "ShopCrateRewardPopup");
 
         root.gameObject.SetActive(false);
         return popup;
@@ -250,6 +270,9 @@ public static class ShopCratePopupBuilder
         so.FindProperty("cardGridRoot").objectReferenceValue = content;
         so.FindProperty("cardSlotPrefab").objectReferenceValue = prefabForGrid;
         so.ApplyModifiedPropertiesWithoutUndo();
+
+        // 缺陷 18：淡入淡出。必须在上面的 Apply 之后再调，否则会被这次 Apply 覆盖回 null。
+        PopupTransitionEditorUtility.EnsureFadeTransition(popup, root.gameObject, "ShopCratePoolPreview");
 
         root.gameObject.SetActive(false);
         return popup;

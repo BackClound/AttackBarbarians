@@ -25,11 +25,11 @@ using UnityEngine.UI;
 /// 把自己关掉，导致首次发放不弹窗、且 <c>UpgradeCardRewardPopupPanel</c> 的 <c>OnEnable</c> 订阅永远不发生。
 /// </para>
 /// <para>
-/// <b>挂载位置：</b>两个宿主都放在 <c>BattlePagePanelRoot</c> 下、与 <c>SafeAreaRoot</c> 同级。
-/// 主城页与商城页由 <c>MainSceneView.ShowPage</c> 互斥激活，补给箱抽卡结果仍只由
-/// <c>ShopPageRoot</c> 下的 <c>ShopCrateRewardPopupPanel</c> 弹出，两条弹窗不会同时出现。
-/// 注意宿主在 Canvas 层级上早于 <c>BottomNav</c>，遮罩盖不住底栏（与既有 <c>ShopCrateRewardPopup</c> 同状），
-/// 需要硬阻断时给宿主节点补 <c>Canvas</c> + <c>GraphicRaycaster</c> 并提高 <c>sortingOrder</c>。
+/// <b>挂载位置：</b>两个宿主放在 <see cref="PopupLayerEditorUtility"/> 建出的常驻 <c>PopupLayerRoot</c> 下
+/// （与 <c>BottomNav</c> 同级、排在它之后，自带 <c>Canvas</c>(<c>overrideSorting</c>) + <c>GraphicRaycaster</c>），
+/// 解析不到弹窗层时才退回 <c>BattlePagePanelRoot</c> 下、与 <c>SafeAreaRoot</c> 同级。
+/// 提到弹窗层是因为弹窗过去跟着页面根一起被 <c>SetActive</c>，切页再切回来会带着旧数据自己弹回来
+/// （docs/TODO.md 缺陷 15）。补给箱抽卡结果仍只由 <c>ShopCrateRewardPopupPanel</c> 弹出，两条弹窗不会同时出现。
 /// </para>
 /// </remarks>
 public static class MetaRewardPageBuilder
@@ -83,9 +83,10 @@ public static class MetaRewardPageBuilder
             return;
         }
 
-        RectTransform battleRoot = battlePage.transform as RectTransform;
-        MetaRewardPagePanel metaRewardPage = CreateMetaRewardPage(battleRoot, FindBattlePageStatusText(battlePage));
-        CreateUpgradeCardPopup(battleRoot);
+        // 宿主挂到常驻弹窗层（docs/TODO.md 缺陷 15）：解析不到时按老结构退回 BattlePagePanelRoot。
+        RectTransform popupLayer = PopupLayerEditorUtility.ResolvePopupLayerOrDefault(battlePage.transform);
+        MetaRewardPagePanel metaRewardPage = CreateMetaRewardPage(popupLayer, FindBattlePageStatusText(battlePage));
+        CreateUpgradeCardPopup(popupLayer);
         WireBattlePage(battlePage, metaRewardPage);
 
         EditorSceneManager.MarkSceneDirty(scene);
@@ -97,7 +98,7 @@ public static class MetaRewardPageBuilder
     /// <summary>
     /// 创建 Meta 奖励页（在线 / 离线 / 抽奖 / 通关四条奖励行 + 关闭按钮），宿主常驻激活、内部 Root 默认隐藏。
     /// </summary>
-    /// <param name="battlePageRoot">宿主父节点，约定为 <c>BattlePagePanelRoot</c>。</param>
+    /// <param name="battlePageRoot">宿主父节点，约定为常驻弹窗层 <c>PopupLayerRoot</c>（见 PopupLayerEditorUtility；解析不到时退回 <c>BattlePagePanelRoot</c>）。</param>
     /// <param name="statusText">状态提示文案；传 null 时在面板内新建占位文本。</param>
     /// <returns>新建的 <see cref="MetaRewardPagePanel"/>；<paramref name="battlePageRoot"/> 为空时返回 null。</returns>
     public static MetaRewardPagePanel CreateMetaRewardPage(RectTransform battlePageRoot, TMP_Text statusText = null)
@@ -142,6 +143,10 @@ public static class MetaRewardPageBuilder
         serialized.FindProperty("stageReward").objectReferenceValue = stage;
         serialized.ApplyModifiedPropertiesWithoutUndo();
 
+        // 缺陷 18：淡入淡出。必须在上面的 Apply 之后再调 —— EnsureFadeTransition 会在面板上另开一个
+        // SerializedObject，反过来会被这次之前的未 Apply 状态覆盖成 null。
+        PopupTransitionEditorUtility.EnsureFadeTransition(page, root.gameObject, MetaRewardPageNodeName);
+
         root.gameObject.SetActive(false);
         return page;
     }
@@ -154,7 +159,7 @@ public static class MetaRewardPageBuilder
     /// 主城页上的在线 / 离线 / 通关 / 签到发卡都会自动弹窗；
     /// 战斗结算发卡发生在 BattleScene，展示归 <c>GameOverPanelUI</c>（TODO Fix-5），不在本 builder 范围。
     /// </remarks>
-    /// <param name="battlePageRoot">宿主父节点，约定为 <c>BattlePagePanelRoot</c>。</param>
+    /// <param name="battlePageRoot">宿主父节点，约定为常驻弹窗层 <c>PopupLayerRoot</c>（见 PopupLayerEditorUtility；解析不到时退回 <c>BattlePagePanelRoot</c>）。</param>
     /// <returns>新建的 <see cref="UpgradeCardRewardPopupPanel"/>；<paramref name="battlePageRoot"/> 为空时返回 null。</returns>
     public static UpgradeCardRewardPopupPanel CreateUpgradeCardPopup(RectTransform battlePageRoot)
     {
@@ -184,6 +189,9 @@ public static class MetaRewardPageBuilder
         serialized.FindProperty("cardListText").objectReferenceValue = cardList;
         serialized.FindProperty("confirmButton").objectReferenceValue = confirmButton;
         serialized.ApplyModifiedPropertiesWithoutUndo();
+
+        // 缺陷 18：淡入淡出，调用时机同上（必须在本次 Apply 之后）。
+        PopupTransitionEditorUtility.EnsureFadeTransition(popup, root.gameObject, UpgradeCardPopupNodeName);
 
         root.gameObject.SetActive(false);
         return popup;

@@ -940,6 +940,9 @@ public class ShopManager : MonoBehaviour, IGameSystem
             ShopRewardType.Energy => "广告券",
             ShopRewardType.AdTicket => "广告券",
             ShopRewardType.TechPoint => "科技点",
+            // 宝箱类商品的 rewardType 现在就写 UpgradeCard（不附带货币，见 docs/TODO.md 缺陷 12），
+            // 少了这一行将来谁把 rewardText 接上显示，屏幕上会出现枚举原名。
+            ShopRewardType.UpgradeCard => "升级卡",
             _ => rewardType.ToString(),
         };
 
@@ -973,14 +976,48 @@ public class ShopManager : MonoBehaviour, IGameSystem
     }
 
     /// <summary>
-    /// 解析广告补给位内置规则。
+    /// 解析广告补给位规则：到账的货币数额<b>优先读商品资产</b>的 <c>rewardType</c> / <c>rewardAmount</c>，
+    /// 资产没建或数额没配才回落到下面的内置表（<c>shop.ad_gold_supply</c> 至今没有商品资产，靠这条兜底）。
+    /// 补给位身份仍以内置表为准 —— 表里没有的 configId 不是广告位，不能凭资产把它当免费入口。
     /// </summary>
+    /// <remarks>
+    /// 改资产之前数额只活在这里，与 <c>ShopItem_shop_ad_crate_*.asset</c> 里恰好相同的
+    /// <c>rewardAmount</c> 只是巧合：策划改资产不会改变到账（docs/TODO.md 缺陷 12）。
+    /// 这里<b>不打日志</b>：本方法被 <c>CanPurchase</c> / <c>CanClaimAdFreeSupply</c> 等查询入口反复调用，
+    /// 商城页每次刷新都会走一遍，配置问题统一在 <c>ConfigValidator</c> 里报一次。
+    /// </remarks>
     /// <param name="configId">补给位配置 ID。</param>
     /// <param name="rule">解析到的补给规则。</param>
     /// <returns>找到规则返回 true，否则 false。</returns>
     private bool TryResolveAdFreeSupply(string configId, out AdFreeSupplyRule rule)
     {
-        int dailyLimit = GetAdFreeSupplyDailyLimit();
+        rule = default;
+        if (!TryResolveAdFreeSupplyFallback(configId, GetAdFreeSupplyDailyLimit(), out AdFreeSupplyRule fallbackRule))
+        {
+            return false;
+        }
+
+        rule = fallbackRule;
+        if (TryResolveItem(configId, out ShopItemSO item) && item.RewardAmount > 0)
+        {
+            rule = new AdFreeSupplyRule(item.RewardType, item.RewardAmount, fallbackRule.DailyLimit);
+        }
+
+        return true;
+    }
+
+    /// <summary>
+    /// 广告补给位的内置兜底表，同时充当「这个 configId 是不是广告免费入口」的唯一判据。
+    /// </summary>
+    /// <param name="configId">补给位配置 ID。</param>
+    /// <param name="dailyLimit">每日领取上限。</param>
+    /// <param name="rule">解析到的兜底规则。</param>
+    /// <returns>找到规则返回 true，否则 false。</returns>
+    private static bool TryResolveAdFreeSupplyFallback(
+        string configId,
+        int dailyLimit,
+        out AdFreeSupplyRule rule)
+    {
         rule = default;
         switch (configId)
         {
@@ -1086,7 +1123,7 @@ public class ShopManager : MonoBehaviour, IGameSystem
     }
 
     /// <summary>
-    /// 广告补给位内置规则。
+    /// 广告补给位规则：数额优先取自商品资产，资产缺失或未配时来自 <see cref="TryResolveAdFreeSupplyFallback"/> 的内置表。
     /// </summary>
     private readonly struct AdFreeSupplyRule
     {

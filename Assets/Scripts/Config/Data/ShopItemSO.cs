@@ -8,6 +8,10 @@ using UnityEngine;
 /// <para><b>路径：</b><c>Assets/Resources/Config/Shop/</c></para>
 /// <para><b>两种奖励数量已分字段：</b><c>rewardAmount</c> 只表示货币数额，<c>drawCount</c> 只表示升级卡抽取次数，
 /// 两者不再互相顶替（历史上宝箱把 rewardAmount 当抽卡次数消费，跑一次商店 bootstrap 就会放大发卡数）。</para>
+/// <para><b>发卡商品不附带货币</b>（2026-12-30 决策）：付费宝箱写 <c>rewardType = UpgradeCard</c> +
+/// <c>rewardAmount = 0</c>，那两个字段不再留着一笔永不到账的货币；广告补给位（0 价）例外，
+/// 它的到账数额就读本资产的 <c>rewardType</c> / <c>rewardAmount</c>，见
+/// <c>ShopManager.TryResolveAdFreeSupply</c>。</para>
 /// </remarks>
 [CreateAssetMenu(fileName = "ShopItem", menuName = "Attack Barbarians/Shop/Shop Item")]
 public class ShopItemSO : ConfigDataBase
@@ -42,7 +46,9 @@ public class ShopItemSO : ConfigDataBase
     public ShopRewardType RewardType => rewardType;
 
     /// <summary>
-    /// 货币类奖励数量（不小于 0）。奖励为升级卡时本字段不参与发放，抽取次数见 <see cref="DrawCount"/>。
+    /// 货币类奖励数量（不小于 0）。以升级卡作为奖励的<b>付费</b>商品本字段应为 0 —— 发卡不附带货币
+    /// （2026-12-30 决策，docs/TODO.md 缺陷 12），抽取次数见 <see cref="DrawCount"/>；
+    /// 唯一的例外是广告补给位（0 价），它的到账数额读本字段与 <see cref="RewardType"/>。
     /// </summary>
     public long RewardAmount => (long)Mathf.Max(0, rewardAmount);
 
@@ -73,6 +79,16 @@ public class ShopItemSO : ConfigDataBase
         if (rewardAmount <= 0 && rewardType != ShopRewardType.UpgradeCard && !HasRewardConfig)
         {
             result.AddError(name, "rewardAmount 必须大于 0。");
+        }
+
+        // rewardType 显式为升级卡 = 「这商品只发卡」的声明，再配一笔货币就是自相矛盾：
+        // 发奖端只走发卡分支，那笔钱读得到却永不到账（docs/TODO.md 缺陷 12 的成因）。
+        if (rewardType == ShopRewardType.UpgradeCard && rewardAmount > 0)
+        {
+            result.AddError(
+                name,
+                $"rewardType 为 UpgradeCard 时 rewardAmount 应为 0（发卡不附带货币），当前配了 {rewardAmount}，" +
+                "这笔货币不会到账。");
         }
 
         if (drawCount <= 0 && (rewardType == ShopRewardType.UpgradeCard || HasRewardConfig))

@@ -14,9 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AchievementDataSO
   configId: achievement.first_blood
   displayName: "\u521D\u6218\u544A\u6377"
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: b4ded0dfca2b14f48b32d7d0228d566d, type: 3}
   description: "\u7D2F\u8BA1\u51FB\u6740 10 \u540D\u654C\u4EBA"
   targetType: 0
   targetValue: 10
   rewardType: 0
   rewardAmount: 200
+  upgradeCardPoolConfigId: 
+  upgradeCardDrawCount: 1

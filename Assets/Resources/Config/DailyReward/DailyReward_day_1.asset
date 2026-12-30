@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DailyRewardEntrySO
   configId: daily_reward.day_1
   displayName: "\u7B2C 1 \u65E5"
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: fb595f778b280ff4aba3940c80cc730b, type: 3}
   dayIndex: 1
   rewardType: 0
   rewardAmount: 100

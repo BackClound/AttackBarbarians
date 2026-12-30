@@ -163,21 +163,31 @@ public static class MainSceneBuilder
         CreateBottomNavigation(bottomPanel);
         UiPageStructureEditorUtility.PinBottomNavToCanvas(root, bottomPanel.transform);
 
+        // 缺陷 15：弹窗宿主统一挂进常驻弹窗层（与 BottomNav 同级、排在它之后），
+        // 切页时由 MainSceneView.ShowPage → CloseOpenPopups 收口，不再靠整页 SetActive 连带关掉。
+        RectTransform popupLayer = PopupLayerEditorUtility.EnsurePopupLayer(root);
+        bool popupLayerReady = popupLayer != null;
+        if (!popupLayerReady)
+        {
+            // 兜底只为让本次重建不挂掉：弹窗照旧进页面根，切页收口退回各面板 OnDisable（Fix-10）。
+            popupLayer = battleRootGo.transform as RectTransform;
+        }
+
         // Fix-1 场景接线：Meta 奖励页 + 升级卡发放弹窗（无正式 UI 资源，Image / TMP 纯色占位）
         MetaRewardPagePanel metaRewardPage = MetaRewardPageBuilder.CreateMetaRewardPage(
-            battleRootGo.transform as RectTransform,
+            popupLayer,
             status);
         // 升级卡发放弹窗只进场景、不再绑给 Presenter：它自己在 OnEnable 订阅 UpgradeCard.Granted，
         // MainSceneBattlePageView 上的 upgradeCardPopup 字段历来 0 读取点（docs/TODO 任务 1 待完成第 2 条）。
-        MetaRewardPageBuilder.CreateUpgradeCardPopup(battleRootGo.transform as RectTransform);
+        MetaRewardPageBuilder.CreateUpgradeCardPopup(popupLayer);
 
         // Fix-5 场景接线：七日签到面板（7 个单日格子），由签到入口 Show()
         DailyRewardPanelUI dailyRewardPanel = DailyRewardPanelBuilder.CreateDailyRewardPanel(
-            battleRootGo.transform as RectTransform);
+            popupLayer);
 
         // Fix-6 场景接线：升级卡背包面板 + 左侧「卡包」入口（入口必须进 cards 数组，见 EnsureBagEntryButton）
         UpgradeCardBagPanelUI upgradeCardBagPanel = UpgradeCardBagPanelBuilder.CreateUpgradeCardBagPanel(
-            battleRootGo.transform as RectTransform);
+            popupLayer);
         UpgradeCardBagPanelBuilder.EnsureBagEntryButton(leftPanel);
 
         SerializedObject battleSo = new SerializedObject(battlePage);
@@ -203,6 +213,16 @@ public static class MainSceneBuilder
         serializedView.FindProperty("canvas").objectReferenceValue = canvas;
         serializedView.FindProperty("battlePage").objectReferenceValue = battlePage;
         serializedView.FindProperty("bottomNavCardPanel").objectReferenceValue = bottomPanel;
+        SerializedProperty popupLayerProperty = serializedView.FindProperty("popupLayer");
+        if (popupLayerProperty == null)
+        {
+            Debug.LogError("[MainSceneBuilder] MainSceneView 上没有 popupLayer 序列化字段，切页时弹窗不会收口（缺陷 15）。");
+        }
+        else
+        {
+            popupLayerProperty.objectReferenceValue = popupLayerReady ? popupLayer.gameObject : null;
+        }
+
         serializedView.ApplyModifiedPropertiesWithoutUndo();
     }
 

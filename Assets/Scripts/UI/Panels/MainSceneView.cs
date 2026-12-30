@@ -23,8 +23,15 @@ using UnityEngine;
 /// │       ├── PathSection（60% 路径列表，纵滑）
 /// │       ├── CardBagSection（40% 解锁卡背包，纵滑）
 /// │       └── TechStatusBar
-/// └── BottomNav（Canvas 同级最后子节点，BottomStretch，不随 ScrollView 滚动）
+/// ├── BottomNav（BottomStretch，不随 ScrollView 滚动）
+/// └── PopupLayerRoot（常驻弹窗层，排在 BottomNav 之后，见类注释下的「弹窗层」段）
 /// </code>
+/// <para><b>弹窗层（docs/TODO.md 缺陷 15）：</b>六个弹窗宿主过去挂在页面根下 ——
+/// 主城四个在 <c>BattlePagePanelRoot</c> 下（切页连带把弹窗 <c>SetActive(false)</c>，但面板自己记的
+/// 可见状态没清，于是「切走再切回来弹窗带着旧数据自己弹回来」「再点入口没反应」），
+/// 商城两个在默认隐藏的 <c>ShopPageRoot</c> 下（首次进商城页之前 <c>Awake</c> 与订阅压根没发生）。
+/// 现在两者都提到本节点下的 <c>PopupLayerRoot</c>：常驻激活、与 <c>BottomNav</c> 同级且排在它之后，
+/// 显隐不再受页面切换影响，改由 <see cref="ShowPage"/> 遍历 <see cref="IPopupPanel"/> 统一收口。</para>
 /// </remarks>
 public class MainSceneView : MonoBehaviour
 {
@@ -40,10 +47,20 @@ public class MainSceneView : MonoBehaviour
     [Header("Shared")]
     [SerializeField] private MainSceneCardPanel bottomNavCardPanel;
 
+    /// <summary>
+    /// 常驻弹窗层节点。为空表示还没跑 <c>Attack Barbarians → UI → Consolidate Popup Layer In MainScene</c>，
+    /// 此时弹窗仍挂在页面根下、靠各自 <c>OnDisable</c> 自收口（Fix-10 的兜底），行为与改动前一致。
+    /// </summary>
+    [Header("Popup Layer")]
+    [SerializeField] private GameObject popupLayer;
+
     /// <summary>页面内任意入口被点击时触发，供外部监听。</summary>
     public event Action<MainSceneAction> ActionClicked;
 
     private bool isSubscribed;
+
+    /// <summary>弹窗层里的 <see cref="IPopupPanel"/> 缓存，首次收口时取一次（场景结构运行时不变）。</summary>
+    private IPopupPanel[] popupPanels;
 
     /// <summary>绑定子页面与底栏事件，初始化默认页面显隐。</summary>
     private void Awake()
@@ -173,6 +190,9 @@ public class MainSceneView : MonoBehaviour
             techPage.gameObject.SetActive(isTech);
         }
 
+        // 弹窗宿主已提到常驻弹窗层，切页不再连带关掉它们，只能在这儿统一收口。
+        CloseOpenPopups();
+
         bottomNavCardPanel?.SetNavTabSelected(MapPageToAction(page));
 
         if (!refresh)
@@ -185,6 +205,38 @@ public class MainSceneView : MonoBehaviour
         if (isBattleHome)
         {
             battlePage?.SetStatus(string.Empty);
+        }
+    }
+
+    /// <summary>
+    /// 关掉弹窗层里所有还开着的弹窗（<c>docs/TODO.md</c> 缺陷 15 的根治半边）。
+    /// </summary>
+    /// <remarks>
+    /// <para>只在 <c>popupLayer</c> 已接线时生效：没跑过 <c>UI → Consolidate Popup Layer In MainScene</c> 的
+    /// 场景里弹窗还在页面根下，整页 <c>SetActive</c> 已经把它们关掉了，各面板的 <c>OnDisable</c> 自收口
+    /// （Fix-10）会把状态清干净，这里不该也不能再多关一次。</para>
+    /// <para>用 <c>GetComponentsInChildren&lt;IPopupPanel&gt;(true)</c> 现取现用一次后缓存：弹窗是场景里静态
+    /// 摆好的，运行时不会增删；缓存也避开每次切页一遍遍历的开销。</para>
+    /// </remarks>
+    private void CloseOpenPopups()
+    {
+        if (popupLayer == null)
+        {
+            return;
+        }
+
+        if (popupPanels == null)
+        {
+            popupPanels = popupLayer.GetComponentsInChildren<IPopupPanel>(true);
+        }
+
+        for (int i = 0; i < popupPanels.Length; i++)
+        {
+            IPopupPanel panel = popupPanels[i];
+            if (panel != null && panel.IsPopupOpen)
+            {
+                panel.ClosePopup();
+            }
         }
     }
 

@@ -14,9 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AchievementDataSO
   configId: achievement.gold_collector
   displayName: "\u5E9F\u6599\u56E4\u79EF\u8005"
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 17be61c6203f8b745a692818138920a4, type: 3}
   description: "\u7D2F\u8BA1\u83B7\u5F97 1000 \u5E9F\u6599\u91D1"
   targetType: 5
   targetValue: 1000
   rewardType: 0
   rewardAmount: 800
+  upgradeCardPoolConfigId: 
+  upgradeCardDrawCount: 1

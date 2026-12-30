@@ -7,9 +7,16 @@ using UnityEngine.UI;
 /// <summary>
 /// Meta 奖励页 Presenter：在线、离线、抽奖、通关奖励领取入口。
 /// </summary>
-public class MetaRewardPagePanel : MonoBehaviour
+public class MetaRewardPagePanel : MonoBehaviour, IPopupPanel
 {
     [SerializeField] private GameObject root;
+
+    /// <summary>
+    /// 进出场过渡（docs/TODO.md 缺陷 18）。为空 = 场景还没跑过
+    /// <c>Attack Barbarians → UI → Add Popup Transitions In MainScene</c>，此时显隐退回直接 <c>SetActive</c>。
+    /// </summary>
+    [SerializeField] private UiPanelTransition transition;
+
     [SerializeField] private TMP_Text statusText;
     [SerializeField] private Button closeButton;
 
@@ -87,18 +94,42 @@ public class MetaRewardPagePanel : MonoBehaviour
 
         Refresh();
         StartCountdownTicker();
+        transition?.PlayShow();
     }
 
-    /// <summary>隐藏 Meta 奖励页并触发 <see cref="Closed"/>。</summary>
+    /// <summary>弹窗是否开着（<see cref="IPopupPanel"/>）：以 root 的激活态为准，供切页统一收口判定。</summary>
+    public bool IsPopupOpen => root != null && root.activeSelf;
+
+    /// <summary>关闭弹窗（<see cref="IPopupPanel"/>）：等价于 <see cref="Hide"/>。</summary>
+    public void ClosePopup() => Hide();
+
+    /// <summary>隐藏 Meta 奖励页并触发 <see cref="Closed"/>：状态与事件立即处理，只有 root 的停用交给退场动画。</summary>
     public void Hide()
+    {
+        if (root != null)
+        {
+            if (transition != null && root.activeSelf)
+            {
+                transition.PlayHide(DeactivateRoot);
+            }
+            else
+            {
+                transition?.SnapHidden();
+                root.SetActive(false);
+            }
+        }
+
+        StopCountdownTicker();
+        Closed?.Invoke();
+    }
+
+    /// <summary>退场动画播完后停用 root（root 是常驻宿主下的显隐子节点，不能整层关宿主，见 builder 规约）。</summary>
+    private void DeactivateRoot()
     {
         if (root != null)
         {
             root.SetActive(false);
         }
-
-        StopCountdownTicker();
-        Closed?.Invoke();
     }
 
     /// <summary>启动倒计时自刷新协程（Fix-6：服务侧不广播，弹层开着时由 UI 按秒刷）。</summary>

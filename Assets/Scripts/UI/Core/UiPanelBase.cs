@@ -7,7 +7,7 @@ using UnityEngine;
 /// <para><b>是否需要挂载：</b>是。每个全屏/弹层面板根物体挂一个派生组件。</para>
 /// <para>子类在 <see cref="OnShow"/> / <see cref="OnHide"/> 中实现页面专属刷新逻辑。</para>
 /// </remarks>
-public abstract class UiPanelBase : MonoBehaviour
+public abstract class UiPanelBase : MonoBehaviour, IPopupPanel
 {
     [SerializeField] private string panelId;
     [SerializeField] private GameObject root;
@@ -51,6 +51,12 @@ public abstract class UiPanelBase : MonoBehaviour
 
     /// <summary>根节点是否处于激活显示（用于纠正 <see cref="IsVisible"/> 与场景状态不同步）。</summary>
     public bool IsRootActive => root != null && root.activeSelf;
+
+    /// <summary>
+    /// 弹窗是否开着，取 <see cref="IsRootActive"/> 而非 <see cref="IsVisible"/>：
+    /// 宿主随整页被 <c>SetActive(false)</c> 时 <c>IsVisible</c> 会残留 <c>true</c>，收口判据不能用它。
+    /// </summary>
+    public bool IsPopupOpen => IsRootActive;
 
     /// <summary>显示面板：激活根节点、触发 <see cref="OnShow"/> 并播放进场动画。</summary>
     public virtual void Show()
@@ -108,6 +114,12 @@ public abstract class UiPanelBase : MonoBehaviour
 
         DeactivateRoot();
     }
+
+    /// <summary>
+    /// 关闭弹窗（<see cref="IPopupPanel"/>）：等价于 <see cref="Hide"/>，退场动画照播。
+    /// 由 <c>MainSceneView.ShowPage</c> 在切页时统一调用，所以派生面板不必自己写 <c>OnDisable</c> 兜底。
+    /// </summary>
+    public void ClosePopup() => Hide();
 
     /// <summary>确保面板根物体与 GameObject 处于激活状态。</summary>
     private void EnsureRootActive()

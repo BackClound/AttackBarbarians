@@ -6,9 +6,16 @@ using UnityEngine.UI;
 /// <summary>
 /// 升级卡奖励弹窗：展示本次随机获得的升级卡列表。
 /// </summary>
-public class UpgradeCardRewardPopupPanel : MonoBehaviour
+public class UpgradeCardRewardPopupPanel : MonoBehaviour, IPopupPanel
 {
     [SerializeField] private GameObject root;
+
+    /// <summary>
+    /// 进出场过渡（docs/TODO.md 缺陷 18）。为空 = 场景还没跑过
+    /// <c>Attack Barbarians → UI → Add Popup Transitions In MainScene</c>，此时显隐退回直接 <c>SetActive</c>。
+    /// </summary>
+    [SerializeField] private UiPanelTransition transition;
+
     [SerializeField] private TMP_Text titleText;
     [SerializeField] private TMP_Text cardListText;
     [SerializeField] private Button confirmButton;
@@ -63,10 +70,37 @@ public class UpgradeCardRewardPopupPanel : MonoBehaviour
         {
             cardListText.text = BuildCardListText(args.Grants);
         }
+
+        transition?.PlayShow();
     }
+
+    /// <summary>弹窗是否开着（<see cref="IPopupPanel"/>）：以 root 的激活态为准，供切页统一收口判定。</summary>
+    public bool IsPopupOpen => root != null && root.activeSelf;
+
+    /// <summary>关闭弹窗（<see cref="IPopupPanel"/>）：等价于 <see cref="Hide"/>。</summary>
+    public void ClosePopup() => Hide();
 
     /// <summary>关闭升级卡奖励弹窗。</summary>
     public void Hide()
+    {
+        if (root == null)
+        {
+            return;
+        }
+
+        if (transition != null && root.activeSelf)
+        {
+            transition.PlayHide(DeactivateRoot);
+        }
+        else
+        {
+            transition?.SnapHidden();
+            root.SetActive(false);
+        }
+    }
+
+    /// <summary>退场动画播完后停用 root（root 是常驻宿主下的显隐子节点，不能整层关宿主，见 builder 规约）。</summary>
+    private void DeactivateRoot()
     {
         if (root != null)
         {

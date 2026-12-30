@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ShopItemSO
   configId: shop.ad_crate_common
   displayName: "\u5E7F\u544A\xB7\u666E\u901A\u8865\u7ED9\u7BB1"
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 56f492b495df29b40a260db4e34c38a6, type: 3}
   priceCurrency: 1
   priceAmount: 0
   purchaseLimit: 0

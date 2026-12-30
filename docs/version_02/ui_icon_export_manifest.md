@@ -217,7 +217,7 @@ Unity：Sprite Editor → Border 填入；Image Type **Sliced**。
 
 ## L. 升级卡 / 奖池图标（Fix-4，2026-12-25 补）
 
-> 13 张升级卡与 8 个奖池的 `icon` 字段（基类 `ConfigDataBase.icon`）用图。
+> 13 张升级卡与 9 个奖池的 `icon` 字段（基类 `ConfigDataBase.icon`）用图。
 > 目录 `Assets/UI/Sprites/Icons/card/`；文件名与 [UpgradeCardIconAssetMenu.cs](../../Assets/Editor/Config/UpgradeCardIconAssetMenu.cs) 的 configId → 文件名映射表逐字一致。
 > 本仓已有一套程序化占位图按同名落盘（菜单 `Attack Barbarians → Upgrade Card → Generate & Bind Upgrade Card Icons`）；
 > Figma 真图**按同名 PNG 覆盖**后再跑一次该菜单即可换图，不需要改代码、也不需要重绑资产。
@@ -245,6 +245,7 @@ Unity：Sprite Editor → Border 填入；Image Type **Sliced**。
 | `ui_card_pool_daily_reward` | 128×128 | `upgrade_card_pool.daily_reward` |
 | `ui_card_pool_run_settlement` | 128×128 | `upgrade_card_pool.run_settlement` |
 | `ui_card_pool_stage_reward` | 128×128 | `upgrade_card_pool.stage_reward` |
+| `ui_card_pool_achievement` | 128×128 | `upgrade_card_pool.achievement`（第十轮新增的第 9 个池） |
 
 造型约定（占位图已按此实现，Figma 出图可沿用或替换造型、**文件名不变**）：
 
@@ -252,6 +253,53 @@ Unity：Sprite Editor → Border 填入；Image Type **Sliced**。
 - 属性卡：生命=心形、攻击=剑、移速=右向箭头组、攻速=双弧+箭头；通用属性卡=菱形+四点。
 - 奖池=圆牌徽记，外圈刻度点数等于奖池条目数（条目增减后需重跑 Regenerate 菜单才会跟着变）。
 - 卡边框色取稀有度（Common 灰 `#5C6670` / Rare 青 `#4CC9F0`），奖池边框与主色同色；色值抄 [UiTechWastelandPalette.cs](../../Assets/Scripts/UI/Core/UiTechWastelandPalette.cs)。
+
+---
+
+## M. 商城 / 签到 / 成就配置图标（缺陷 17，2026-12-30 补）
+
+> 升级卡以外的三类配置资产的 `icon` 字段（同一个 `ConfigDataBase.icon`）：商城商品 13、七日签到 7、成就 4，共 24 个。
+> 目录 `Assets/UI/Sprites/Icons/config/`（与升级卡的 `Icons/card/` 分开）；文件名 = `ui_` + configId 点号换下划线。
+> 落盘与绑定：菜单 `Attack Barbarians → Config → Generate Config Icons And Bind`
+> （[ConfigIconAssetMenu.cs](../../Assets/Editor/Config/ConfigIconAssetMenu.cs)，造型与配色仍归
+> [UpgradeCardIconPainter.cs](../../Assets/Editor/Config/UpgradeCardIconPainter.cs)，与 L 段共用绘制器）。
+> `Shop → Create Default Shop Assets` 末尾会自动补跑一次（不覆盖已有 PNG）。
+> **当前这三类 `icon` 没有 UI 消费者**：`grep -rn "\.Icon\b" Assets/Scripts` 的读取点全在升级卡 / 技能 / Buff 那 5 个文件
+> （`UpgradeCardDisplayView` / `UpgradeChoiceCardView` / `GameplaySkillSlotView` / `BuffUnlockPresentationResolver` / `UpgradeOptionPresentationResolver`），
+> 没有一个读 `ShopItemSO` / `DailyRewardEntrySO` / `AchievementDataSO`。补上是为显示端接线时不再空图。
+
+| 文件名 | 尺寸（@1x） | 造型 | 绑定目标 configId |
+|--------|------------|------|-------------------|
+| `ui_shop_crate_common_single` | 128×128 | 宝箱（青） | `shop.crate_common_single` |
+| `ui_shop_crate_common_ten` | 128×128 | 宝箱（浅蓝） | `shop.crate_common_ten` |
+| `ui_shop_crate_premium_single` | 128×128 | 宝箱（金） | `shop.crate_premium_single` |
+| `ui_shop_crate_premium_ten` | 128×128 | 宝箱（琥珀） | `shop.crate_premium_ten` |
+| `ui_shop_ad_crate_common` | 128×128 | 竖屏+播放三角（青） | `shop.ad_crate_common` |
+| `ui_shop_ad_crate_premium` | 128×128 | 竖屏+播放三角（紫） | `shop.ad_crate_premium` |
+| `ui_shop_gold_pack_small` | 128×128 | 双硬币（黄） | `shop.gold_pack_small` |
+| `ui_shop_gold_pack_large` | 128×128 | 双硬币（金） | `shop.gold_pack_large` |
+| `ui_shop_gold_supply_low_single` | 128×128 | 双硬币（灰，白描边） | `shop.gold_supply_low_single` |
+| `ui_shop_gold_supply_low_ten` | 128×128 | 双硬币（青） | `shop.gold_supply_low_ten` |
+| `ui_shop_gold_supply_std_single` | 128×128 | 双硬币（琥珀） | `shop.gold_supply_std_single` |
+| `ui_shop_gold_supply_std_ten` | 128×128 | 双硬币（金，琥珀描边） | `shop.gold_supply_std_ten` |
+| `ui_shop_diamond_pack` | 128×128 | 切面钻石（蓝） | `shop.diamond_pack` |
+| `ui_daily_reward_day_1` | 128×128 | 日历，点亮 1 个刻度 | `daily_reward.day_1` |
+| `ui_daily_reward_day_2` | 128×128 | 日历，点亮 2 个刻度 | `daily_reward.day_2` |
+| `ui_daily_reward_day_3` | 128×128 | 日历，点亮 3 个刻度 | `daily_reward.day_3` |
+| `ui_daily_reward_day_4` | 128×128 | 日历（琥珀），点亮 4 个刻度 | `daily_reward.day_4` |
+| `ui_daily_reward_day_5` | 128×128 | 日历（琥珀），点亮 5 个刻度 | `daily_reward.day_5` |
+| `ui_daily_reward_day_6` | 128×128 | 日历（琥珀），点亮 6 个刻度 | `daily_reward.day_6` |
+| `ui_daily_reward_day_7` | 128×128 | 日历（金），点亮 7 个刻度 | `daily_reward.day_7` |
+| `ui_achievement_boss_slayer` | 128×128 | 圆章+绶带（红） | `achievement.boss_slayer` |
+| `ui_achievement_first_blood` | 128×128 | 圆章+绶带（血红） | `achievement.first_blood` |
+| `ui_achievement_gold_collector` | 128×128 | 圆章+绶带（黄） | `achievement.gold_collector` |
+| `ui_achievement_wave_5` | 128×128 | 圆章+绶带（青） | `achievement.wave_5` |
+
+造型约定（占位图已按此实现，Figma 出图可沿用或替换造型、**文件名不变**）：
+
+- 新增 6 种造型：`Coin` / `Gem` / `Crate` / `AdPlay` / `Calendar` / `Medal`，底板沿用 L 段的卡片底板（圆角深色面 + 描边 + 四角刻度）。
+- 七日签到靠 `Calendar` 的刻度点亮数区分第几日（上排 4 + 下排 3），所以 `pipCount` 由 `ConfigIconAssetMenu` 按日序传值；其余造型 `pipCount` 传 0。
+- 同造型不同档位只靠主色分（宝箱/硬币），Figma 真图若改用角标或数字更清楚，可换造型但**保持文件名**。
 
 ---
 
@@ -270,3 +318,5 @@ Unity：Sprite Editor → Border 填入；Image Type **Sliced**。
 | HUD | 8 |
 | 九宫格 | 4 |
 | **合计** | **~88**（随 Buff/商品配置递增） |
+| 升级卡 / 奖池（L 段，已有占位图） | 22 |
+| 商城 / 签到 / 成就配置（M 段，已有占位图） | 24 |

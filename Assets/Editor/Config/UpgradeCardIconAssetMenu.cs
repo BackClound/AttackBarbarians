@@ -162,7 +162,7 @@ public static class UpgradeCardIconAssetMenu
     /// <param name="config">目标配置资产。</param>
     /// <param name="sprite">已导入的图标 Sprite。</param>
     /// <param name="configId">仅用于日志。</param>
-    private static bool BindIcon(ConfigDataBase config, Sprite sprite, string configId)
+    internal static bool BindIcon(ConfigDataBase config, Sprite sprite, string configId)
     {
         SerializedObject so = new SerializedObject(config);
         SerializedProperty icon = so.FindProperty("icon");
@@ -170,6 +170,12 @@ public static class UpgradeCardIconAssetMenu
         {
             Debug.LogError($"[UpgradeCardIconAsset] {configId} 所在类型缺少序列化字段 icon，未绑定。");
             return false;
+        }
+
+        // 同值不置脏：重跑菜单不该每次都留下一份资产 diff。
+        if (icon.objectReferenceValue == sprite)
+        {
+            return true;
         }
 
         icon.objectReferenceValue = sprite;
@@ -188,7 +194,7 @@ public static class UpgradeCardIconAssetMenu
     /// <param name="generated">新增绘制计数（按引用累加）。</param>
     /// <param name="skipped">沿用已有计数（按引用累加）。</param>
     /// <returns>可用的 Sprite；失败返回 null。</returns>
-    private static Sprite Materialize(
+    internal static Sprite Materialize(
         string assetPath,
         string fileName,
         int pipCount,
@@ -327,7 +333,14 @@ public static class UpgradeCardIconAssetMenu
     /// <summary>逐级确保图标目录存在（Unity 侧目录，不直接 mkdir，避免缺 .meta）。</summary>
     private static void EnsureIconFolder()
     {
-        string[] parts = IconFolder.Split('/');
+        EnsureFolder(IconFolder);
+    }
+
+    /// <summary>逐级确保任意 Resources 外的资产目录存在（同 <see cref="EnsureIconFolder"/>，目录名参数化）。</summary>
+    /// <param name="folderPath">形如 <c>Assets/UI/Sprites/Icons/config</c> 的完整路径。</param>
+    internal static void EnsureFolder(string folderPath)
+    {
+        string[] parts = folderPath.Split('/');
         string current = parts[0];
         for (int i = 1; i < parts.Length; i++)
         {

@@ -31,6 +31,10 @@ using UnityEngine.UI;
 /// 全量重建后需要重跑一次本菜单（重建会清掉这几个子 Canvas）。</para>
 /// <para><b>不管什么：</b>只动 MainScene。BattleScene 的弹窗不在本轮范围 —— 那个场景没有 <c>BottomNav</c>
 /// （<c>grep -c "m_Name: BottomNav" Assets/Scenes/BattleScene.unity</c> = 0），点穿底栏的症状在那里不存在。</para>
+/// <para><b>与缺陷 15 的弹窗层关系：</b><see cref="PopupLayerEditorUtility"/> 已把同一档排序
+/// （<see cref="PopupSortingOrder"/>）上提到 <c>PopupLayerRoot</c> 一层，六个弹窗因此自动继承，
+/// 不再必靠本菜单。本菜单仍然幂等可跑，Root 上多出的子 Canvas 与层上的并存无害；
+/// 只跑本菜单（不跑 <c>Consolidate Popup Layer</c>）时，点穿已修但切页收口仍是旧的 <c>OnDisable</c> 兜底。</para>
 /// </remarks>
 public static class MainScenePopupInputBlockerBuilder
 {

@@ -14,12 +14,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   configId: shop.crate_premium_ten
   displayName: "\u9AD8\u7EA7\u8865\u7ED9\u7BB1\xB7\u5341\u8FDE"
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 47eab5e9d7c4f0143a2a0ebaa93b4b59, type: 3}
   priceCurrency: 1
   priceAmount: 2700
   purchaseLimit: 0
   refreshPeriod: 0
-  rewardType: 1
-  rewardAmount: 100
+  rewardType: 5
+  rewardAmount: 0
   drawCount: 10
   rewardConfigId: upgrade_card_pool.shop_crate_premium

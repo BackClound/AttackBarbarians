@@ -74,7 +74,9 @@ public static class DailyRewardPanelBuilder
             return;
         }
 
-        DailyRewardPanelUI panel = CreateDailyRewardPanel(battlePage.transform as RectTransform);
+        // 宿主挂到常驻弹窗层（docs/TODO.md 缺陷 15）：解析不到时按老结构退回 BattlePagePanelRoot。
+        DailyRewardPanelUI panel = CreateDailyRewardPanel(
+            PopupLayerEditorUtility.ResolvePopupLayerOrDefault(battlePage.transform));
         WireBattlePage(battlePage, panel);
 
         EditorSceneManager.MarkSceneDirty(scene);
@@ -86,7 +88,7 @@ public static class DailyRewardPanelBuilder
     /// <summary>
     /// 创建七日签到面板（7 个格子 + 摘要 + 签到 / 关闭 / 状态文案），宿主常驻激活、内部 Root 默认隐藏。
     /// </summary>
-    /// <param name="battlePageRoot">宿主父节点，约定为 <c>BattlePagePanelRoot</c>。</param>
+    /// <param name="battlePageRoot">宿主父节点，约定为常驻弹窗层 <c>PopupLayerRoot</c>（见 PopupLayerEditorUtility；解析不到时退回 <c>BattlePagePanelRoot</c>）。</param>
     /// <returns>新建的 <see cref="DailyRewardPanelUI"/>；<paramref name="battlePageRoot"/> 为空时返回 null。</returns>
     public static DailyRewardPanelUI CreateDailyRewardPanel(RectTransform battlePageRoot)
     {
@@ -140,6 +142,9 @@ public static class DailyRewardPanelBuilder
         }
 
         serialized.ApplyModifiedPropertiesWithoutUndo();
+
+        // 缺陷 18：淡入淡出。必须在上面的 Apply 之后再调，否则会被这次 Apply 覆盖回 null。
+        PopupTransitionEditorUtility.EnsureFadeTransition(view, root.gameObject, DailyRewardPanelNodeName);
 
         root.gameObject.SetActive(false);
         return view;

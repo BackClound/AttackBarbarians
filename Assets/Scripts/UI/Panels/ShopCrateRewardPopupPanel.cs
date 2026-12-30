@@ -7,12 +7,19 @@ using UnityEngine.UI;
 /// <summary>
 /// 商城补给箱抽取结果弹窗：九宫格 / 瀑布流展示多张升级卡。
 /// </summary>
-public class ShopCrateRewardPopupPanel : MonoBehaviour
+public class ShopCrateRewardPopupPanel : MonoBehaviour, IPopupPanel
 {
     private const int GridColumnCount = 3;
     private static readonly Vector2 GridCellSize = new Vector2(260f, 340f);
 
     [SerializeField] private GameObject root;
+
+    /// <summary>
+    /// 进出场过渡（docs/TODO.md 缺陷 18）。为空 = 场景还没跑过
+    /// <c>Attack Barbarians → UI → Add Popup Transitions In MainScene</c>，此时显隐退回直接 <c>SetActive</c>。
+    /// </summary>
+    [SerializeField] private UiPanelTransition transition;
+
     [SerializeField] private Button scrimButton;
     [SerializeField] private TMP_Text titleCnText;
     [SerializeField] private TMP_Text titleEnText;
@@ -148,10 +155,41 @@ public class ShopCrateRewardPopupPanel : MonoBehaviour
         {
             drawAgainButton.interactable = !string.IsNullOrWhiteSpace(purchaseConfigId);
         }
+
+        transition?.PlayShow();
     }
 
+    /// <summary>弹窗是否开着（<see cref="IPopupPanel"/>）：以 root 的激活态为准，供切页统一收口判定。</summary>
+    public bool IsPopupOpen => root != null && root.activeSelf;
+
+    /// <summary>关闭弹窗（<see cref="IPopupPanel"/>）：等价于 <see cref="Hide"/>。</summary>
+    public void ClosePopup() => Hide();
+
     /// <summary>关闭抽取结果弹窗。</summary>
+    /// <remarks>
+    /// 「再抽一次」是 <c>Hide()</c> 紧接着 <c>Show()</c>：进场动画里的 <c>StopRoutine</c> 会掐掉还没播完的
+    /// 退场协程，所以那次延迟的 <see cref="DeactivateRoot"/> 不会把刚弹出的窗口再关掉。
+    /// </remarks>
     public void Hide()
+    {
+        if (root == null)
+        {
+            return;
+        }
+
+        if (transition != null && root.activeSelf)
+        {
+            transition.PlayHide(DeactivateRoot);
+        }
+        else
+        {
+            transition?.SnapHidden();
+            root.SetActive(false);
+        }
+    }
+
+    /// <summary>退场动画播完后停用 root（root 是常驻宿主下的显隐子节点，不能整层关宿主，见 builder 规约）。</summary>
+    private void DeactivateRoot()
     {
         if (root != null)
         {

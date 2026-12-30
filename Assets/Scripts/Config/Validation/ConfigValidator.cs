@@ -880,6 +880,36 @@ public static class ConfigValidator
                     continue;
                 }
 
+                // 发卡商品的货币字段只该留着当「不附带货币」的声明（rewardType = UpgradeCard + rewardAmount = 0）。
+                // 付费商品配了货币数额过去是纯死配置：GrantReward 一进发卡分支就 return，那笔钱读得到却永不到账，
+                // 而策划在 Inspector 里改它看不出任何效果（docs/TODO.md 缺陷 12）。0 价商品（广告补给位）例外，
+                // 那边的数额确实到账 —— ShopManager.TryResolveAdFreeSupply 优先读的就是这两个字段。
+                if (item.PriceAmount > 0)
+                {
+                    if (item.RewardAmount > 0)
+                    {
+                        result.AddError(
+                            item.name,
+                            $"发卡商品不附带货币，但 rewardAmount 配了 {item.RewardAmount}" +
+                            "（运行时只发升级卡，这笔钱不会到账）。请清 0，并把 rewardType 写成 UpgradeCard。");
+                    }
+
+                    if (item.RewardType != ShopRewardType.UpgradeCard)
+                    {
+                        result.AddWarning(
+                            item.name,
+                            $"rewardType 为 {item.RewardType} 而非 UpgradeCard，运行时靠 configId 含 crate 才命中发卡分支。" +
+                            "建议显式写成 UpgradeCard，免得日后发奖判据改动时这笔配置被当成货币奖励。");
+                    }
+                }
+                else if (item.RewardAmount <= 0)
+                {
+                    result.AddWarning(
+                        item.name,
+                        "0 价的发卡商品没配 rewardAmount，到账的货币会回落到 ShopManager 的内置广告补给表。" +
+                        "想让策划改数就能改，请把 rewardType / rewardAmount 配全。");
+                }
+
                 if (database.TryGetUpgradeCardRewardPool(item.RewardConfigId, out _))
                 {
                     if (item.DrawCount <= 0)

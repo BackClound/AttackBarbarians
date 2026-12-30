@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   configId: shop.gold_supply_std_ten
   displayName: "\u6807\u51C6\u91D1\u5E01\u8865\u7ED9\xB7\u5341\u8FDE"
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: d600d5a88c89301448edc31615fc26cc, type: 3}
   priceCurrency: 0
   priceAmount: 450000
   purchaseLimit: 0

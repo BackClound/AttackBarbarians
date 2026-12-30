@@ -82,7 +82,9 @@ public static class UpgradeCardBagPanelBuilder
             return;
         }
 
-        UpgradeCardBagPanelUI panel = CreateUpgradeCardBagPanel(battlePage.transform as RectTransform);
+        // 宿主挂到常驻弹窗层（docs/TODO.md 缺陷 15）：解析不到时按老结构退回 BattlePagePanelRoot。
+        UpgradeCardBagPanelUI panel = CreateUpgradeCardBagPanel(
+            PopupLayerEditorUtility.ResolvePopupLayerOrDefault(battlePage.transform));
         EnsureBagEntryButton(battlePage);
         WireBattlePage(battlePage, panel);
 
@@ -96,7 +98,7 @@ public static class UpgradeCardBagPanelBuilder
     /// <summary>
     /// 创建背包面板（三个筛选页签 + 汇总 + 卡格 ScrollRect + 状态 / 关闭），宿主常驻激活、内部 Root 默认隐藏。
     /// </summary>
-    /// <param name="battlePageRoot">宿主父节点，约定为 <c>BattlePagePanelRoot</c>。</param>
+    /// <param name="battlePageRoot">宿主父节点，约定为常驻弹窗层 <c>PopupLayerRoot</c>（见 PopupLayerEditorUtility；解析不到时退回 <c>BattlePagePanelRoot</c>）。</param>
     /// <returns>新建的 <see cref="UpgradeCardBagPanelUI"/>；<paramref name="battlePageRoot"/> 为空时返回 null。</returns>
     public static UpgradeCardBagPanelUI CreateUpgradeCardBagPanel(RectTransform battlePageRoot)
     {
@@ -153,6 +155,9 @@ public static class UpgradeCardBagPanelBuilder
         SetRef(serialized, "cardGridRoot", cardGrid);
         SetRef(serialized, "cardItemPrefab", itemPrefab);
         serialized.ApplyModifiedPropertiesWithoutUndo();
+
+        // 缺陷 18：淡入淡出。必须在上面的 Apply 之后再调，否则会被这次 Apply 覆盖回 null。
+        PopupTransitionEditorUtility.EnsureFadeTransition(view, root.gameObject, BagPanelNodeName);
 
         root.gameObject.SetActive(false);
         return view;

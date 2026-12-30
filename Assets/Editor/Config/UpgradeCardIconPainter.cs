@@ -61,6 +61,18 @@ internal static class UpgradeCardIconPainter
         Rhombus,
         /// <summary>奖池徽记：圆牌 + 按条目数排布的刻度点。</summary>
         PoolBadge,
+        /// <summary>两枚硬币（金币类商品，缺陷 17 新增）。</summary>
+        Coin,
+        /// <summary>切面钻石（钻石商品）。</summary>
+        Gem,
+        /// <summary>带盖与竖箍的宝箱（补给箱商品）。</summary>
+        Crate,
+        /// <summary>竖屏框 + 播放三角（看广告可得的商品）。</summary>
+        AdPlay,
+        /// <summary>日历 + 七天刻度点，点亮前 N 个（七日签到，<c>pipCount</c> = 第几日）。</summary>
+        Calendar,
+        /// <summary>圆章 + 双绶带（成就）。</summary>
+        Medal,
     }
 
     /// <summary>单张图标的绘制参数。</summary>
@@ -133,6 +145,37 @@ internal static class UpgradeCardIconPainter
         { "ui_card_pool_run_settlement", new IconSpec(Glyph.PoolBadge, DangerRed, DangerRed) },
         { "ui_card_pool_stage_reward", new IconSpec(Glyph.PoolBadge, HazardYellow, HazardYellow) },
         { "ui_card_pool_achievement", new IconSpec(Glyph.PoolBadge, HpFill, HpFill) },
+
+        // 商城商品（缺陷 17）：文件名 = ui_ + configId 点号换下划线，与 ConfigIconAssetMenu 的表逐字一致。
+        // 付费宝箱与广告宝箱共用 Crate / AdPlay 造型，只靠主色分档。
+        { "ui_shop_crate_common_single", new IconSpec(Glyph.Crate, PrimaryCyan, PrimaryCyan) },
+        { "ui_shop_crate_common_ten", new IconSpec(Glyph.Crate, RarityRare, RarityRare) },
+        { "ui_shop_crate_premium_single", new IconSpec(Glyph.Crate, RarityLegendary, RarityLegendary) },
+        { "ui_shop_crate_premium_ten", new IconSpec(Glyph.Crate, AccentAmber, AccentAmber) },
+        { "ui_shop_ad_crate_common", new IconSpec(Glyph.AdPlay, PrimaryCyan, PrimaryCyan) },
+        { "ui_shop_ad_crate_premium", new IconSpec(Glyph.AdPlay, RarityEpic, RarityEpic) },
+        { "ui_shop_gold_pack_small", new IconSpec(Glyph.Coin, HazardYellow, HazardYellow) },
+        { "ui_shop_gold_pack_large", new IconSpec(Glyph.Coin, RarityLegendary, RarityLegendary) },
+        { "ui_shop_gold_supply_low_single", new IconSpec(Glyph.Coin, RarityCommon, TextPrimary) },
+        { "ui_shop_gold_supply_low_ten", new IconSpec(Glyph.Coin, PrimaryCyan, PrimaryCyan) },
+        { "ui_shop_gold_supply_std_single", new IconSpec(Glyph.Coin, AccentAmber, AccentAmber) },
+        { "ui_shop_gold_supply_std_ten", new IconSpec(Glyph.Coin, RarityLegendary, AccentAmber) },
+        { "ui_shop_diamond_pack", new IconSpec(Glyph.Gem, RarityRare, RarityRare) },
+
+        // 七日签到：Calendar 的刻度点点亮数 = 第几日，所以同一造型彼此可区分。
+        { "ui_daily_reward_day_1", new IconSpec(Glyph.Calendar, PrimaryCyan, PrimaryCyan) },
+        { "ui_daily_reward_day_2", new IconSpec(Glyph.Calendar, PrimaryCyan, PrimaryCyan) },
+        { "ui_daily_reward_day_3", new IconSpec(Glyph.Calendar, PrimaryCyan, PrimaryCyan) },
+        { "ui_daily_reward_day_4", new IconSpec(Glyph.Calendar, AccentAmber, AccentAmber) },
+        { "ui_daily_reward_day_5", new IconSpec(Glyph.Calendar, AccentAmber, AccentAmber) },
+        { "ui_daily_reward_day_6", new IconSpec(Glyph.Calendar, AccentAmber, AccentAmber) },
+        { "ui_daily_reward_day_7", new IconSpec(Glyph.Calendar, RarityLegendary, RarityLegendary) },
+
+        // 成就：主色按成就性质分（杀Boss / 首杀 / 囤金 / 通关波次）。
+        { "ui_achievement_boss_slayer", new IconSpec(Glyph.Medal, DangerRed, DangerRed) },
+        { "ui_achievement_first_blood", new IconSpec(Glyph.Medal, HpFill, HpFill) },
+        { "ui_achievement_gold_collector", new IconSpec(Glyph.Medal, HazardYellow, HazardYellow) },
+        { "ui_achievement_wave_5", new IconSpec(Glyph.Medal, PrimaryCyan, PrimaryCyan) },
     };
 
     /// <summary>该文件名是否有已登记的图标参数。</summary>
@@ -168,7 +211,7 @@ internal static class UpgradeCardIconPainter
         else
         {
             PaintCardPlate(canvas, accent, border);
-            PaintGlyph(canvas, spec.Glyph, accent);
+            PaintGlyph(canvas, spec.Glyph, accent, pipCount);
         }
 
         return canvas.ToColor32();
@@ -205,7 +248,8 @@ internal static class UpgradeCardIconPainter
     /// <param name="canvas">画布。</param>
     /// <param name="glyph">造型。</param>
     /// <param name="accent">主色。</param>
-    private static void PaintGlyph(Canvas canvas, Glyph glyph, Rgba accent)
+    /// <param name="pipCount">刻度数：仅 <see cref="Glyph.Calendar"/> 用（点亮前 N 个刻度点），其余造型忽略。</param>
+    private static void PaintGlyph(Canvas canvas, Glyph glyph, Rgba accent, int pipCount)
     {
         switch (glyph)
         {
@@ -318,6 +362,56 @@ internal static class UpgradeCardIconPainter
                 canvas.FillCircle(44f, 64f, 7f, accent);
                 break;
 
+            case Glyph.Coin:
+                canvas.FillCircle(50f, 80f, 24f, WithAlpha(accent, 0.5f));
+                canvas.StrokeCircle(50f, 80f, 24f, 4f, accent);
+                canvas.FillCircle(80f, 54f, 26f, accent);
+                canvas.StrokeSegment(80f, 40f, 80f, 68f, 6f, WithAlpha(ColorOf(Color.white), 0.7f));
+                canvas.StrokeSegment(66f, 54f, 94f, 54f, 6f, WithAlpha(ColorOf(Color.white), 0.7f));
+                break;
+
+            case Glyph.Gem:
+                canvas.FillPolygon(
+                    new[] { P(44f, 34f), P(84f, 34f), P(102f, 60f), P(64f, 104f), P(26f, 60f) }, accent);
+                canvas.StrokePolygon(
+                    new[] { P(44f, 34f), P(84f, 34f), P(102f, 60f), P(64f, 104f), P(26f, 60f) },
+                    3f, WithAlpha(ColorOf(Color.white), 0.65f), true);
+                canvas.StrokeSegment(44f, 34f, 52f, 60f, 3f, WithAlpha(ColorOf(Color.white), 0.5f));
+                canvas.StrokeSegment(84f, 34f, 76f, 60f, 3f, WithAlpha(ColorOf(Color.white), 0.5f));
+                canvas.StrokeSegment(26f, 60f, 102f, 60f, 3f, WithAlpha(ColorOf(Color.white), 0.5f));
+                break;
+
+            case Glyph.Crate:
+                canvas.FillRoundedRect(26f, 56f, 102f, 102f, 8f, WithAlpha(accent, 0.5f));
+                canvas.StrokeRoundedRect(26f, 56f, 102f, 102f, 8f, 4f, accent);
+                canvas.FillRoundedRect(20f, 36f, 108f, 58f, 6f, accent);
+                canvas.StrokeSegment(64f, 58f, 64f, 102f, 7f, WithAlpha(ColorOf(Color.white), 0.55f));
+                canvas.FillCircle(64f, 62f, 9f, WithAlpha(ColorOf(Color.white), 0.85f));
+                break;
+
+            case Glyph.AdPlay:
+                canvas.StrokeRoundedRect(34f, 20f, 94f, 108f, 10f, 4f, accent);
+                canvas.FillPolygon(new[] { P(54f, 50f), P(54f, 78f), P(80f, 64f) }, accent);
+                canvas.StrokeSegment(52f, 98f, 76f, 98f, 4f, WithAlpha(accent, 0.6f));
+                break;
+
+            case Glyph.Calendar:
+                canvas.FillRoundedRect(22f, 36f, 106f, 104f, 8f, WithAlpha(accent, 0.3f));
+                canvas.StrokeRoundedRect(22f, 36f, 106f, 104f, 8f, 4f, accent);
+                canvas.FillRoundedRect(22f, 36f, 106f, 56f, 8f, accent);
+                canvas.StrokeSegment(42f, 24f, 42f, 44f, 6f, accent);
+                canvas.StrokeSegment(86f, 24f, 86f, 44f, 6f, accent);
+                PaintCalendarPips(canvas, accent, pipCount);
+                break;
+
+            case Glyph.Medal:
+                canvas.FillPolygon(new[] { P(44f, 84f), P(58f, 84f), P(52f, 112f) }, WithAlpha(accent, 0.55f));
+                canvas.FillPolygon(new[] { P(70f, 84f), P(84f, 84f), P(76f, 112f) }, WithAlpha(accent, 0.4f));
+                canvas.FillCircle(64f, 54f, 30f, WithAlpha(accent, 0.55f));
+                canvas.StrokeCircle(64f, 54f, 30f, 4f, accent);
+                canvas.FillStar(64f, 54f, 18f, 7f, 5, WithAlpha(ColorOf(Color.white), 0.85f));
+                break;
+
             default:
                 Debug.LogError($"[UpgradeCardIconPainter] 造型 {glyph} 未实现绘制。");
                 break;
@@ -345,6 +439,23 @@ internal static class UpgradeCardIconPainter
                 64f + 38f * Sin(angle),
                 count > 8 ? 4f : 5.5f,
                 i % 2 == 0 ? accent : WithAlpha(accent, 0.55f));
+        }
+    }
+
+    /// <summary>日历里的一周刻度点：固定 7 个位（上排 4 下排 3），点亮前 <paramref name="pipCount"/> 个。</summary>
+    /// <param name="canvas">画布。</param>
+    /// <param name="accent">主色。</param>
+    /// <param name="pipCount">第几日（1~7）；越界按 0~7 钳位，0 时整排留暗点。</param>
+    private static void PaintCalendarPips(Canvas canvas, Rgba accent, int pipCount)
+    {
+        int lit = Mathf.Clamp(pipCount, 0, 7);
+        Rgba dim = WithAlpha(ColorOf(Color.white), 0.22f);
+        Rgba bright = WithAlpha(ColorOf(Color.white), 0.9f);
+        for (int i = 0; i < 7; i++)
+        {
+            float x = 36f + (i % 4) * 18f;
+            float y = (i < 4) ? 74f : 92f;
+            canvas.FillCircle(x, y, 5f, i < lit ? bright : dim);
         }
     }
 

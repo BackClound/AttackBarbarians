@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   configId: shop.diamond_pack
   displayName: "\u91CF\u5B50\u94BB\u5151\u6362"
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 3ab9de466f2dd004094b95e8439bb7b6, type: 3}
   priceCurrency: 0
   priceAmount: 800
   purchaseLimit: 5

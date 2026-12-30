@@ -58,6 +58,7 @@ public static class UiPageStructureEditorUtility
 
     /// <summary>
     /// 将 BottomNav 固定在 Canvas 底部，置于同级最后以覆盖页面内容，且不放入 ScrollView。
+    /// 弹窗层存在时再把它提到最后，保证兄弟次序始终是「页面 → BottomNav → PopupLayerRoot」。
     /// </summary>
     public static void PinBottomNavToCanvas(RectTransform canvasRoot, Transform bottomNav)
     {
@@ -68,6 +69,14 @@ public static class UiPageStructureEditorUtility
 
         bottomNav.SetParent(canvasRoot, false);
         bottomNav.SetAsLastSibling();
+
+        // 不补这一句，重建商城页 / 科技页时 BottomNav 会被提到 PopupLayerRoot 之后，
+        // 弹窗层重新排到底栏之下（docs/TODO.md 缺陷 15）。
+        Transform popupLayer = canvasRoot.Find(PopupLayerEditorUtility.PopupLayerNodeName);
+        if (popupLayer != null)
+        {
+            popupLayer.SetAsLastSibling();
+        }
 
         UiRectLayout layout = bottomNav.GetComponent<UiRectLayout>();
         if (layout == null)

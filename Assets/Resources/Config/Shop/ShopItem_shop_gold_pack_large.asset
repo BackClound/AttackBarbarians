@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   configId: shop.gold_pack_large
   displayName: "\u5E9F\u6599\u91D1\u8865\u7ED9\xB7\u5927"
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: a20a195cca8d12b4a952bfcf143368bc, type: 3}
   priceCurrency: 1
   priceAmount: 45
   purchaseLimit: 1

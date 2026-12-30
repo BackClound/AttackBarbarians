@@ -49,16 +49,17 @@ public static class ShopConfigBootstrapMenu
             purchaseLimit: 5,
             ShopRefreshPeriod.None);
 
-        // 补给箱的 rewardAmount 是货币数额（金币/水晶），不再兼任发卡次数；
-        // 发卡次数在 ShopItemSO.drawCount，由 Upgrade Card → Create All Upgrade Cards & Reward Pools 写入。
-        // 注意：ShopManager.GrantReward 的宝箱分支目前只发升级卡，这笔货币并未到账，是否附带货币待产品定（见 docs/TODO.md）。
+        // 付费补给箱只发升级卡，不附带货币（2026-12-30 决策，docs/TODO.md 缺陷 12）：
+        // rewardType 显式写 UpgradeCard、rewardAmount 写 0，发卡次数在 ShopItemSO.drawCount，
+        // 由 Upgrade Card → Create All Upgrade Cards & Reward Pools 写入。
+        // 这里曾无条件写 800 / 8000 金币与 10 / 100 水晶，那笔钱读得到却永不到账，改它也不改变任何行为。
         ShopItemSO crateCommonSingle = CreateOrUpdateItem(
             GameConstants.ConfigIds.ShopCrateCommonSingle,
             "普通补给箱·单抽",
             CurrencyType.Diamond,
             100,
-            ShopRewardType.Gold,
-            800,
+            ShopRewardType.UpgradeCard,
+            0,
             purchaseLimit: 0,
             ShopRefreshPeriod.None);
 
@@ -67,8 +68,8 @@ public static class ShopConfigBootstrapMenu
             "普通补给箱·十连",
             CurrencyType.Diamond,
             900,
-            ShopRewardType.Gold,
-            8000,
+            ShopRewardType.UpgradeCard,
+            0,
             purchaseLimit: 0,
             ShopRefreshPeriod.None);
 
@@ -77,8 +78,8 @@ public static class ShopConfigBootstrapMenu
             "高级补给箱·单抽",
             CurrencyType.Diamond,
             300,
-            ShopRewardType.Diamond,
-            10,
+            ShopRewardType.UpgradeCard,
+            0,
             purchaseLimit: 0,
             ShopRefreshPeriod.None);
 
@@ -87,8 +88,8 @@ public static class ShopConfigBootstrapMenu
             "高级补给箱·十连",
             CurrencyType.Diamond,
             2700,
-            ShopRewardType.Diamond,
-            100,
+            ShopRewardType.UpgradeCard,
+            0,
             purchaseLimit: 0,
             ShopRefreshPeriod.None);
 
@@ -132,8 +133,9 @@ public static class ShopConfigBootstrapMenu
             purchaseLimit: 0,
             ShopRefreshPeriod.None);
 
-        // 广告免费宝箱：只走「看广告免费领取」链路，货币部分与 ShopManager 内置兜底表同值，
-        // 数值改这里不改代码；rewardConfigId 与 drawCount 由 Upgrade Card 菜单补写。
+        // 广告免费宝箱：只走「看广告免费领取」链路，rewardConfigId 与 drawCount 由 Upgrade Card 菜单补写。
+        // 下面的 rewardType / rewardAmount 就是到账数额本身（缺陷 12 之后 ShopManager 优先读资产，
+        // ShopManager.TryResolveAdFreeSupplyFallback 的内置表只在资产缺失或未配数额时兜底），改这里就改到行为。
         ShopItemSO adCrateCommon = CreateOrUpdateItem(
             GameConstants.ConfigIds.ShopAdCrateCommon,
             "广告·普通补给箱",
@@ -194,6 +196,11 @@ public static class ShopConfigBootstrapMenu
 
         AssetDatabase.SaveAssets();
         AssetDatabase.Refresh();
+
+        // 缺陷 17：新建的商品资产 icon 默认为空，这里顺手补占位图标（已有 PNG 不覆盖，Figma 真图放同名文件即可）。
+        // 只想重画时才跑 Config → Regenerate Config Icons (Overwrite)。
+        ConfigIconAssetMenu.BindIcons(false);
+
         WarnMissingCrateRewardPools(
             crateCommonSingle,
             crateCommonTen,
@@ -275,7 +282,9 @@ public static class ShopConfigBootstrapMenu
         so.FindProperty("priceAmount").longValue = priceAmount;
         so.FindProperty("purchaseLimit").intValue = purchaseLimit;
         so.FindProperty("refreshPeriod").enumValueIndex = (int)refreshPeriod;
-        so.FindProperty("rewardType").enumValueIndex = (int)rewardType;
+        // rewardType 现在会写 UpgradeCard（宝箱不附带货币），改用按成员身份写入的工具，
+        // 不再依赖「ShopRewardType 从 0 连续」这个前提（docs/TODO.md 缺陷 11）。
+        SerializedEnumPropertyWriter.Set(so.FindProperty("rewardType"), rewardType, $"{configId}.rewardType");
         so.FindProperty("rewardAmount").longValue = rewardAmount;
         so.ApplyModifiedPropertiesWithoutUndo();
         EditorUtility.SetDirty(item);

@@ -4935,6 +4935,8 @@ GameObject:
   - component: {fileID: 114327350}
   - component: {fileID: 114327352}
   - component: {fileID: 114327351}
+  - component: {fileID: 114327354}
+  - component: {fileID: 114327353}
   m_Layer: 0
   m_Name: Root
   m_TagString: Untagged
@@ -5003,6 +5005,32 @@ Canvas:
   m_SortingLayerID: 0
   m_SortingOrder: 100
   m_TargetDisplay: 0
+--- !u!114 &114327353
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 114327349}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc83b17882b2a4a5f9a174f34ba6939c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UiPanelTransition
+  slidePixels: 0
+  durationSeconds: 0.18
+--- !u!225 &114327354
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 114327349}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &117404576
 GameObject:
   m_ObjectHideFlags: 0
@@ -7603,6 +7631,8 @@ GameObject:
   - component: {fileID: 225875458}
   - component: {fileID: 225875460}
   - component: {fileID: 225875459}
+  - component: {fileID: 225875462}
+  - component: {fileID: 225875461}
   m_Layer: 0
   m_Name: Root
   m_TagString: Untagged
@@ -7671,6 +7701,32 @@ Canvas:
   m_SortingLayerID: 0
   m_SortingOrder: 100
   m_TargetDisplay: 0
+--- !u!114 &225875461
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 225875457}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc83b17882b2a4a5f9a174f34ba6939c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UiPanelTransition
+  slidePixels: 0
+  durationSeconds: 0.18
+--- !u!225 &225875462
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 225875457}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &230298798
 GameObject:
   m_ObjectHideFlags: 0
@@ -9327,6 +9383,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UpgradeCardRewardPopupPanel
   root: {fileID: 225875457}
+  transition: {fileID: 225875461}
   titleText: {fileID: 2064448404}
   cardListText: {fileID: 286514815}
   confirmButton: {fileID: 1544812495}
@@ -9343,7 +9400,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 225875458}
-  m_Father: {fileID: 1865037032}
+  m_Father: {fileID: 888121474}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
@@ -11212,7 +11269,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1734870832}
-  m_Father: {fileID: 556732461}
+  m_Father: {fileID: 888121474}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
@@ -11232,6 +11289,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShopCrateRewardPopupPanel
   root: {fileID: 1734870831}
+  transition: {fileID: 1734870835}
   scrimButton: {fileID: 680833753}
   titleCnText: {fileID: 383537596}
   titleEnText: {fileID: 695000059}
@@ -15186,6 +15244,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShopCratePoolPreviewPanel
   root: {fileID: 981738735}
+  transition: {fileID: 981738739}
   scrimButton: {fileID: 1227133426}
   closeButton: {fileID: 597268037}
   titleText: {fileID: 875430052}
@@ -15205,7 +15264,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 981738736}
-  m_Father: {fileID: 556732461}
+  m_Father: {fileID: 888121474}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
@@ -16808,7 +16867,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UpgradeCardBagPanelUI
   panelId: ui.upgrade_card_bag
   root: {fileID: 846597291}
-  transition: {fileID: 0}
+  transition: {fileID: 846597295}
   useTransition: 1
   summaryText: {fileID: 307414232}
   statusText: {fileID: 672458344}
@@ -16836,7 +16895,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 846597292}
-  m_Father: {fileID: 1865037032}
+  m_Father: {fileID: 888121474}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
@@ -16976,8 +17035,6 @@ RectTransform:
   - {fileID: 1403072852}
   - {fileID: 1192928913}
   - {fileID: 986191993}
-  - {fileID: 332254202}
-  - {fileID: 454327492}
   m_Father: {fileID: 1890357614}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -25233,6 +25290,8 @@ GameObject:
   - component: {fileID: 846597292}
   - component: {fileID: 846597294}
   - component: {fileID: 846597293}
+  - component: {fileID: 846597296}
+  - component: {fileID: 846597295}
   m_Layer: 0
   m_Name: Root
   m_TagString: Untagged
@@ -25301,6 +25360,32 @@ Canvas:
   m_SortingLayerID: 0
   m_SortingOrder: 100
   m_TargetDisplay: 0
+--- !u!114 &846597295
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 846597291}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc83b17882b2a4a5f9a174f34ba6939c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UiPanelTransition
+  slidePixels: 0
+  durationSeconds: 0.18
+--- !u!225 &846597296
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 846597291}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &848005174
 GameObject:
   m_ObjectHideFlags: 0
@@ -27387,6 +27472,89 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 881740013}
   m_CullTransparentMesh: 1
+--- !u!1 &888121471
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 888121474}
+  - component: {fileID: 888121473}
+  - component: {fileID: 888121472}
+  m_Layer: 0
+  m_Name: PopupLayerRoot
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &888121472
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 888121471}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc42784cf147c0c48a680349fa168899, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.GraphicRaycaster
+  m_IgnoreReversedGraphics: 1
+  m_BlockingObjects: 0
+  m_BlockingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+--- !u!223 &888121473
+Canvas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 888121471}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_RenderMode: 2
+  m_Camera: {fileID: 0}
+  m_PlaneDistance: 100
+  m_PixelPerfect: 0
+  m_ReceivesEvents: 1
+  m_OverrideSorting: 1
+  m_OverridePixelPerfect: 0
+  m_SortingBucketNormalizedSize: 0
+  m_VertexColorAlwaysGammaSpace: 0
+  m_AdditionalShaderChannelsFlag: 0
+  m_UpdateRectTransformForStandalone: 0
+  m_SortingLayerID: 0
+  m_SortingOrder: 100
+  m_TargetDisplay: 0
+--- !u!224 &888121474
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 888121471}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1688301486}
+  - {fileID: 297415759}
+  - {fileID: 1827626674}
+  - {fileID: 550095718}
+  - {fileID: 332254202}
+  - {fileID: 454327492}
+  m_Father: {fileID: 1890357614}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &888868460
 GameObject:
   m_ObjectHideFlags: 0
@@ -29682,6 +29850,8 @@ GameObject:
   - component: {fileID: 981738736}
   - component: {fileID: 981738738}
   - component: {fileID: 981738737}
+  - component: {fileID: 981738740}
+  - component: {fileID: 981738739}
   m_Layer: 0
   m_Name: Root
   m_TagString: Untagged
@@ -29750,6 +29920,32 @@ Canvas:
   m_SortingLayerID: 0
   m_SortingOrder: 100
   m_TargetDisplay: 0
+--- !u!114 &981738739
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 981738735}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc83b17882b2a4a5f9a174f34ba6939c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UiPanelTransition
+  slidePixels: 0
+  durationSeconds: 0.18
+--- !u!225 &981738740
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 981738735}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &982685315
 GameObject:
   m_ObjectHideFlags: 0
@@ -31913,6 +32109,8 @@ GameObject:
   - component: {fileID: 1059647848}
   - component: {fileID: 1059647850}
   - component: {fileID: 1059647849}
+  - component: {fileID: 1059647852}
+  - component: {fileID: 1059647851}
   m_Layer: 0
   m_Name: Root
   m_TagString: Untagged
@@ -31981,6 +32179,32 @@ Canvas:
   m_SortingLayerID: 0
   m_SortingOrder: 100
   m_TargetDisplay: 0
+--- !u!114 &1059647851
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1059647847}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc83b17882b2a4a5f9a174f34ba6939c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UiPanelTransition
+  slidePixels: 0
+  durationSeconds: 0.18
+--- !u!225 &1059647852
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1059647847}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &1073321597
 GameObject:
   m_ObjectHideFlags: 0
@@ -52116,7 +52340,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 114327350}
-  m_Father: {fileID: 1865037032}
+  m_Father: {fileID: 888121474}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
@@ -52136,6 +52360,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MetaRewardPagePanel
   root: {fileID: 114327349}
+  transition: {fileID: 114327353}
   statusText: {fileID: 1017083025}
   closeButton: {fileID: 75985759}
   onlineReward: {fileID: 1733040829}
@@ -53109,6 +53334,8 @@ GameObject:
   - component: {fileID: 1734870832}
   - component: {fileID: 1734870834}
   - component: {fileID: 1734870833}
+  - component: {fileID: 1734870836}
+  - component: {fileID: 1734870835}
   m_Layer: 0
   m_Name: Root
   m_TagString: Untagged
@@ -53177,6 +53404,32 @@ Canvas:
   m_SortingLayerID: 0
   m_SortingOrder: 100
   m_TargetDisplay: 0
+--- !u!114 &1734870835
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1734870831}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc83b17882b2a4a5f9a174f34ba6939c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UiPanelTransition
+  slidePixels: 0
+  durationSeconds: 0.18
+--- !u!225 &1734870836
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1734870831}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &1743557184
 GameObject:
   m_ObjectHideFlags: 0
@@ -55218,7 +55471,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DailyRewardPanelUI
   panelId: ui.sign_in
   root: {fileID: 1059647847}
-  transition: {fileID: 0}
+  transition: {fileID: 1059647851}
   useTransition: 1
   streakText: {fileID: 1459537251}
   nextDayText: {fileID: 974791716}
@@ -55246,7 +55499,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1059647848}
-  m_Father: {fileID: 1865037032}
+  m_Father: {fileID: 888121474}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
@@ -55977,10 +56230,6 @@ RectTransform:
   m_Children:
   - {fileID: 2025887308}
   - {fileID: 2438219}
-  - {fileID: 1688301486}
-  - {fileID: 297415759}
-  - {fileID: 1827626674}
-  - {fileID: 550095718}
   m_Father: {fileID: 1890357614}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -56551,6 +56800,7 @@ MonoBehaviour:
   techPage: {fileID: 897681697}
   currentPage: 2
   bottomNavCardPanel: {fileID: 86726489}
+  popupLayer: {fileID: 888121471}
 --- !u!114 &1890357611
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -56630,6 +56880,7 @@ RectTransform:
   - {fileID: 897681698}
   - {fileID: 556732461}
   - {fileID: 86726490}
+  - {fileID: 888121474}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
