@@ -19,4 +19,6 @@ public enum UpgradeCardRewardSource
     RunSettlement = 6,
     /// <summary>关卡/阶段奖励。</summary>
     StageReward = 7,
+    /// <summary>成就奖励。</summary>
+    Achievement = 8,
 }

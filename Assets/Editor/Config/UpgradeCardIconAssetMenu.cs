@@ -55,6 +55,7 @@ public static class UpgradeCardIconAssetMenu
         { UpgradeCardConstants.PoolIds.DailyReward, "ui_card_pool_daily_reward" },
         { UpgradeCardConstants.PoolIds.RunSettlement, "ui_card_pool_run_settlement" },
         { UpgradeCardConstants.PoolIds.StageReward, "ui_card_pool_stage_reward" },
+        { UpgradeCardConstants.PoolIds.Achievement, "ui_card_pool_achievement" },
     };
 
     /// <summary>菜单：生成缺失的占位图标并绑定到卡与奖池（已有 PNG 不覆盖）。</summary>

@@ -50,6 +50,45 @@ public static class BattleSceneUiBuilder
         Debug.Log("[BattleSceneUiBuilder] BattleScene UI 已搭建完成。");
     }
 
+    /// <summary>
+    /// 菜单：<b>只</b>重建 BattleScene 的暂停面板并回绑 <see cref="UIManager"/>，跑完自动存盘。
+    /// </summary>
+    /// <remarks>
+    /// 与 <see cref="BuildBattleSceneUi"/> 的区别：那条会 <c>DestroyImmediate</c> 整个
+    /// <c>UICanvas</c>（HUD 与三选一弹窗一起重刷，场景里手改过的局内 UI 节点会丢），
+    /// 且只 <c>MarkSceneDirty</c> 要人工 Ctrl+S。暂停面板单独接线时用这条增量入口。
+    /// </remarks>
+    [MenuItem("Attack Barbarians/UI/Build Pause Panel In BattleScene")]
+    public static void BuildPausePanelInBattleScene()
+    {
+        Scene scene = EditorSceneManager.OpenScene(BattleScenePath, OpenSceneMode.Single);
+        if (!scene.IsValid())
+        {
+            Debug.LogError($"[BattleSceneUiBuilder] 无法打开场景: {BattleScenePath}");
+            return;
+        }
+
+        // UICanvas 是 Canvas 根节点，常驻激活，GameObject.Find 找得到；
+        // 找不到说明这条场景还没跑过全量搭建，此时不该由本菜单代建整套 UI。
+        GameObject canvasObject = GameObject.Find("UICanvas");
+        if (canvasObject == null)
+        {
+            Debug.LogError(
+                "[BattleSceneUiBuilder] 场景里没有 UICanvas，请先跑 Attack Barbarians → UI → Build BattleScene UI。");
+            return;
+        }
+
+        PausePanelUI panel = RebuildPausePanel(canvasObject.transform as RectTransform);
+        if (panel == null)
+        {
+            return;
+        }
+
+        BindPausePanel(canvasObject, panel);
+        EditorSceneManager.SaveScene(scene);
+        Debug.Log("[BattleSceneUiBuilder] 暂停面板已重建并绑定 UIManager.pausePanel，场景已保存。");
+    }
+
     /// <summary>确保场景中存在 EventSystem。</summary>
     private static void EnsureEventSystem()
     {
@@ -95,7 +134,7 @@ public static class BattleSceneUiBuilder
 
         GameplayHudPresenter hud = CreateGameplayHud(canvasRoot);
         UpgradePanelUI upgradePanel = CreateUpgradePanel(canvasRoot);
-        PausePanelUI pausePanel = CreateSimpleOverlayPanel<PausePanelUI>(canvasRoot, "PausePanel", GameConstants.UiPanelIds.Pause, "战术暂停");
+        PausePanelUI pausePanel = CreatePausePanel(canvasRoot);
         GameOverPanelUI gameOverPanel = CreateGameOverPanel(canvasRoot);
         WaveTransitionPanelUI wavePanel = CreateWaveTransitionPanel(canvasRoot);
 
@@ -481,6 +520,104 @@ public static class BattleSceneUiBuilder
         so.ApplyModifiedPropertiesWithoutUndo();
         panelRoot.SetActive(false);
         return panel;
+    }
+
+    /// <summary>
+    /// 创建战术暂停面板：标题 + 继续战斗 / 重新开始 / 返回基地三个出口。
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// 原先走 <see cref="CreateSimpleOverlayPanel{T}"/>，那条通用工厂只写 <c>panelId</c> / <c>root</c> /
+    /// <c>titleText</c>，子树里根本没有 Button 节点，于是 <c>BattleScene.unity</c> 的
+    /// <c>resumeButton</c> / <c>restartButton</c> / <c>mainMenuButton</c> 全是 <c>{fileID: 0}</c>
+    /// （docs/TODO.md 已知缺陷第 14 条）。<see cref="PausePanelUI.Awake"/> 的挂载逐个判空，
+    /// 所以不报错，但 <c>GameManager.ResumeGame()</c> 的全仓唯一调用点永不触发 ——
+    /// 战斗中点一次 HUD 顶栏暂停就永久卡在暂停屏。
+    /// </para>
+    /// <para>
+    /// 写法与 <see cref="CreateGameOverPanel"/> 同形：<c>root</c> 指向面板自身、宿主末尾置为隐藏，
+    /// 由 <see cref="UIManager"/> 在 Paused 状态下 <c>Show()</c> 时激活。
+    /// <c>PausePanelUI.Awake</c> 不调 <c>Hide()</c>，所以宿主默认隐藏不会像缺陷 9 那样吞掉首次弹窗。
+    /// 序列化字段与 <see cref="PausePanelUI"/> 的 <c>[SerializeField]</c> 逐字一致，逐个写全。
+    /// </para>
+    /// </remarks>
+    /// <param name="canvasRoot">Canvas 根节点。</param>
+    private static PausePanelUI CreatePausePanel(RectTransform canvasRoot)
+    {
+        GameObject panelRoot = new GameObject(
+            "PausePanel", typeof(RectTransform), typeof(PausePanelUI), typeof(UiPanelTransition));
+        panelRoot.transform.SetParent(canvasRoot, false);
+        StretchFull(panelRoot.GetComponent<RectTransform>());
+
+        Image scrim = CreatePanel(panelRoot.transform as RectTransform, "Scrim", Vector2.zero, ReferenceResolution, Scrim);
+        StretchFull(scrim.rectTransform);
+
+        RectTransform content = new GameObject("Content", typeof(RectTransform)).GetComponent<RectTransform>();
+        content.SetParent(panelRoot.transform, false);
+        content.anchorMin = content.anchorMax = new Vector2(0.5f, 0.5f);
+        content.anchoredPosition = Vector2.zero;
+        content.sizeDelta = new Vector2(800f, 640f);
+
+        CreatePanel(content, "PanelBg", Vector2.zero, new Vector2(800f, 640f), PanelSteel);
+        TMP_Text titleText = CreateText(content, "HeaderText", "战术暂停", 42, TextWhite, TextAlignmentOptions.Center, new Vector2(0f, 240f), new Vector2(700f, 64f));
+        CreatePanel(content, "Divider", new Vector2(0f, 178f), new Vector2(700f, 4f), PanelDeep);
+
+        Button resumeButton = CreateButton(content, "ResumeButton", new Vector2(0f, 60f), new Vector2(560f, 120f), "继续战斗", PrimaryCyan);
+        Button restartButton = CreateButton(content, "RestartButton", new Vector2(-140f, -90f), new Vector2(260f, 100f), "重新开始", AccentAmber);
+        Button mainMenuButton = CreateButton(content, "MainMenuButton", new Vector2(140f, -90f), new Vector2(260f, 100f), "返回基地", CardHeader);
+
+        PausePanelUI panel = panelRoot.GetComponent<PausePanelUI>();
+        SerializedObject so = new SerializedObject(panel);
+        so.FindProperty("panelId").stringValue = GameConstants.UiPanelIds.Pause;
+        so.FindProperty("root").objectReferenceValue = panelRoot;
+        so.FindProperty("transition").objectReferenceValue = panelRoot.GetComponent<UiPanelTransition>();
+        so.FindProperty("titleText").objectReferenceValue = titleText;
+        so.FindProperty("resumeButton").objectReferenceValue = resumeButton;
+        so.FindProperty("restartButton").objectReferenceValue = restartButton;
+        so.FindProperty("mainMenuButton").objectReferenceValue = mainMenuButton;
+        so.FindProperty("mainSceneName").stringValue = "MainScene";
+        so.ApplyModifiedPropertiesWithoutUndo();
+        panelRoot.SetActive(false);
+        return panel;
+    }
+
+    /// <summary>
+    /// 先按名字清掉旧的 <c>PausePanel</c> 节点再重建，保证增量菜单可重复跑（幂等）。
+    /// </summary>
+    /// <param name="canvasRoot">Canvas 根节点。</param>
+    private static PausePanelUI RebuildPausePanel(RectTransform canvasRoot)
+    {
+        Transform existing = canvasRoot.Find("PausePanel");
+        if (existing != null)
+        {
+            UnityEngine.Object.DestroyImmediate(existing.gameObject);
+        }
+
+        return CreatePausePanel(canvasRoot);
+    }
+
+    /// <summary>把重建出的暂停面板写回 <see cref="UIManager"/> 的 <c>pausePanel</c> 字段。</summary>
+    /// <param name="canvasObject">承载 UIManager 的 Canvas 节点。</param>
+    /// <param name="panel">新的暂停面板。</param>
+    private static void BindPausePanel(GameObject canvasObject, PausePanelUI panel)
+    {
+        UIManager uiManager = canvasObject.GetComponent<UIManager>();
+        if (uiManager == null)
+        {
+            Debug.LogError("[BattleSceneUiBuilder] UICanvas 上没有 UIManager，暂停面板未绑定，请手工检查。");
+            return;
+        }
+
+        SerializedObject so = new SerializedObject(uiManager);
+        SerializedProperty property = so.FindProperty("pausePanel");
+        if (property == null)
+        {
+            Debug.LogError("[BattleSceneUiBuilder] UIManager 上没有 pausePanel 序列化字段，请手工检查绑定。");
+            return;
+        }
+
+        property.objectReferenceValue = panel;
+        so.ApplyModifiedPropertiesWithoutUndo();
     }
 
     private static T CreateSimpleOverlayPanel<T>(RectTransform canvasRoot, string name, string panelId, string title)

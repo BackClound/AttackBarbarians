@@ -128,6 +128,10 @@ public static class AchievementDailyConfigBootstrapMenu
         so.FindProperty("targetValue").intValue = targetValue;
         so.FindProperty("rewardType").enumValueIndex = (int)rewardType;
         so.FindProperty("rewardAmount").longValue = rewardAmount;
+
+        // upgradeCardPoolConfigId / upgradeCardDrawCount 两个字段<b>故意不写</b>：本菜单的成就表只管货币奖励，
+        // 想让某条成就发卡就在 Inspector 里填这两字段（配 rewardType=UpgradeCard 更直白）。
+        // 在这里写空会把策划手调过的引用抹掉 —— 同 Fix-7 里 weightMultiplier 的坑。
         so.ApplyModifiedPropertiesWithoutUndo();
         EditorUtility.SetDirty(data);
         return data;

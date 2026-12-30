@@ -132,6 +132,7 @@ internal static class UpgradeCardIconPainter
         { "ui_card_pool_daily_reward", new IconSpec(Glyph.PoolBadge, AccentAmber, AccentAmber) },
         { "ui_card_pool_run_settlement", new IconSpec(Glyph.PoolBadge, DangerRed, DangerRed) },
         { "ui_card_pool_stage_reward", new IconSpec(Glyph.PoolBadge, HazardYellow, HazardYellow) },
+        { "ui_card_pool_achievement", new IconSpec(Glyph.PoolBadge, HpFill, HpFill) },
     };
 
     /// <summary>该文件名是否有已登记的图标参数。</summary>

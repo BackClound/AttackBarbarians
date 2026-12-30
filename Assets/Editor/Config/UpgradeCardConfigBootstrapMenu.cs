@@ -14,6 +14,8 @@ public static class UpgradeCardConfigBootstrapMenu
     private const string DatabasePath = "Assets/Resources/Config/ConfigDatabase.asset";
     private const string ShopFolder = "Assets/Resources/Config/Shop";
     private const string DailyFolder = "Assets/Resources/Config/DailyReward";
+    /// <summary>属性卡累计等级上限的默认值，与 <c>SkillDataSO.maxLevel</c> / <c>TalentDataSO.maxLevel</c> 同量级。</summary>
+    private const int DefaultAttributeCardMaxLevel = 10;
 
     /// <summary>菜单：创建全部升级卡、奖池并更新商店/签到引用。</summary>
     [MenuItem("Attack Barbarians/Upgrade Card/Create All Upgrade Cards & Reward Pools")]
@@ -36,7 +38,7 @@ public static class UpgradeCardConfigBootstrapMenu
         AssetDatabase.SaveAssets();
         AssetDatabase.Refresh();
         Debug.Log(
-            "[UpgradeCardConfigBootstrap] 已创建 13 张升级卡与 8 个奖励池。" +
+            "[UpgradeCardConfigBootstrap] 已创建 13 张升级卡与 9 个奖励池。" +
             "请在 GameSystems 确认 UpgradeCardManager、MetaRewardService 已挂载。");
     }
 
@@ -177,6 +179,17 @@ public static class UpgradeCardConfigBootstrapMenu
                 (cards[UpgradeCardConstants.CardIds.SkillHeal], 60),
                 (cards[UpgradeCardConstants.CardIds.SkillGeneric], 70),
                 (cards[UpgradeCardConstants.CardIds.AttrGeneric], 70)));
+
+        pools[UpgradeCardConstants.PoolIds.Achievement] = CreatePool(
+            UpgradeCardConstants.PoolIds.Achievement,
+            "成就奖励奖池",
+            1,
+            Weighted(
+                (cards[UpgradeCardConstants.CardIds.AttrMaxHp], 60),
+                (cards[UpgradeCardConstants.CardIds.AttrDamage], 60),
+                (cards[UpgradeCardConstants.CardIds.SkillShoot], 50),
+                (cards[UpgradeCardConstants.CardIds.SkillLightning], 40),
+                (cards[UpgradeCardConstants.CardIds.SkillGeneric], 30)));
 
         return pools;
     }
@@ -454,6 +467,20 @@ public static class UpgradeCardConfigBootstrapMenu
         so.FindProperty("category").enumValueIndex = (int)category;
         so.FindProperty("rarity").enumValueIndex = (int)rarity;
         so.FindProperty("levelsPerCard").intValue = 1;
+
+        // maxLevel 是属性卡累计等级上限（技能卡走 SkillDataSO.MaxLevel，本字段对它无意义）。
+        // 已有资产上策划手调过的值必须保住：只有没写过（读回来是字段初始值或 0）才落默认值，
+        // 否则重跑本菜单会把 Inspector 上调过的上限抹回 10 —— 同 Fix-7 里 weightMultiplier 的坑。
+        SerializedProperty maxLevel = so.FindProperty("maxLevel");
+        if (maxLevel == null)
+        {
+            Debug.LogError("[UpgradeCardConfigBootstrap] UpgradeCardSO 缺少 maxLevel 字段，属性卡等级将无上限。");
+        }
+        else
+        {
+            maxLevel.intValue = maxLevel.intValue > 0 ? maxLevel.intValue : DefaultAttributeCardMaxLevel;
+        }
+
         so.FindProperty("skillConfigId").stringValue = skillConfigId ?? string.Empty;
         bool targetStatBySerialized = SetEnumByName(so.FindProperty("targetStat"), statType);
         so.FindProperty("description").stringValue = description ?? $"{displayName}：提升对应成长 1 级";

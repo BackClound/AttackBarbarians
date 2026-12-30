@@ -94,6 +94,7 @@ public class UpgradeCardRewardPopupPanel : MonoBehaviour
             UpgradeCardRewardSource.DailyReward => "七日签到",
             UpgradeCardRewardSource.RunSettlement => "战斗结算",
             UpgradeCardRewardSource.StageReward => "通关奖励",
+            UpgradeCardRewardSource.Achievement => "成就奖励",
             _ => "升级卡奖励",
         };
 

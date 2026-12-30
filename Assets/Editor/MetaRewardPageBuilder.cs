@@ -9,8 +9,9 @@ using UnityEngine.UI;
 
 /// <summary>
 /// Fix-1 场景接线：在 MainScene 里生成 <see cref="MetaRewardPagePanel"/> 与
-/// <see cref="UpgradeCardRewardPopupPanel"/> 两个已写好但从未进入场景的面板，并绑定到
-/// <see cref="MainSceneBattlePageView"/> 的 <c>metaRewardPage</c> / <c>upgradeCardPopup</c> 字段。
+/// <see cref="UpgradeCardRewardPopupPanel"/> 两个已写好但从未进入场景的面板，其中前者绑定到
+/// <see cref="MainSceneBattlePageView"/> 的 <c>metaRewardPage</c> 字段；弹窗不进任何字段，
+/// 靠自身 <c>OnEnable</c> 订阅 <c>UpgradeCard.Granted</c> 起来（原 <c>upgradeCardPopup</c> 字段 0 读取点，已删）。
 /// </summary>
 /// <remarks>
 /// <para>
@@ -84,8 +85,8 @@ public static class MetaRewardPageBuilder
 
         RectTransform battleRoot = battlePage.transform as RectTransform;
         MetaRewardPagePanel metaRewardPage = CreateMetaRewardPage(battleRoot, FindBattlePageStatusText(battlePage));
-        UpgradeCardRewardPopupPanel upgradeCardPopup = CreateUpgradeCardPopup(battleRoot);
-        WireBattlePage(battlePage, metaRewardPage, upgradeCardPopup);
+        CreateUpgradeCardPopup(battleRoot);
+        WireBattlePage(battlePage, metaRewardPage);
 
         EditorSceneManager.MarkSceneDirty(scene);
         EditorSceneManager.SaveScene(scene);
@@ -188,14 +189,12 @@ public static class MetaRewardPageBuilder
         return popup;
     }
 
-    /// <summary>把两个面板写回 <see cref="MainSceneBattlePageView"/> 的序列化字段。</summary>
+    /// <summary>把 Meta 奖励页写回 <see cref="MainSceneBattlePageView"/> 的序列化字段。</summary>
     /// <param name="battlePage">战斗页 Presenter。</param>
     /// <param name="metaRewardPage">Meta 奖励页，可为 null（只清引用）。</param>
-    /// <param name="upgradeCardPopup">升级卡弹窗，可为 null（只清引用）。</param>
     public static void WireBattlePage(
         MainSceneBattlePageView battlePage,
-        MetaRewardPagePanel metaRewardPage,
-        UpgradeCardRewardPopupPanel upgradeCardPopup)
+        MetaRewardPagePanel metaRewardPage)
     {
         if (battlePage == null)
         {
@@ -204,7 +203,6 @@ public static class MetaRewardPageBuilder
 
         SerializedObject serialized = new SerializedObject(battlePage);
         serialized.FindProperty("metaRewardPage").objectReferenceValue = metaRewardPage;
-        serialized.FindProperty("upgradeCardPopup").objectReferenceValue = upgradeCardPopup;
         serialized.ApplyModifiedPropertiesWithoutUndo();
     }
 

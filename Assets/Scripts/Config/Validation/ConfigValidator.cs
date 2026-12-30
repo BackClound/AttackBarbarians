@@ -42,6 +42,9 @@ public static class ConfigValidator
         ValidateUniqueIds(database.DailyRewardEntries, result);
         ValidateUniqueIds(database.UpgradeCards, result);
         ValidateUniqueIds(database.UpgradeCardRewardPools, result);
+        ValidateUniqueIds(database.AutoAttacks, result);
+        ValidateUniqueIds(database.UpgradeOptions, result);
+        ValidateUniqueIds(database.RewardPools, result);
 
         ValidateEntries(database.Players, result);
         ValidateEntries(database.Enemies, result);
@@ -62,6 +65,9 @@ public static class ConfigValidator
         ValidateEntries(database.DailyRewardEntries, result);
         ValidateEntries(database.UpgradeCards, result);
         ValidateEntries(database.UpgradeCardRewardPools, result);
+        ValidateEntries(database.AutoAttacks, result);
+        ValidateEntries(database.UpgradeOptions, result);
+        ValidateEntries(database.RewardPools, result);
 
         ValidateWaveReferences(database, result);
         ValidateWaveScheduleReferences(database, result);
@@ -891,22 +897,44 @@ public static class ConfigValidator
             }
         }
 
-        if (database.DailyRewardEntries == null)
+        if (database.DailyRewardEntries != null)
+        {
+            for (int i = 0; i < database.DailyRewardEntries.Count; i++)
+            {
+                DailyRewardEntrySO entry = database.DailyRewardEntries[i];
+                if (entry == null || !entry.HasUpgradeCardReward)
+                {
+                    continue;
+                }
+
+                if (!database.TryGetUpgradeCardRewardPool(entry.UpgradeCardPoolConfigId, out _))
+                {
+                    result.AddError(entry.name, $"upgradeCardPoolConfigId 不存在: {entry.UpgradeCardPoolConfigId}");
+                }
+            }
+        }
+
+        // 成就侧：字段与签到同形，运行时 AchievementManager.GrantReward 只解析 UpgradeCardRewardPools，
+        // 「配了 rewardType=UpgradeCard 却没配池」那种静默发成金币的情况已由 SO 自身报错（不在这儿重复报）。
+        if (database.Achievements == null)
         {
             return;
         }
 
-        for (int i = 0; i < database.DailyRewardEntries.Count; i++)
+        for (int i = 0; i < database.Achievements.Count; i++)
         {
-            DailyRewardEntrySO entry = database.DailyRewardEntries[i];
-            if (entry == null || !entry.HasUpgradeCardReward)
+            AchievementDataSO achievement = database.Achievements[i];
+            if (achievement == null || !achievement.HasUpgradeCardReward)
             {
                 continue;
             }
 
-            if (!database.TryGetUpgradeCardRewardPool(entry.UpgradeCardPoolConfigId, out _))
+            if (!database.TryGetUpgradeCardRewardPool(achievement.UpgradeCardPoolConfigId, out _))
             {
-                result.AddError(entry.name, $"upgradeCardPoolConfigId 不存在: {entry.UpgradeCardPoolConfigId}");
+                result.AddError(
+                    achievement.name,
+                    $"upgradeCardPoolConfigId 不存在: {achievement.UpgradeCardPoolConfigId}" +
+                    "（请确认跑过 Attack Barbarians → Upgrade Card → Create All Upgrade Cards & Reward Pools 建出成就奖池）");
             }
         }
     }

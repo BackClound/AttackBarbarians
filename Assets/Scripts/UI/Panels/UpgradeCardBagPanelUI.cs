@@ -302,7 +302,7 @@ public class UpgradeCardBagPanelUI : UiPanelBase
                 return ResolveSkillLevelText(manager, card);
 
             case UpgradeCardCategory.Attribute:
-                return $"累计 {manager.GetAttributeBaseLevel(card.TargetStat)} 级";
+                return ResolveAttributeLevelText(manager, card);
 
             default:
                 return "发放时自动展开";
@@ -324,6 +324,21 @@ public class UpgradeCardBagPanelUI : UiPanelBase
         }
 
         return $"Lv.{level}/{skill.MaxLevel}";
+    }
+
+    /// <summary>
+    /// 属性卡的累计等级文案。带上 <see cref="UpgradeCardSO.MaxLevel"/> 是为了让「到顶」
+    /// 在 UI 上看得见 —— 用卡到顶时卡会原路退回，不显示上限的话玩家只会觉得点了没反应。
+    /// </summary>
+    /// <param name="manager">升级卡管理器。</param>
+    /// <param name="card">升级卡配置。</param>
+    private static string ResolveAttributeLevelText(UpgradeCardManager manager, UpgradeCardSO card)
+    {
+        int level = manager.GetAttributeBaseLevel(card.TargetStat);
+        int maxLevel = card.MaxLevel;
+        return level >= maxLevel
+            ? $"累计 {level}/{maxLevel} 级 · 已满"
+            : $"累计 {level}/{maxLevel} 级";
     }
 
     /// <summary>使用一张升级卡并把结果写进状态文案。</summary>

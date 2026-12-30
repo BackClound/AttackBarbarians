@@ -297,7 +297,7 @@ public class UpgradeCardManager : MonoBehaviour, IGameSystem
         return true;
     }
 
-    /// <summary>属性卡：目标属性基础等级 +<c>levelsPerCard × 张数</c>（当前无上限，见 docs/TODO Fix-2 备注）。</summary>
+    /// <summary>属性卡：目标属性基础等级 +<c>levelsPerCard × 张数</c>，按 <see cref="UpgradeCardSO.MaxLevel"/> 截断。</summary>
     /// <param name="card">升级卡配置。</param>
     /// <param name="wantedLevels">期望提升的等级数。</param>
     /// <param name="appliedLevels">实际生效的等级增量。</param>
@@ -321,10 +321,21 @@ public class UpgradeCardManager : MonoBehaviour, IGameSystem
 
         SaveData save = saveManager.Current;
         int current = save.GetAttributeBaseLevel(statType);
-        int target = current + wantedLevels;
+        int maxLevel = card.MaxLevel;
+        int target = Mathf.Min(current + wantedLevels, maxLevel);
+        if (target <= current)
+        {
+            message = $"{card.DisplayName}：{statType} 基础等级已达上限 {maxLevel} 级";
+            return false;
+        }
+
         save.SetAttributeBaseLevel(statType, target);
         appliedLevels = target - current;
-        message = $"{card.DisplayName}：{statType} 基础等级 +{appliedLevels}（累计 {target} 级）";
+
+        // 与技能卡同形：本次请求的张数全额消耗，超出上限的那几级不产生加成（见 docs/TODO 任务 1 待完成）。
+        message = appliedLevels < wantedLevels
+            ? $"{card.DisplayName}：{statType} 基础等级 +{appliedLevels}（累计 {target}/{maxLevel} 级，已达上限，多出的张数未产生加成）"
+            : $"{card.DisplayName}：{statType} 基础等级 +{appliedLevels}（累计 {target}/{maxLevel} 级）";
         return true;
     }
 

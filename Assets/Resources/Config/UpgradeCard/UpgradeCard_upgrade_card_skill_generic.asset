@@ -22,3 +22,4 @@ MonoBehaviour:
   skillConfigId: 
   targetStat: 0
   attributeModifiersPerLevel: []
+  maxLevel: 10

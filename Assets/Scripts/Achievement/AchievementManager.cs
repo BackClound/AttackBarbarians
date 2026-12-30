@@ -212,7 +212,7 @@ public class AchievementManager : MonoBehaviour, IGameSystem
 
         TryResolveAchievement(configId, out AchievementDataSO achievement);
 
-        if (!GrantReward(achievement))
+        if (!GrantReward(achievement, out int cardsGranted))
         {
             failureReason = "发放奖励失败";
             GameEvents.RaiseAchievementClaimFailed(
@@ -226,11 +226,13 @@ public class AchievementManager : MonoBehaviour, IGameSystem
 
         GameEvents.RaiseAchievementClaimed(
             this,
-            new AchievementClaimedEventArgs(configId, achievement.RewardType, achievement.RewardAmount));
+            new AchievementClaimedEventArgs(configId, achievement.RewardType, achievement.RewardAmount, cardsGranted));
 
         if (configManager != null && configManager.ShouldLog())
         {
-            Debug.Log($"[AchievementManager] 领取成功 achievement={configId} reward={achievement.RewardType}x{achievement.RewardAmount}");
+            Debug.Log(
+                $"[AchievementManager] 领取成功 achievement={configId} " +
+                $"reward={achievement.RewardType}x{achievement.RewardAmount} cards+={cardsGranted}");
         }
 
         return true;
@@ -526,18 +528,71 @@ public class AchievementManager : MonoBehaviour, IGameSystem
     }
 
     /// <summary>
-    /// 将成就奖励发放到玩家资源。
+    /// 将成就奖励发放到玩家资源（货币与/或升级卡）。
     /// </summary>
     /// <param name="achievement">成就配置。</param>
-    /// <returns>发放成功时返回 true。</returns>
-    private bool GrantReward(AchievementDataSO achievement)
+    /// <param name="cardsGranted">实际发放的升级卡张数，供领取事件文案使用。</param>
+    /// <returns>全部奖励发放成功时返回 true。</returns>
+    private bool GrantReward(AchievementDataSO achievement, out int cardsGranted)
     {
-        CurrencyType currency = MapRewardToCurrency(achievement.RewardType);
-        return resourceManager.TryAdd(
-            currency,
-            achievement.RewardAmount,
-            ResourceChangeReason.AchievementReward,
-            out _);
+        cardsGranted = 0;
+        bool granted = true;
+
+        // rewardType 为 UpgradeCard 时不能走货币映射：MapRewardToCurrency 的默认分支是 Gold，
+        // 会把「发升级卡」静默发成金币（docs/TODO 已知缺陷第 4 条）。写法与签到侧
+        // DailyRewardManager.GrantReward 保持一致。
+        if (achievement.RewardAmount > 0 && achievement.RewardType != ShopRewardType.UpgradeCard)
+        {
+            granted = resourceManager.TryAdd(
+                MapRewardToCurrency(achievement.RewardType),
+                achievement.RewardAmount,
+                ResourceChangeReason.AchievementReward,
+                out _);
+        }
+
+        if (achievement.HasUpgradeCardReward)
+        {
+            if (!ServiceLocator.TryGet(out UpgradeCardManager upgradeCardManager))
+            {
+                Debug.LogError("[AchievementManager] UpgradeCardManager 未注册，成就奖励中的升级卡未发放。");
+                return false;
+            }
+
+            granted &= upgradeCardManager.TryGrantFromPool(
+                achievement.UpgradeCardPoolConfigId,
+                achievement.UpgradeCardDrawCount,
+                UpgradeCardRewardSource.Achievement,
+                out List<UpgradeCardGrantEntry> grants);
+            cardsGranted = CountGrantedCards(grants);
+        }
+        else if (achievement.RewardType == ShopRewardType.UpgradeCard)
+        {
+            // 配了发卡却没配奖池引用：绝不退回发货币，口径同 ShopManager.ShouldGrantUpgradeCard。
+            Debug.LogError(
+                $"[AchievementManager] {achievement.ConfigId} 的 rewardType 为 UpgradeCard 但未配置 upgradeCardPoolConfigId，" +
+                "领取失败（未发货币，请配好奖池引用后重领）。");
+            return false;
+        }
+
+        return granted;
+    }
+
+    /// <summary>累加发放列表里的卡片张数（同一张卡多次命中会合并成一条，故按 <c>Count</c> 求和）。</summary>
+    /// <param name="grants">发放列表。</param>
+    private static int CountGrantedCards(List<UpgradeCardGrantEntry> grants)
+    {
+        if (grants == null)
+        {
+            return 0;
+        }
+
+        int total = 0;
+        for (int i = 0; i < grants.Count; i++)
+        {
+            total += grants[i].Count;
+        }
+
+        return total;
     }
 
     /// <summary>

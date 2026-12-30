@@ -29,6 +29,11 @@ public class UpgradeCardSO : ConfigDataBase
 
     [Header("Attribute Growth")]
     [SerializeField] private List<StatModifierConfig> attributeModifiersPerLevel = new List<StatModifierConfig>(1);
+    /// <summary>
+    /// 属性卡累计等级上限（对应 <c>SaveData.attributeBaseLevels</c> 里该维度的顶）。
+    /// 技能卡不用这个字段，技能等级上限在 <see cref="SkillDataSO.MaxLevel"/> 上。
+    /// </summary>
+    [SerializeField] private int maxLevel = 10;
 
     /// <summary>卡片种类。</summary>
     public UpgradeCardCategory Category => category;
@@ -47,6 +52,12 @@ public class UpgradeCardSO : ConfigDataBase
     /// <see cref="TalentDataSO.ModifiersPerLevel"/> 一致：运行时按累计等级线性放大。
     /// </summary>
     public IReadOnlyList<StatModifierConfig> AttributeModifiersPerLevel => attributeModifiersPerLevel;
+    /// <summary>
+    /// 属性卡累计等级上限，语义与 <see cref="TalentDataSO.MaxLevel"/> 一致（下限夹到 1）。
+    /// 用卡端（<c>UpgradeCardManager.TryApplyAttributeCard</c>）与折算端
+    /// （<c>PlayerRuntimeStats.ApplyAttributeBaseLevelsFromSave</c>）都以它为准。
+    /// </summary>
+    public int MaxLevel => Mathf.Max(1, maxLevel);
 
     /// <summary>收集升级卡配置校验错误。</summary>
     /// <param name="result">校验结果收集器。</param>
@@ -68,6 +79,12 @@ public class UpgradeCardSO : ConfigDataBase
                 if (targetStat == StatType.None)
                 {
                     result.AddError(name, "属性升级卡需配置 targetStat。");
+                }
+
+                // MaxLevel 会把 <=0 静默夹成 1，策划以为「填 0 等于关掉上限」其实变成「只许 1 级」。
+                if (maxLevel < 1)
+                {
+                    result.AddError(name, "属性卡 maxLevel 不能小于 1（无上限请填一个大数，本字段没有「不限」语义）。");
                 }
 
                 if (attributeModifiersPerLevel == null || attributeModifiersPerLevel.Count == 0)

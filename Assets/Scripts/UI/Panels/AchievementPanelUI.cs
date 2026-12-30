@@ -148,11 +148,49 @@ public class AchievementPanelUI : UiPanelBase
     {
         if (ctx.Payload is AchievementClaimedEventArgs args)
         {
-            SetStatus($"领取成功：{args.ConfigId} +{args.RewardAmount} {args.RewardType}");
+            SetStatus($"领取成功：{BuildRewardText(args)}");
         }
 
         RefreshAll();
     }
+
+    /// <summary>
+    /// 把领取结果拼成中文文案。原写法直接输出 <c>args.RewardType</c>，配成发卡时屏幕上会出现
+    /// <c>UpgradeCard</c> 这种内部枚举名；升级卡张数由 <see cref="AchievementClaimedEventArgs.CardsGranted"/> 带。
+    /// </summary>
+    /// <param name="args">领取事件负载。</param>
+    private static string BuildRewardText(AchievementClaimedEventArgs args)
+    {
+        // 与 AchievementManager.GrantReward 同口径：rewardType 为 UpgradeCard 时那笔 amount 不发货。
+        bool hasCurrency = args.RewardAmount > 0 && args.RewardType != ShopRewardType.UpgradeCard;
+        bool hasCards = args.CardsGranted > 0;
+
+        if (hasCurrency && hasCards)
+        {
+            return $"+{args.RewardAmount} {ResolveRewardName(args.RewardType)}，升级卡 x{args.CardsGranted}";
+        }
+
+        if (hasCards)
+        {
+            return $"升级卡 x{args.CardsGranted}";
+        }
+
+        return hasCurrency
+            ? $"+{args.RewardAmount} {ResolveRewardName(args.RewardType)}"
+            : args.ConfigId;
+    }
+
+    /// <summary>奖励类型的显示名，与结算面板用词一致（废料金 / 量子钻）。</summary>
+    /// <param name="rewardType">奖励类型。</param>
+    private static string ResolveRewardName(ShopRewardType rewardType) => rewardType switch
+    {
+        ShopRewardType.Gold => "废料金",
+        ShopRewardType.Diamond => "量子钻",
+        ShopRewardType.Energy => "体力",
+        ShopRewardType.AdTicket => "广告券",
+        ShopRewardType.TechPoint => "科技点",
+        _ => rewardType.ToString(),
+    };
 
     /// <summary>成就领取失败后显示错误。</summary>
     private void OnAchievementClaimFailed(GameEventContext ctx)

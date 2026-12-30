@@ -347,7 +347,16 @@ public sealed class PlayerRuntimeStats
                 continue;
             }
 
-            AppendAttributeCardModifiers(card, level);
+            // 折算端也按卡上的 maxLevel 夹一次：用卡端已截断，这里只兜历史存档 / 手改存档里的超限值，
+            // 不让「上限」只写在配表里却不生效（超限部分不计入加成）。
+            int effectiveLevel = Mathf.Min(level, card.MaxLevel);
+            if (effectiveLevel < level)
+            {
+                Debug.LogWarning(
+                    $"[PlayerRuntimeStats] 属性基础等级 {stat}={level} 超过升级卡上限 {card.MaxLevel}，加成按 {effectiveLevel} 级折算。");
+            }
+
+            AppendAttributeCardModifiers(card, effectiveLevel);
         }
     }
 

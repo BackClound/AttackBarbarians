@@ -167,8 +167,9 @@ public static class MainSceneBuilder
         MetaRewardPagePanel metaRewardPage = MetaRewardPageBuilder.CreateMetaRewardPage(
             battleRootGo.transform as RectTransform,
             status);
-        UpgradeCardRewardPopupPanel upgradeCardPopup = MetaRewardPageBuilder.CreateUpgradeCardPopup(
-            battleRootGo.transform as RectTransform);
+        // 升级卡发放弹窗只进场景、不再绑给 Presenter：它自己在 OnEnable 订阅 UpgradeCard.Granted，
+        // MainSceneBattlePageView 上的 upgradeCardPopup 字段历来 0 读取点（docs/TODO 任务 1 待完成第 2 条）。
+        MetaRewardPageBuilder.CreateUpgradeCardPopup(battleRootGo.transform as RectTransform);
 
         // Fix-5 场景接线：七日签到面板（7 个单日格子），由签到入口 Show()
         DailyRewardPanelUI dailyRewardPanel = DailyRewardPanelBuilder.CreateDailyRewardPanel(
@@ -193,7 +194,6 @@ public static class MainSceneBuilder
         battleSo.FindProperty("startBattleCard").objectReferenceValue = startBattle;
         battleSo.FindProperty("rewardPanel").objectReferenceValue = rewardPanel;
         battleSo.FindProperty("metaRewardPage").objectReferenceValue = metaRewardPage;
-        battleSo.FindProperty("upgradeCardPopup").objectReferenceValue = upgradeCardPopup;
         battleSo.FindProperty("dailyRewardPanel").objectReferenceValue = dailyRewardPanel;
         battleSo.FindProperty("upgradeCardBagPanel").objectReferenceValue = upgradeCardBagPanel;
         battleSo.ApplyModifiedPropertiesWithoutUndo();

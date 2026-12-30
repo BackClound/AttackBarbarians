@@ -20,6 +20,8 @@ public class AchievementDataSO : ConfigDataBase
     [Header("Reward")]
     [SerializeField] private ShopRewardType rewardType = ShopRewardType.Gold;
     [SerializeField] private long rewardAmount = 100;
+    [SerializeField] private string upgradeCardPoolConfigId;
+    [SerializeField] private int upgradeCardDrawCount = 1;
 
     /// <summary>成就描述文本。</summary>
     public string Description => description;
@@ -31,6 +33,12 @@ public class AchievementDataSO : ConfigDataBase
     public ShopRewardType RewardType => rewardType;
     /// <summary>完成成就后发放的奖励数量。</summary>
     public long RewardAmount => (long)Mathf.Max(0, rewardAmount);
+    /// <summary>升级卡奖池配置 ID（可选），字段语义与 <see cref="DailyRewardEntrySO.UpgradeCardPoolConfigId"/> 一致。</summary>
+    public string UpgradeCardPoolConfigId => upgradeCardPoolConfigId;
+    /// <summary>升级卡抽取次数。</summary>
+    public int UpgradeCardDrawCount => Mathf.Max(0, upgradeCardDrawCount);
+    /// <summary>是否包含升级卡奖励。</summary>
+    public bool HasUpgradeCardReward => !string.IsNullOrWhiteSpace(upgradeCardPoolConfigId) && upgradeCardDrawCount > 0;
 
     /// <summary>
     /// 收集成就配置校验错误。
@@ -44,9 +52,16 @@ public class AchievementDataSO : ConfigDataBase
             result.AddError(name, "targetValue 必须大于 0。");
         }
 
-        if (rewardAmount <= 0)
+        if (!HasUpgradeCardReward && rewardAmount <= 0)
         {
-            result.AddError(name, "rewardAmount 必须大于 0。");
+            result.AddError(name, "rewardAmount 必须大于 0，或配置 upgradeCardPoolConfigId。");
+        }
+
+        // rewardType 写成 UpgradeCard 却没配池：发货币分支会被跳过（避免把卡发成金币），发卡分支又进不去
+        // ⇒ 玩家点了领取什么都拿不到。原先这条会静默发成金币，见 docs/TODO 已知缺陷第 4 条。
+        if (rewardType == ShopRewardType.UpgradeCard && !HasUpgradeCardReward)
+        {
+            result.AddError(name, "rewardType 为 UpgradeCard 时必须配置 upgradeCardPoolConfigId 与 upgradeCardDrawCount。");
         }
     }
 }

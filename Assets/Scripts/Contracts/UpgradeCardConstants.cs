@@ -54,6 +54,8 @@ public static class UpgradeCardConstants
         public const string RunSettlement = "upgrade_card_pool.run_settlement";
         /// <summary>关卡/阶段奖励奖池。</summary>
         public const string StageReward = "upgrade_card_pool.stage_reward";
+        /// <summary>成就奖励奖池（<c>AchievementDataSO.upgradeCardPoolConfigId</c> 的默认指向）。</summary>
+        public const string Achievement = "upgrade_card_pool.achievement";
     }
 
     /// <summary>所有可映射为技能升级卡的技能配置 ID。</summary>

@@ -30,7 +30,6 @@ public class MainSceneBattlePageView : MonoBehaviour
     [SerializeField] private GeneralCardPanel startBattleCard;
     [SerializeField] private MainSceneRewardPanel rewardPanel;
     [SerializeField] private MetaRewardPagePanel metaRewardPage;
-    [SerializeField] private UpgradeCardRewardPopupPanel upgradeCardPopup;
     [SerializeField] private DailyRewardPanelUI dailyRewardPanel;
     [SerializeField] private UpgradeCardBagPanelUI upgradeCardBagPanel;
 

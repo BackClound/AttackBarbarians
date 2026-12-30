@@ -27,3 +27,4 @@ MonoBehaviour:
     modifierType: 1
     value: 0.02
     order: 0
+  maxLevel: 10
