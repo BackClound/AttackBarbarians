@@ -13,10 +13,12 @@ public static class ShopCratePopupBuilder
     [MenuItem("Attack Barbarians/UI/Build Shop Crate Popups In MainScene")]
     public static void BuildShopCratePopupsInMainScene()
     {
-        ShopSceneView shopView = Object.FindObjectOfType<ShopSceneView>();
+        // ShopSceneView 挂在 ShopPageRoot 上，而主城默认只激活战斗页 —— ShopPageRoot 在场景里是
+        // m_IsActive: 0。FindObjectOfType 只遍历激活对象，于是「明明跑过 Build Shop Page」也会判成未找到。
+        ShopSceneView shopView = Object.FindFirstObjectByType<ShopSceneView>(FindObjectsInactive.Include);
         if (shopView == null)
         {
-            Debug.LogError("[ShopCratePopupBuilder] 未找到 ShopSceneView，请先执行 Build Shop Page。");
+            Debug.LogError("[ShopCratePopupBuilder] 场景中不存在 ShopSceneView，请先执行 Attack Barbarians → UI → Build Shop Page。");
             return;
         }
 

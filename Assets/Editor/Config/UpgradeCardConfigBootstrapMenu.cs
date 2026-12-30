@@ -220,17 +220,46 @@ public static class UpgradeCardConfigBootstrapMenu
 
         list.ClearArray();
         float perLevelValue = GetAttributeBonusPerLevel(statType);
+        bool statTypeBySerialized = true;
+        bool modifierTypeBySerialized = true;
         if (perLevelValue > 0f)
         {
             list.InsertArrayElementAtIndex(0);
             SerializedProperty modifier = list.GetArrayElementAtIndex(0);
-            SetEnumByName(modifier.FindPropertyRelative("statType"), statType);
-            SetEnumByName(modifier.FindPropertyRelative("modifierType"), ConfigModifierType.PercentAdd);
+            statTypeBySerialized = SetEnumByName(modifier.FindPropertyRelative("statType"), statType);
+            modifierTypeBySerialized = SetEnumByName(modifier.FindPropertyRelative("modifierType"), ConfigModifierType.PercentAdd);
             modifier.FindPropertyRelative("value").floatValue = perLevelValue;
             modifier.FindPropertyRelative("order").intValue = 0;
         }
 
         so.ApplyModifiedPropertiesWithoutUndo();
+        if (perLevelValue <= 0f)
+        {
+            EditorUtility.SetDirty(card);
+            return;
+        }
+
+        // 数组元素要在 apply 之后再取：apply 可能重建这些可序列化对象的实例，apply 前拿到的引用会变悬空。
+        IReadOnlyList<StatModifierConfig> modifiers = card.AttributeModifiersPerLevel;
+        if (modifiers == null || modifiers.Count == 0 || modifiers[0] == null)
+        {
+            Debug.LogError($"[UpgradeCardConfigBootstrap] {card.ConfigId} 的 attributeModifiersPerLevel 未写入元素，属性卡加成会静默为 0。");
+            return;
+        }
+
+        StatModifierConfig modifierInstance = modifiers[0];
+        if (!statTypeBySerialized)
+        {
+            SetEnumFieldDirect(modifierInstance, "statType", statType);
+        }
+
+        if (!modifierTypeBySerialized)
+        {
+            SetEnumFieldDirect(modifierInstance, "modifierType", ConfigModifierType.PercentAdd);
+        }
+
+        VerifyEnumField(modifierInstance, "statType", statType, card.ConfigId);
+        VerifyEnumField(modifierInstance, "modifierType", ConfigModifierType.PercentAdd, card.ConfigId);
         EditorUtility.SetDirty(card);
     }
 
@@ -255,21 +284,115 @@ public static class UpgradeCardConfigBootstrapMenu
     /// </summary>
     /// <param name="property">目标枚举序列化字段。</param>
     /// <param name="value">期望写入的枚举成员。</param>
-    private static void SetEnumByName(SerializedProperty property, System.Enum value)
+    /// <returns>已写入返回 <c>true</c>；名字对不上返回 <c>false</c>，调用方需改走 <see cref="SetEnumFieldDirect"/>。</returns>
+    /// <remarks>
+    /// <b>坑（2026-12-29 同日第七轮定性）</b>：<c>enumDisplayNames</c> 给的是 Inspector 下拉用的
+    /// <b>人性化名字</b>，不是成员名：Unity 6 会把 PascalCase 拆词 —— <c>MaxHp</c> 显示成 <c>"Max Hp"</c>、
+    /// <c>PercentAdd</c> 显示成 <c>"Percent Add"</c>。所以单词成员（<c>None</c> / <c>Damage</c> / <c>Flat</c>）
+    /// 直接 <c>IndexOf(成员名)</c> 能蒙对，多词成员必定失配，且会成批地只漏掉多词那几个。
+    /// 清单顺序与托管声明顺序逐位一致（本轮日志两侧对齐可证），故按托管序号定位，
+    /// 再要求该序号上的名字去空格后与成员名同名，对不上才交给调用方走 <see cref="SetEnumFieldDirect"/>。
+    /// 全仓 <c>enumDisplayNames</c> 只此一处在用，无同类待修。
+    /// </remarks>
+    private static bool SetEnumByName(SerializedProperty property, System.Enum value)
     {
         if (property == null || value == null)
         {
-            return;
+            return false;
         }
 
-        int index = System.Array.IndexOf(property.enumDisplayNames, value.ToString());
+        string[] displayNames = property.enumDisplayNames;
+        string[] managedNames = System.Enum.GetNames(value.GetType());
+        string memberName = value.ToString();
+        int index = System.Array.IndexOf(displayNames, memberName);
         if (index < 0)
         {
-            Debug.LogError($"[UpgradeCardConfigBootstrap] {value.GetType().Name} 无成员 {value}，字段 {property.name} 未写入。");
-            return;
+            int managedIndex = System.Array.IndexOf(managedNames, memberName);
+            if (managedIndex >= 0 && managedIndex < displayNames.Length &&
+                string.Equals(NormalizeEnumName(displayNames[managedIndex]), NormalizeEnumName(memberName),
+                    System.StringComparison.OrdinalIgnoreCase))
+            {
+                index = managedIndex;
+            }
+        }
+
+        if (index < 0 || index >= displayNames.Length)
+        {
+            Debug.LogError(
+                $"[UpgradeCardConfigBootstrap] 序列化清单里定位不到枚举成员 {value.GetType().Name}.{memberName}，" +
+                $"字段 {property.name} 未走 SerializedObject 写入，改按底层数值回写。" +
+                $"（原生 [{string.Join(", ", displayNames)}] / 托管 [{string.Join(", ", managedNames)}]）");
+            return false;
         }
 
         property.enumValueIndex = index;
+        return true;
+    }
+
+    /// <summary>去掉空格以便把人性化名字（<c>"Max Hp"</c>）与成员名（<c>"MaxHp"</c>）对起来。</summary>
+    /// <param name="name">原始名字。</param>
+    /// <returns>去掉所有空格后的名字。</returns>
+    private static string NormalizeEnumName(string name) => name == null ? string.Empty : name.Replace(" ", string.Empty);
+
+    /// <summary>
+    /// 用反射把枚举成员写进实例字段：绕开 <c>enumValueIndex</c> 的序号语义，落的是底层数值。
+    /// </summary>
+    /// <param name="target">持有该字段的对象（ScriptableObject 或其可序列化子对象）。</param>
+    /// <param name="fieldName">序列化字段名，需与 <c>[SerializeField]</c> 逐字一致。</param>
+    /// <param name="value">期望写入的枚举成员。</param>
+    /// <returns>写入成功返回 <c>true</c>。</returns>
+    /// <remarks>
+    /// <b>必须在 <c>so.ApplyModifiedProperties*</c> 之后调用</b>：pending 的 SerializedObject 里存的是旧值，
+    /// 先反射后 apply 会被 apply 覆盖回去。调用点都遵循这个顺序。
+    /// </remarks>
+    private static bool SetEnumFieldDirect(object target, string fieldName, System.Enum value)
+    {
+        if (target == null || string.IsNullOrEmpty(fieldName) || value == null)
+        {
+            return false;
+        }
+
+        System.Reflection.FieldInfo field = target.GetType().GetField(
+            fieldName, System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic |
+                       System.Reflection.BindingFlags.Public);
+        if (field == null || !field.FieldType.IsEnum)
+        {
+            Debug.LogError($"[UpgradeCardConfigBootstrap] {target.GetType().Name} 上找不到枚举字段 {fieldName}，值 {value} 未写入。");
+            return false;
+        }
+
+        field.SetValue(target, value);
+        return true;
+    }
+
+    /// <summary>回读校验枚举字段是否真落地，不符就点名资产与期望值（不靠日志级别之外的线索）。</summary>
+    /// <param name="target">持有该字段的对象。</param>
+    /// <param name="fieldName">字段名。</param>
+    /// <param name="expected">期望值。</param>
+    /// <param name="assetLabel">资产标识，用于定位。</param>
+    private static void VerifyEnumField(object target, string fieldName, System.Enum expected, string assetLabel)
+    {
+        if (target == null || expected == null)
+        {
+            return;
+        }
+
+        System.Reflection.FieldInfo field = target.GetType().GetField(
+            fieldName, System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic |
+                       System.Reflection.BindingFlags.Public);
+        if (field == null)
+        {
+            Debug.LogError($"[UpgradeCardConfigBootstrap] {assetLabel} 缺少字段 {fieldName}，无法回读校验。");
+            return;
+        }
+
+        object actual = field.GetValue(target);
+        if (!Equals(actual, expected))
+        {
+            Debug.LogError(
+                $"[UpgradeCardConfigBootstrap] {assetLabel} 的 {fieldName} 回读为 {actual}，期望 {expected}。" +
+                $"该资产需人工修正，或重启编辑器后重跑本菜单（原生枚举元数据疑似过期）。");
+        }
     }
 
     /// <summary>创建通用技能升级卡。</summary>
@@ -332,9 +455,15 @@ public static class UpgradeCardConfigBootstrapMenu
         so.FindProperty("rarity").enumValueIndex = (int)rarity;
         so.FindProperty("levelsPerCard").intValue = 1;
         so.FindProperty("skillConfigId").stringValue = skillConfigId ?? string.Empty;
-        SetEnumByName(so.FindProperty("targetStat"), statType);
+        bool targetStatBySerialized = SetEnumByName(so.FindProperty("targetStat"), statType);
         so.FindProperty("description").stringValue = description ?? $"{displayName}：提升对应成长 1 级";
         so.ApplyModifiedPropertiesWithoutUndo();
+        if (!targetStatBySerialized)
+        {
+            SetEnumFieldDirect(card, "targetStat", statType);
+        }
+
+        VerifyEnumField(card, "targetStat", statType, configId);
         EditorUtility.SetDirty(card);
         return card;
     }

@@ -74,8 +74,45 @@ public class UpgradeCardSO : ConfigDataBase
                 {
                     result.AddWarning(name, "未配置 attributeModifiersPerLevel，用卡后无属性加成。");
                 }
+                else
+                {
+                    CollectAttributeModifierErrors(name, result);
+                }
 
                 break;
+        }
+    }
+
+    /// <summary>
+    /// 校验每级修正的落盘值：只查 <c>targetStat</c> 是不够的 —— 真正加属性的是修正条目里的
+    /// <c>statType</c> / <c>modifierType</c>（<c>PlayerRuntimeStats.AppendAttributeCardModifiers</c> 原样搬这两个字段），
+    /// 条目写成 <c>None</c> 时快照按属性名取值永远匹配不上，加成静默为 0 而卡片照样能用。
+    /// </summary>
+    private void CollectAttributeModifierErrors(string assetName, ConfigValidationResult result)
+    {
+        for (int i = 0; i < attributeModifiersPerLevel.Count; i++)
+        {
+            StatModifierConfig modifier = attributeModifiersPerLevel[i];
+            if (modifier == null)
+            {
+                result.AddError(assetName, $"attributeModifiersPerLevel[{i}] 为空。");
+                continue;
+            }
+
+            if (modifier.StatType == StatType.None || modifier.StatType != targetStat)
+            {
+                result.AddError(
+                    assetName,
+                    $"attributeModifiersPerLevel[{i}].statType 为 {modifier.StatType}，与 targetStat {targetStat} 不一致，用卡后该条加成不会作用到任何属性。");
+            }
+
+            // 四维属性卡的每级加成按百分比配（|value| < 1），写成 Flat 就变成 +0.03 点固定值，等于没加。
+            if (modifier.ModifierType == ConfigModifierType.Flat && Mathf.Abs(modifier.Value) < 1f && modifier.Value != 0f)
+            {
+                result.AddWarning(
+                    assetName,
+                    $"attributeModifiersPerLevel[{i}] 是 Flat {modifier.Value}，绝对值小于 1 的固定值多半是百分比被写成了 Flat。");
+            }
         }
     }
 }

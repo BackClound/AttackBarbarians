@@ -24,6 +24,6 @@ MonoBehaviour:
   targetStat: 10
   attributeModifiersPerLevel:
   - statType: 10
-    modifierType: 0
+    modifierType: 1
     value: 0.02
     order: 0

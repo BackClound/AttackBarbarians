@@ -334,6 +334,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 783a0e610c60e4b999ad4b0dc419125b, type: 2}
   - {fileID: 11400000, guid: 76b43551ff3894cd2908b38f820b9288, type: 2}
   - {fileID: 11400000, guid: 546707489b68b4fbe8199ae43964f41e, type: 2}
+  - {fileID: 11400000, guid: e7bff86ad3e87c14591f8108d6892381, type: 2}
+  - {fileID: 11400000, guid: 742da6cd864d07b4991983b98d1329b1, type: 2}
   achievements:
   - {fileID: 11400000, guid: 2f114eebaf5374b5cb7dad9374b589e7, type: 2}
   - {fileID: 11400000, guid: 23b0d96898efe44f7abfd61bceec8857, type: 2}

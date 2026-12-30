@@ -19,13 +19,19 @@ MonoBehaviour:
   entries:
   - card: {fileID: 11400000, guid: e61dcfa20e1234c06a51d34f957e5991, type: 2}
     weight: 60
+    weightMultiplier: 1
   - card: {fileID: 11400000, guid: eb62d282772724577b695fe6386c9b1d, type: 2}
     weight: 60
+    weightMultiplier: 1
   - card: {fileID: 11400000, guid: 0d12639917df34cdaa0a437cd77019d7, type: 2}
     weight: 60
+    weightMultiplier: 1
   - card: {fileID: 11400000, guid: 8f15219076bac4127ac39bb30a5ebb60, type: 2}
     weight: 60
+    weightMultiplier: 1
   - card: {fileID: 11400000, guid: 83afd4a032f724619bdabd1189bbc63b, type: 2}
     weight: 70
+    weightMultiplier: 1
   - card: {fileID: 11400000, guid: b098ce0d937ef42e1b6537a1a11b8e56, type: 2}
     weight: 70
+    weightMultiplier: 1

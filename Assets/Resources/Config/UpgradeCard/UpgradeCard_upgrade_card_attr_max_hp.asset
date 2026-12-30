@@ -23,7 +23,7 @@ MonoBehaviour:
   skillConfigId: 
   targetStat: 1
   attributeModifiersPerLevel:
-  - statType: 0
-    modifierType: 0
+  - statType: 1
+    modifierType: 1
     value: 0.03
     order: 0
