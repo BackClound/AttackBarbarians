@@ -62,7 +62,11 @@
 
   - 判据：输出里没有 `error CS` 行。builder / editor 代码换 `Assembly-CSharp-Editor.rsp`，其余 asmdef 程序集同理换同名 rsp。
   - `-out` / `-refout` 必须重定向到 temp，否则覆盖正在跑的编辑器的产物。
-  - rsp 里的源文件清单是**上次编译的快照**：新增或删除 `.cs` 后，先在编辑器里触发一次编译（改存任意脚本），或手工往 `$P/ac.rsp` 里补那一行文件路径。
+  - rsp 里的源文件清单是**上次编译的快照**：新增或删除 `.cs` 后，先在编辑器里触发一次编译（改存任意脚本），或手工往 `$P/ac.rsp` 里补那一行文件路径。手工补有两个坑，2026-12-31 因为这两个坑**假通过过一次**（文件压根没进编译，输出却是 0 error）：
+    - Bee 生成的 rsp **末行没有换行符**，`echo '...' >>` 会把新行粘到最后一行 `-additionalfile:"…UnityAdditionalFile.txt"` 后面变成一个畸形参数。补行一律用 `printf '\n"%s"\n' <path> >>`。
+    - 编辑器只要编译过一次 —— **哪怕失败** —— 就已经把新文件写进 rsp 了，再补会得 `warning CS2002: Source file ... specified multiple times`。先 `grep -q` 确认不在，缺了才补。
+  - **判据必须加阳性对照**：先 `rm -f "$P/Assembly-CSharp.dll"`，编完 `grep -ac '<新类型名>' "$P/Assembly-CSharp.dll"` 要 ≥1。单看 `error CS` 计数为 0 不能证明你要验的那个文件真被编进去了。
+  - 只想确认某个枚举成员叫什么（`LightRenderMode` 那类）时，可以不走全量：拿同一份 rsp 剥掉源文件行（`grep -v -e '\.cs"$' -e '^-additionalfile'`）+ 只挂一个把候选名逐个赋值的 Probe.cs，一次编译把所有 `CS0117` 打出来。2026-12-31 用它确认 Unity 6 的 `LightRenderMode` 只有 `Auto` 可引用，`Realtime` / `Mixed` / `Baked` / `ForceRealtime` 全是 `CS0117`。
   - **改了运行时 API 之后再去验 Editor 代码**：`Assembly-CSharp-Editor.rsp` 里的 `-r:"Library/Bee/artifacts/<dag>/Assembly-CSharp.ref.dll"` 同样是编辑器上次编译的快照，新加的成员会被判成 `CS1061` 假错。先按上面把运行时程序集编到 `$P`，再 sed 把那条 `-r:` 换成 `$P/Assembly-CSharp.ref.dll` 重跑 Editor 侧。（2026-12-29 实测踩过一次。）
   - 能抓到：引擎 / TMP / URP 的枚举成员名、方法签名、重载歧义 —— 就是旧法漏掉的 `TextAlignmentOptions.MiddleLeft` 那类 `CS0117`（正确名 `MidlineLeft`，2026-12-23 被 Unity 打出来过）。2026-12-28 实测：Assembly-CSharp（410 源）与 Assembly-CSharp-Editor 各编一次，0 error。
   - 抓不到：`FindProperty("...")` 里的字段名字符串、`enumValueIndex = (int)value` 的连续性、以及任何运行时行为 —— 仍走下面几条 + 交给人跑 Play 模式。
